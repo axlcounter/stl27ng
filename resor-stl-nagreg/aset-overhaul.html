@@ -1,0 +1,1544 @@
+<!DOCTYPE html>
+<html lang="id" data-auth-required>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="assets/js/notifications.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/settings.js"></script>
+  <script src="assets/js/export-tools.js"></script>
+  <title>Aset &amp; Overhaul — Resor STL 2.7 Nagreg</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'kai-orange': '#F16622',
+        'on-kai-orange': '#111827',
+        'success': '#059669',
+        'on-success': '#1C1C1C',
+        'success-dot': '#10B981',
+        'success-container': '#D1FAE5',
+        'on-success-container': '#065F46',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-dot': '#F59E0B',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'info': '#163C6B',
+        'on-info': '#FFFFFF',
+        'info-container': '#DBEAFE',
+        'on-info-container': '#1E3A8A',
+        'light-primary': '#163C6B',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2D2A70',
+        'light-on-primary-container': '#E0E7FF',
+        'light-secondary': '#C2410C',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFEDD5',
+        'light-on-secondary-container': '#9A3412',
+        'light-tertiary': '#3F1F00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#5E3200',
+        'light-on-tertiary-container': '#DB9A60',
+        'light-error': '#DC2626',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEE2E2',
+        'light-on-error-container': '#991B1B',
+        'light-background': '#F4F6F9',
+        'light-on-background': '#0F172A',
+        'light-surface': '#F4F6F9',
+        'light-surface-dim': '#E2E8F0',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F8FAFC',
+        'light-surface-container': '#F1F5F9',
+        'light-surface-container-high': '#E2E8F0',
+        'light-surface-container-highest': '#CBD5E1',
+        'light-on-surface': '#0F172A',
+        'light-surface-variant': '#E2E8F0',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#E2E8F0',
+        'light-inverse-surface': '#0F294A',
+        'light-inverse-on-surface': '#F8FAFC',
+        'light-inverse-primary': '#93C5FD',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-screen flex bg-light-surface">
+
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" data-sidebar-backdrop class="fixed inset-0 bg-light-inverse-surface/50 z-30 hidden lg:hidden" aria-hidden="true"></div>
+
+    <!-- Left Sidebar Navigation -->
+    <aside id="sidebar" data-app-sidebar data-mobile-drawer class="fixed inset-y-0 left-0 z-40 flex h-screen w-60 shrink-0 -translate-x-full flex-col justify-between bg-light-primary text-light-on-primary transition-transform duration-200 lg:sticky lg:top-0 lg:translate-x-0">
+      <div class="flex flex-col gap-5 p-5">
+        <div class="flex flex-col gap-3">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded bg-light-on-primary/15 flex items-center justify-center text-light-on-primary shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">train</span>
+            </div>
+            <div class="min-w-0">
+              <p class="font-headline text-title-md text-light-on-primary truncate">Resor STL 2.7</p>
+              <p class="font-mono text-mono-sm text-light-on-primary-container truncate">Nagreg • DAOP 2</p>
+            </div>
+          </div>
+          <div class="h-0.5 w-full bg-kai-orange rounded-full" aria-hidden="true"></div>
+        </div>
+
+        <nav data-app-navigation aria-label="Navigasi utama" class="flex flex-col gap-1">
+          <a href="dashboard.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-primary/85 hover:bg-light-on-primary/10 hover:text-light-on-primary font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+            <span>Ringkasan</span>
+          </a>
+          <a href="work-order.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-primary/85 hover:bg-light-on-primary/10 hover:text-light-on-primary font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">assignment</span>
+            <span>Work Order</span>
+          </a>
+          <a href="#aset-overhaul" aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded bg-kai-orange text-on-kai-orange font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">precision_manufacturing</span>
+            <span>Aset &amp; Overhaul</span>
+          </a>
+          <a href="data-gangguan.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-primary/85 hover:bg-light-on-primary/10 hover:text-light-on-primary font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">warning</span>
+            <span>Data Gangguan</span>
+          </a>
+          <a href="peta-wilayah.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-primary/85 hover:bg-light-on-primary/10 hover:text-light-on-primary font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">alt_route</span>
+            <span>Peta Wilayah</span>
+          </a>
+          <a href="daftar-pekerja.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-primary/85 hover:bg-light-on-primary/10 hover:text-light-on-primary font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">group</span>
+            <span>Daftar Pekerja</span>
+          </a>
+        </nav>
+      </div>
+
+      <div data-sidebar-profile class="p-4 flex flex-col gap-2"></div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- Header -->
+      <header data-sidebar-mobile-header class="flex items-center gap-2 border-b border-light-on-primary/15 bg-light-primary px-3 py-2.5 text-light-on-primary lg:border-light-outline-variant lg:bg-light-surface-container-lowest lg:px-6 lg:py-4 lg:text-light-on-surface">
+        <button id="menu-toggle" type="button" aria-label="Buka navigasi" aria-expanded="false" class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded border border-light-on-primary/25 text-light-on-primary hover:bg-light-on-primary/10 lg:hidden">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+        </button>
+        <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded bg-light-on-primary/15 text-light-on-primary lg:hidden">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">train</span>
+        </div>
+        <div class="min-w-0 lg:hidden">
+          <h1 class="truncate font-headline text-title-sm text-light-on-primary">Resor STL 2.7</h1>
+          <p class="truncate font-body text-body-sm text-light-on-primary-container">Aset &amp; Overhaul</p>
+        </div>
+        <div class="hidden lg:block">
+          <h1 class="font-headline text-headline-lg text-light-primary text-balance">Aset &amp; Overhaul</h1>
+          <p class="font-body text-body-sm text-light-on-surface-variant">Database &amp; Status Perawatan Aset Resor STL 2.7 Nagreg</p>
+        </div>
+      </header>
+
+      <!-- Dashboard Body -->
+      <main class="p-4 sm:p-6 flex flex-col gap-5 max-w-[1440px] w-full mx-auto">
+        <nav role="tablist" aria-label="Bagian Aset & Overhaul" class="flex gap-2 border-b border-light-outline-variant">
+          <button id="overhaul-tab" type="button" role="tab" aria-selected="true" aria-controls="overhaul-panel" class="rounded-t-md border-b-2 border-light-primary px-4 py-2 font-label text-label-lg text-light-primary">Overhaul</button>
+          <button id="location-assets-tab" type="button" role="tab" aria-selected="false" aria-controls="location-assets-panel" class="rounded-t-md border-b-2 border-transparent px-4 py-2 font-label text-label-lg text-light-on-surface-variant hover:text-light-primary">Daftar Aset</button>
+        </nav>
+
+        <div id="overhaul-panel" role="tabpanel" aria-labelledby="overhaul-tab" class="flex flex-col gap-5">
+        <section aria-label="Toolbar aset dan overhaul" class="flex flex-col gap-2 rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-3 sm:flex-row sm:items-center">
+          <div class="relative min-w-0 flex-1">
+            <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+            <input id="search-input" type="search" placeholder="Cari aset..." aria-label="Cari aset dan overhaul" class="w-full rounded border border-light-surface-container-highest bg-white py-2 pl-9 pr-3 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          </div>
+          <div class="flex flex-nowrap items-center gap-1.5">
+            <button id="export-csv-btn" type="button" aria-label="Export data aset dan overhaul" class="inline-flex shrink-0 items-center gap-1 rounded border border-light-outline-variant bg-white px-2.5 py-2 font-label text-label-sm text-light-on-surface transition-colors hover:bg-light-surface-container-low">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span><span>Export Data</span>
+            </button>
+            <button id="reset-data-btn" type="button" aria-label="Reset data" class="inline-flex shrink-0 items-center gap-1 rounded border border-light-outline-variant bg-white px-2.5 py-2 font-label text-label-sm text-light-on-surface-variant transition-colors hover:bg-light-surface-container-low" title="Kembalikan data awal">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">restart_alt</span><span>Reset</span>
+            </button>
+            <button id="open-add-modal-btn" type="button" aria-label="Tambah Aset" class="inline-flex shrink-0 items-center justify-center gap-1 rounded bg-kai-orange px-2.5 py-2 font-label text-label-sm text-on-kai-orange transition-colors duration-state-change hover:bg-light-secondary hover:text-light-on-secondary">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span><span>Tambah</span>
+            </button>
+          </div>
+        </section>
+        <p id="storage-notice" role="status" aria-live="polite" class="hidden rounded-md border border-warning-container bg-warning-container/80 px-4 py-3 font-body text-body-sm text-on-warning-container"></p>
+
+        <!-- Horizontal Category Tabs (7 Tabs) -->
+        <div class="flex items-center gap-2 min-w-0">
+          <div class="min-w-0 flex-1 overflow-x-auto">
+            <div id="category-tablist" role="tablist" aria-label="Kategori aset persinyalan dan telekomunikasi" class="inline-flex p-1 rounded-md bg-light-surface-container border border-light-outline-variant gap-1"></div>
+          </div>
+        </div>
+
+        <!-- Summary Row (3 interactive KPI cards) -->
+        <section aria-label="Ringkasan Status Overhaul" class="grid grid-cols-1 md:grid-cols-3 gap-4 items-stretch">
+          <button type="button" data-status-filter="ALL" class="kpi-filter text-left h-full bg-light-surface-container-lowest border-2 border-light-primary rounded-md overflow-hidden flex flex-col transition">
+            <div class="h-1 w-full bg-light-primary" aria-hidden="true"></div>
+            <div class="p-4 flex items-center justify-between gap-3 w-full">
+              <div>
+                <span class="font-label text-label-lg text-light-on-surface-variant block">Total Unit</span>
+                <span id="kpi-total" class="font-display text-display-lg text-light-primary tabular-nums">0 Stasiun</span>
+              </div>
+              <span class="material-symbols-outlined text-[24px] text-light-primary" aria-hidden="true">inventory_2</span>
+            </div>
+          </button>
+
+          <button type="button" data-status-filter="SUDAH" class="kpi-filter text-left h-full bg-light-surface-container-lowest border border-light-surface-container-highest rounded-md overflow-hidden flex flex-col transition hover:border-success-dot">
+            <div class="h-1 w-full bg-success-dot" aria-hidden="true"></div>
+            <div class="p-4 flex items-center justify-between gap-3 w-full">
+              <div>
+                <span class="font-label text-label-lg text-light-on-surface-variant block">Overhaul SUDAH</span>
+                <span id="kpi-sudah" class="font-display text-display-lg text-on-success-container tabular-nums">0</span>
+              </div>
+              <span id="kpi-sudah-pct" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm whitespace-nowrap">0%</span>
+            </div>
+          </button>
+
+          <button type="button" data-status-filter="BELUM" class="kpi-filter text-left h-full bg-light-surface-container-lowest border border-light-surface-container-highest rounded-md overflow-hidden flex flex-col transition hover:border-warning-dot">
+            <div class="h-1 w-full bg-warning-dot" aria-hidden="true"></div>
+            <div class="p-4 flex items-center justify-between gap-3 w-full">
+              <div>
+                <span class="font-label text-label-lg text-light-on-surface-variant block">Overhaul BELUM</span>
+                <span id="kpi-belum" class="font-display text-display-lg text-warning tabular-nums">0</span>
+              </div>
+              <span id="kpi-belum-badge" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm whitespace-nowrap">Terkendali</span>
+            </div>
+          </button>
+        </section>
+
+        <!-- Asset Table Card -->
+        <section aria-label="Tabel Aset dan Overhaul" class="bg-light-surface-container-lowest border border-light-surface-container-highest rounded-md overflow-hidden">
+          <div class="px-5 py-4 border-b border-light-outline-variant flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 id="table-title" class="font-headline text-headline-md text-light-primary">Peralatan Dalam Sinyal Mekanik</h2>
+              <p id="table-subtitle" class="font-body text-body-sm text-light-on-surface-variant">Klik baris untuk mengubah status overhaul atau catatan</p>
+            </div>
+            <div class="flex items-center gap-3">
+              <span id="table-count" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">0 Stasiun Terdaftar</span>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr id="table-head-row" class="bg-light-surface-container-low border-b border-light-outline-variant"></tr>
+              </thead>
+              <tbody id="table-body" class="divide-y divide-light-outline-variant"></tbody>
+            </table>
+          </div>
+        </section>
+        </div>
+
+        <section id="location-assets-panel" role="tabpanel" aria-labelledby="location-assets-tab" hidden class="hidden flex flex-col gap-5">
+          <header class="flex flex-wrap items-center justify-between gap-3 rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-4">
+            <div class="min-w-0">
+              <h2 class="font-headline text-headline-md text-light-primary">Daftar Aset</h2>
+              <p class="mt-1 font-body text-body-sm text-light-on-surface-variant">Aset terdaftar per stasiun dan petak jalan; kategori WO menghubungkan aset ke input harian.</p>
+            </div>
+            <button id="add-location-asset-btn" type="button" class="inline-flex shrink-0 items-center gap-1.5 rounded bg-kai-orange px-3 py-2 font-label text-label-sm text-on-kai-orange hover:bg-light-secondary hover:text-light-on-secondary">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span><span>Tambah Aset</span>
+            </button>
+          </header>
+          <p id="location-asset-status" role="status" aria-live="polite" class="hidden rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-4 py-3 font-body text-body-sm text-light-on-surface-variant"></p>
+          <div id="location-asset-groups" class="flex flex-col gap-5"></div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Modal Tambah / Edit Aset & Overhaul -->
+  <div id="asset-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-light-inverse-surface/60" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md max-w-lg w-full overflow-hidden shadow-xl">
+      <div class="px-5 py-4 border-b border-light-outline-variant flex items-center justify-between">
+        <h3 id="modal-title" class="font-headline text-headline-md text-light-primary">Tambah Data Aset &amp; Overhaul</h3>
+        <button id="close-modal-btn" type="button" class="p-1 rounded text-light-on-surface-variant hover:bg-light-surface-container-low" aria-label="Tutup modal">
+          <span class="material-symbols-outlined text-[20px]">close</span>
+        </button>
+      </div>
+      <form id="asset-form" class="p-5 flex flex-col gap-4">
+        <input type="hidden" id="form-id">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <div class="mb-1 flex items-center justify-between gap-2">
+              <label class="block font-label text-label-sm text-light-on-surface-variant" for="form-kategori">Kategori</label>
+              <button id="open-category-modal-btn" type="button" class="inline-flex items-center gap-1 px-2 py-1 rounded text-light-primary font-label text-label-sm hover:bg-light-surface-container-low transition-colors" aria-haspopup="dialog">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+                <span>Tambah kategori</span>
+              </button>
+            </div>
+            <select id="form-kategori" class="w-full rounded border border-light-surface-container-highest text-body-md"></select>
+          </div>
+          <div>
+            <label class="block font-label text-label-sm text-light-on-surface-variant mb-1" for="form-stasiun">Stasiun / Lokasi</label>
+            <input id="form-stasiun" type="text" required placeholder="Contoh: Nagreg" class="w-full rounded border border-light-surface-container-highest text-body-md">
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div>
+            <label id="label-col1" class="block font-label text-label-sm text-light-on-surface-variant mb-1" for="form-col1">Kolom 1</label>
+            <input id="form-col1" type="text" required class="w-full rounded border border-light-surface-container-highest text-body-md">
+          </div>
+          <div>
+            <label id="label-col2" class="block font-label text-label-sm text-light-on-surface-variant mb-1" for="form-col2">Kolom 2</label>
+            <input id="form-col2" type="text" required class="w-full rounded border border-light-surface-container-highest text-body-md">
+          </div>
+          <div>
+            <label id="label-col3" class="block font-label text-label-sm text-light-on-surface-variant mb-1" for="form-col3">Kolom 3</label>
+            <input id="form-col3" type="text" required class="w-full rounded border border-light-surface-container-highest text-body-md">
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div>
+            <label class="block font-label text-label-sm text-light-on-surface-variant mb-1" for="form-overhaul">Tahun Overhaul</label>
+            <input id="form-overhaul" type="text" placeholder="2025 / -" class="w-full rounded border border-light-surface-container-highest text-body-md">
+          </div>
+          <div>
+            <label class="block font-label text-label-sm text-light-on-surface-variant mb-1" for="form-status">Status</label>
+            <select id="form-status" class="w-full rounded border border-light-surface-container-highest text-body-md">
+              <option value="SUDAH">SUDAH</option>
+              <option value="BELUM">BELUM</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-label text-label-sm text-light-on-surface-variant mb-1" for="form-penggantian">Penggantian</label>
+            <input id="form-penggantian" type="text" placeholder="2027" class="w-full rounded border border-light-surface-container-highest text-body-md">
+          </div>
+        </div>
+        <div class="flex items-center justify-between pt-2 border-t border-light-outline-variant">
+          <button id="delete-asset-btn" type="button" class="hidden px-3 py-2 rounded text-light-error hover:bg-light-error-container font-label text-label-lg">Hapus</button>
+          <div class="flex items-center gap-2 ml-auto">
+            <button type="button" id="cancel-modal-btn" class="px-4 py-2 rounded border border-light-outline-variant text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-low">Batal</button>
+            <button type="submit" class="px-4 py-2 rounded bg-kai-orange text-on-kai-orange font-label text-label-lg hover:bg-light-secondary hover:text-light-on-secondary">Simpan</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="category-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-light-inverse-surface/60" role="dialog" aria-modal="true" aria-labelledby="category-modal-title">
+    <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md max-w-lg w-full overflow-hidden shadow-xl">
+      <div class="px-5 py-4 border-b border-light-outline-variant flex items-center justify-between">
+        <div>
+          <h3 id="category-modal-title" class="font-headline text-headline-md text-light-primary">Tambah Kategori</h3>
+          <p class="font-body text-body-sm text-light-on-surface-variant mt-1">Isi judul tabel dan tiga kolom untuk kategori baru.</p>
+        </div>
+        <button id="close-category-modal-btn" type="button" class="p-1 rounded text-light-on-surface-variant hover:bg-light-surface-container-low" aria-label="Tutup form kategori">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <form id="category-form" class="p-5 flex flex-col gap-4">
+        <div>
+          <label for="category-name" class="block font-label text-label-sm text-light-on-surface-variant mb-1">Nama kategori</label>
+          <input id="category-name" type="text" required maxlength="50" placeholder="Contoh: Peralatan Bengkel" class="w-full rounded border border-light-surface-container-highest text-body-md">
+        </div>
+        <div>
+          <label for="category-title" class="block font-label text-label-sm text-light-on-surface-variant mb-1">Judul tabel</label>
+          <input id="category-title" type="text" required maxlength="80" placeholder="Contoh: Inventaris Peralatan Bengkel" class="w-full rounded border border-light-surface-container-highest text-body-md">
+        </div>
+        <fieldset class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <legend class="col-span-full font-label text-label-sm text-light-on-surface-variant mb-1">Nama tiga kolom tabel</legend>
+          <div>
+            <label for="category-col1" class="block font-label text-label-sm text-light-on-surface-variant mb-1">Kolom 1</label>
+            <input id="category-col1" type="text" required maxlength="40" placeholder="Jenis" class="w-full rounded border border-light-surface-container-highest text-body-md">
+          </div>
+          <div>
+            <label for="category-col2" class="block font-label text-label-sm text-light-on-surface-variant mb-1">Kolom 2</label>
+            <input id="category-col2" type="text" required maxlength="40" placeholder="Spesifikasi" class="w-full rounded border border-light-surface-container-highest text-body-md">
+          </div>
+          <div>
+            <label for="category-col3" class="block font-label text-label-sm text-light-on-surface-variant mb-1">Kolom 3</label>
+            <input id="category-col3" type="text" required maxlength="40" placeholder="Keterangan" class="w-full rounded border border-light-surface-container-highest text-body-md">
+          </div>
+        </fieldset>
+        <p id="category-error" role="alert" class="hidden font-body text-body-sm text-light-error"></p>
+        <div class="flex items-center justify-end gap-2 pt-2 border-t border-light-outline-variant">
+          <button type="button" id="cancel-category-modal-btn" class="px-4 py-2 rounded border border-light-outline-variant text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-low">Batal</button>
+          <button type="submit" class="px-4 py-2 rounded bg-kai-orange text-on-kai-orange font-label text-label-lg hover:bg-light-secondary hover:text-light-on-secondary">Simpan Kategori</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="location-asset-modal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-light-inverse-surface/60 p-4" role="dialog" aria-modal="true" aria-labelledby="location-asset-modal-title">
+    <div class="max-h-[92vh] w-full max-w-xl overflow-y-auto rounded-md border border-light-outline-variant bg-light-surface-container-lowest shadow-xl">
+      <header class="sticky top-0 z-10 flex items-center justify-between gap-3 border-b border-light-outline-variant bg-light-surface-container-lowest px-4 py-3 sm:px-5">
+        <h2 id="location-asset-modal-title" class="font-headline text-headline-md text-light-primary">Tambah Aset</h2>
+        <button id="close-location-asset-modal" type="button" aria-label="Tutup form aset" class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-light-on-surface-variant hover:bg-light-surface-container-low">
+          <span class="material-symbols-outlined" aria-hidden="true">close</span>
+        </button>
+      </header>
+      <form id="location-asset-form" class="flex flex-col gap-4 p-4 sm:p-5">
+        <input id="location-asset-id" type="hidden">
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <label class="flex flex-col gap-1 font-label text-label-sm text-light-on-surface-variant" for="location-asset-location">Lokasi
+            <select id="location-asset-location" required class="rounded border border-light-surface-container-highest bg-white px-3 py-2 font-body text-body-sm"></select>
+          </label>
+          <label class="flex flex-col gap-1 font-label text-label-sm text-light-on-surface-variant" for="location-asset-code">Kode
+            <input id="location-asset-code" type="text" required maxlength="12" placeholder="A" class="rounded border border-light-surface-container-highest bg-white px-3 py-2 font-body text-body-sm">
+          </label>
+        </div>
+        <label class="flex flex-col gap-1 font-label text-label-sm text-light-on-surface-variant" for="location-asset-name">Nama Aset
+          <input id="location-asset-name" type="text" required maxlength="120" class="rounded border border-light-surface-container-highest bg-white px-3 py-2 font-body text-body-sm">
+        </label>
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <label class="flex flex-col gap-1 font-label text-label-sm text-light-on-surface-variant" for="location-asset-units">Jumlah Unit
+            <input id="location-asset-units" type="number" min="1" max="1000000" step="1" required class="rounded border border-light-surface-container-highest bg-white px-3 py-2 font-mono text-body-sm tabular-nums">
+          </label>
+          <label class="flex flex-col gap-1 font-label text-label-sm text-light-on-surface-variant" for="location-asset-wo-key">Kategori WO
+            <select id="location-asset-wo-key" required class="rounded border border-light-surface-container-highest bg-white px-3 py-2 font-body text-body-sm"></select>
+          </label>
+        </div>
+        <label class="flex flex-col gap-1 font-label text-label-sm text-light-on-surface-variant" for="location-asset-photo">Foto (opsional)
+          <input id="location-asset-photo" type="file" accept="image/png,image/jpeg,image/webp,.png,.jpg,.jpeg,.webp" class="w-full rounded border border-light-surface-container-highest bg-white px-3 py-2 font-body text-body-sm file:mr-3 file:rounded file:border-0 file:bg-light-surface-container-low file:px-3 file:py-1 file:font-label file:text-label-sm">
+        </label>
+        <div class="flex flex-wrap items-center gap-3">
+          <img id="location-asset-photo-preview" alt="Pratinjau foto aset" class="hidden max-h-36 max-w-full rounded border border-light-outline-variant object-contain">
+          <span id="location-asset-photo-empty" class="font-body text-body-sm text-light-on-surface-variant">Belum ada foto.</span>
+          <button id="remove-location-asset-photo" type="button" class="hidden font-label text-label-sm text-light-error hover:underline">Hapus foto</button>
+        </div>
+        <p id="location-asset-form-status" role="status" aria-live="polite" class="hidden font-body text-body-sm text-light-error"></p>
+        <div class="flex flex-wrap justify-end gap-2 border-t border-light-outline-variant pt-3">
+          <button id="cancel-location-asset-modal" type="button" class="rounded border border-light-outline-variant px-4 py-2 font-label text-label-sm text-light-primary hover:bg-light-surface-container-low">Batal</button>
+          <button type="submit" class="rounded bg-kai-orange px-4 py-2 font-label text-label-sm text-on-kai-orange hover:bg-light-secondary hover:text-light-on-secondary">Simpan Aset</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <dialog id="location-asset-photo-dialog" aria-labelledby="location-asset-photo-title" class="max-h-[calc(100vh-2rem)] w-[calc(100%-2rem)] max-w-3xl overflow-hidden rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-0 text-light-on-surface shadow-xl">
+    <header class="flex items-center justify-between gap-3 border-b border-light-outline-variant px-4 py-3">
+      <h2 id="location-asset-photo-title" class="min-w-0 break-words font-headline text-headline-md text-light-primary"></h2>
+      <button type="button" data-close-location-asset-photo aria-label="Tutup foto aset" class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full hover:bg-light-surface-container-low">
+        <span class="material-symbols-outlined" aria-hidden="true">close</span>
+      </button>
+    </header>
+    <div class="max-h-[80vh] overflow-auto p-3 sm:p-5">
+      <img id="location-asset-photo-zoom" alt="" class="mx-auto max-h-[72vh] max-w-full object-contain">
+    </div>
+  </dialog>
+
+  <script>
+    (function () {
+      var STORAGE_KEY = 'stl27_aset_overhaul_v1';
+      var CATEGORY_STORAGE_KEY = 'stl27_aset_categories_v1';
+      var LOCATION_ASSETS_STORAGE_KEY = 'stl27_location_assets_v1';
+      var LOCATION_ASSET_GROUPS = [
+        {
+          label: 'Stasiun',
+          locations: [
+            { value: 'CCL', label: 'CCL' },
+            { value: 'NG', label: 'NG' },
+            { value: 'LBJ', label: 'LBJ' },
+            { value: 'LL', label: 'LL' },
+            { value: 'KRAI', label: 'KRAI' },
+            { value: 'Tower R.27', label: 'Tower R.27' }
+          ]
+        },
+        {
+          label: 'Petak Jalan / JPL',
+          locations: [
+            { value: 'CCL-NG', label: 'CCL-NG' },
+            { value: 'NG-LBJ', label: 'NG-LBJ' },
+            { value: 'LBJ-LL', label: 'LBJ-LL' },
+            { value: 'LL-KRAI', label: 'LL-KRAI' },
+            { value: 'KRAI-CB', label: 'KRAI-CB' },
+            { value: 'JPL 193–221', label: 'JPL 193–221' }
+          ]
+        }
+      ];
+      var LOCATION_ASSET_EXTRAS = [
+        { key: 'a94', label: 'A94 — Pengawasan Mitra Kerja / Perbaikan' },
+        { key: 'a95', label: 'A95 — Pemeriksa Hasil Perawatan' }
+      ];
+
+      var DEFAULT_CATEGORIES = [
+        { id: 'peralatan-dalam', label: 'Peralatan Dalam', title: 'Peralatan Dalam Sinyal Mekanik', cols: ['Lemari Mistar', 'Lemari Blok', 'Perkakas Hendel'] },
+        { id: 'wesel', label: 'Wesel', title: 'Wesel & Perlengkapan Penguncian', cols: ['Unit Wesel', 'Tipe Pengunci', 'Pelayanan'] },
+        { id: 'peraga-sinyal', label: 'Peraga Sinyal', title: 'Peraga Sinyal Mekanik & Elektrik', cols: ['Tiang Sinyal', 'Aspek / Lengan', 'Lampu / Reflektor'] },
+        { id: 'saluran-kawat', label: 'Saluran Kawat', title: 'Saluran Kawat & Roda Pembalik', cols: ['Panjang (m)', 'Jalur Kawat', 'Tiang / Rol'] },
+        { id: 'jpl', label: 'JPL', title: 'Perlintasan Sebidang (JPL)', cols: ['Nomor JPL', 'KM / Lintas', 'Sistem Palang'] },
+        { id: 'catu-daya', label: 'Catu Daya', title: 'Catu Daya & Baterai Cadangan', cols: ['Panel Utama', 'Bank Baterai', 'Genset / UPS'] },
+        { id: 'telekomunikasi-fo', label: 'Telekomunikasi & FO', title: 'Telekomunikasi & Fiber Optik', cols: ['Perangkat Sentral', 'Rute FO (km)', 'Radio / Trunk'] }
+      ];
+      var CATEGORIES = DEFAULT_CATEGORIES.slice();
+
+      var SEED_DATA = [
+        { id: '1', kategori: 'peralatan-dalam', stasiun: 'Nagreg', col1: 'S&H (28 Ganda)', col2: 'S&H (4 Ganda)', col3: 'S&H (12)', overhaul: '2025', status: 'SUDAH', penggantian: '2027' },
+        { id: '2', kategori: 'peralatan-dalam', stasiun: 'Lebakjero', col1: 'S&H (28 Ganda)', col2: 'S&H (4 Ganda)', col3: 'S&H (12)', overhaul: '2025', status: 'SUDAH', penggantian: '2027' },
+        { id: '3', kategori: 'peralatan-dalam', stasiun: 'Leles', col1: 'S&H (20 Ganda)', col2: 'S&H (4 Ganda)', col3: 'S&H (9)', overhaul: '2025', status: 'SUDAH', penggantian: '2027' },
+        { id: '4', kategori: 'peralatan-dalam', stasiun: 'Karangsari', col1: 'S&H (28 Ganda)', col2: 'S&H (4 Ganda)', col3: 'S&H (12)', overhaul: '2025', status: 'SUDAH', penggantian: '2027' },
+
+        { id: '5', kategori: 'wesel', stasiun: 'Nagreg', col1: 'Wesel 1–12', col2: 'Kunci Mekanik', col3: 'Sentralisasi', overhaul: '2025', status: 'SUDAH', penggantian: '2027' },
+        { id: '6', kategori: 'wesel', stasiun: 'Lebakjero', col1: 'Wesel 1–10', col2: 'Kunci Mekanik', col3: 'Sentralisasi', overhaul: '2024', status: 'SUDAH', penggantian: '2026' },
+        { id: '7', kategori: 'wesel', stasiun: 'Leles', col1: 'Wesel 1–8', col2: 'Kunci Mekanik', col3: 'Lokal', overhaul: '-', status: 'BELUM', penggantian: '2026' },
+        { id: '8', kategori: 'wesel', stasiun: 'Karangsari', col1: 'Wesel 1–10', col2: 'Kunci Mekanik', col3: 'Sentralisasi', overhaul: '2025', status: 'SUDAH', penggantian: '2027' },
+
+        { id: '9', kategori: 'peraga-sinyal', stasiun: 'Nagreg', col1: 'Sinyal Masuk & Keluar', col2: 'Semaphore 2 Aspek', col3: 'Minyak / LED', overhaul: '2025', status: 'SUDAH', penggantian: '2028' },
+        { id: '10', kategori: 'peraga-sinyal', stasiun: 'Lebakjero', col1: 'Sinyal Masuk & Keluar', col2: 'Semaphore 2 Aspek', col3: 'Minyak / LED', overhaul: '2025', status: 'SUDAH', penggantian: '2028' },
+        { id: '11', kategori: 'peraga-sinyal', stasiun: 'Leles', col1: 'Sinyal Masuk & Keluar', col2: 'Semaphore 2 Aspek', col3: 'Minyak / LED', overhaul: '-', status: 'BELUM', penggantian: '2027' },
+        { id: '12', kategori: 'peraga-sinyal', stasiun: 'Karangsari', col1: 'Sinyal Masuk & Keluar', col2: 'Semaphore 2 Aspek', col3: 'Minyak / LED', overhaul: '2025', status: 'SUDAH', penggantian: '2028' },
+
+        { id: '13', kategori: 'saluran-kawat', stasiun: 'Nagreg', col1: '1.420 m', col2: 'Kawat Baja 4 mm', col3: 'Rol Ganda', overhaul: '2025', status: 'SUDAH', penggantian: '2027' },
+        { id: '14', kategori: 'saluran-kawat', stasiun: 'Lebakjero', col1: '1.180 m', col2: 'Kawat Baja 4 mm', col3: 'Rol Ganda', overhaul: '2024', status: 'SUDAH', penggantian: '2026' },
+        { id: '15', kategori: 'saluran-kawat', stasiun: 'Leles', col1: '960 m', col2: 'Kawat Baja 4 mm', col3: 'Rol Tunggal', overhaul: '2025', status: 'SUDAH', penggantian: '2027' },
+        { id: '16', kategori: 'saluran-kawat', stasiun: 'Karangsari', col1: '1.250 m', col2: 'Kawat Baja 4 mm', col3: 'Rol Ganda', overhaul: '2025', status: 'SUDAH', penggantian: '2027' },
+
+        { id: '17', kategori: 'jpl', stasiun: 'Nagreg', col1: 'JPL 194', col2: 'KM 198+450', col3: 'Palang Elektrik', overhaul: '2025', status: 'SUDAH', penggantian: '2028' },
+        { id: '18', kategori: 'jpl', stasiun: 'Lebakjero', col1: 'JPL 201', col2: 'KM 205+120', col3: 'Pos Jaga', overhaul: '-', status: 'BELUM', penggantian: '2027' },
+        { id: '19', kategori: 'jpl', stasiun: 'Leles', col1: 'JPL 212', col2: 'KM 214+800', col3: 'Palang Elektrik', overhaul: '2025', status: 'SUDAH', penggantian: '2028' },
+        { id: '20', kategori: 'jpl', stasiun: 'Karangsari', col1: 'JPL 219', col2: 'KM 221+300', col3: 'Rambu & Marka', overhaul: '2024', status: 'SUDAH', penggantian: '2026' },
+
+        { id: '21', kategori: 'catu-daya', stasiun: 'Nagreg', col1: 'Rectifier 48V', col2: 'Ni-Cd 200Ah', col3: 'Genset 15 kVA', overhaul: '2025', status: 'SUDAH', penggantian: '2028' },
+        { id: '22', kategori: 'catu-daya', stasiun: 'Lebakjero', col1: 'Rectifier 48V', col2: 'Ni-Cd 150Ah', col3: 'UPS 5 kVA', overhaul: '2025', status: 'SUDAH', penggantian: '2027' },
+        { id: '23', kategori: 'catu-daya', stasiun: 'Leles', col1: 'Panel Distribusi', col2: 'Ni-Cd 150Ah', col3: 'UPS 5 kVA', overhaul: '2024', status: 'SUDAH', penggantian: '2026' },
+        { id: '24', kategori: 'catu-daya', stasiun: 'Karangsari', col1: 'Rectifier 48V', col2: 'Ni-Cd 200Ah', col3: 'Genset 10 kVA', overhaul: '2025', status: 'SUDAH', penggantian: '2028' },
+
+        { id: '25', kategori: 'telekomunikasi-fo', stasiun: 'Nagreg', col1: 'PABX Resor', col2: '14,2 km', col3: 'HT & Telepon Blok', overhaul: '2025', status: 'SUDAH', penggantian: '2028' },
+        { id: '26', kategori: 'telekomunikasi-fo', stasiun: 'Lebakjero', col1: 'Terminal FO', col2: '9,8 km', col3: 'Telepon Blok', overhaul: '2025', status: 'SUDAH', penggantian: '2027' },
+        { id: '27', kategori: 'telekomunikasi-fo', stasiun: 'Leles', col1: 'Terminal FO', col2: '11,4 km', col3: 'Telepon Blok', overhaul: '-', status: 'BELUM', penggantian: '2027' },
+        { id: '28', kategori: 'telekomunikasi-fo', stasiun: 'Karangsari', col1: 'Terminal FO', col2: '8,6 km', col3: 'Telepon Blok', overhaul: '2025', status: 'SUDAH', penggantian: '2028' }
+      ];
+
+      var storageNotice = document.getElementById('storage-notice');
+      var locationAssetStatus = document.getElementById('location-asset-status');
+      var locationAssetFormStatus = document.getElementById('location-asset-form-status');
+      var locationAssets = loadLocationAssets();
+      var editingLocationAssetId = null;
+      var pendingLocationAssetPhoto = '';
+
+      function showStorageNotice(message) {
+        storageNotice.textContent = message;
+        storageNotice.classList.toggle('hidden', !message);
+      }
+
+      function showLocationAssetStatus(message, isError) {
+        locationAssetStatus.textContent = message || '';
+        locationAssetStatus.classList.toggle('hidden', !message);
+        locationAssetStatus.classList.toggle('border-light-error', Boolean(message && isError));
+        locationAssetStatus.classList.toggle('bg-light-error-container', Boolean(message && isError));
+        locationAssetStatus.classList.toggle('text-light-on-error-container', Boolean(message && isError));
+        locationAssetStatus.classList.toggle('border-success-dot', Boolean(message && !isError));
+        locationAssetStatus.classList.toggle('bg-success-container', Boolean(message && !isError));
+        locationAssetStatus.classList.toggle('text-on-success-container', Boolean(message && !isError));
+      }
+
+      function showLocationAssetFormStatus(message, isError) {
+        locationAssetFormStatus.textContent = message || '';
+        locationAssetFormStatus.classList.toggle('hidden', !message);
+        locationAssetFormStatus.classList.toggle('text-light-error', Boolean(message && isError));
+        locationAssetFormStatus.classList.toggle('text-light-on-surface-variant', Boolean(message && !isError));
+      }
+
+      function getLocationAssetCategories() {
+        return window.ResorSettings.getMasterAssets().map(function (asset) {
+          return { key: asset.key, label: asset.label };
+        }).concat(LOCATION_ASSET_EXTRAS);
+      }
+
+      function isValidLocationAsset(asset) {
+        return asset && typeof asset === 'object' &&
+          typeof asset.id === 'string' && asset.id.length > 0 &&
+          LOCATION_ASSET_GROUPS.some(function (group) {
+            return group.locations.some(function (location) { return location.value === asset.location; });
+          }) &&
+          typeof asset.code === 'string' && asset.code.trim().length > 0 &&
+          typeof asset.name === 'string' && asset.name.trim().length > 0 &&
+          Number.isInteger(Number(asset.units)) && Number(asset.units) > 0 &&
+          getLocationAssetCategories().some(function (category) { return category.key === asset.woAssetKey; }) &&
+          (asset.photoDataUrl === '' ||
+            (typeof asset.photoDataUrl === 'string' && /^data:image\/(?:webp|jpeg|png);base64,/i.test(asset.photoDataUrl)));
+      }
+
+      function loadLocationAssets() {
+        var serialized;
+        try {
+          serialized = window.localStorage.getItem(LOCATION_ASSETS_STORAGE_KEY);
+        } catch (error) {
+          console.error('Daftar aset lokasi tidak dapat dibaca dari penyimpanan browser:', error);
+          showLocationAssetStatus('Penyimpanan Daftar Aset tidak dapat dibaca (' + error.message + ').', true);
+          return [];
+        }
+        if (serialized === null) return [];
+        try {
+          var parsed = JSON.parse(serialized);
+          if (!Array.isArray(parsed) || !parsed.every(isValidLocationAsset)) {
+            throw new Error('Format data aset lokasi tidak valid.');
+          }
+          return parsed;
+        } catch (error) {
+          console.error('Data Daftar Aset tidak valid:', error);
+          showLocationAssetStatus('Data Daftar Aset tidak dapat dibaca (' + error.message + ').', true);
+          return [];
+        }
+      }
+
+      function saveLocationAssets(nextAssets) {
+        try {
+          window.localStorage.setItem(LOCATION_ASSETS_STORAGE_KEY, JSON.stringify(nextAssets));
+          locationAssets = nextAssets;
+          showLocationAssetStatus('Perubahan Daftar Aset tersimpan di browser ini.', false);
+          renderLocationAssetGroups();
+          return true;
+        } catch (error) {
+          console.error('Daftar Aset gagal disimpan:', error);
+          var quotaExceeded = error && (error.name === 'QuotaExceededError' || error.code === 22 || error.code === 1014);
+          showLocationAssetStatus(quotaExceeded
+            ? 'Penyimpanan browser penuh. Hapus foto lama atau pilih gambar beresolusi lebih rendah, lalu coba lagi.'
+            : 'Daftar Aset gagal disimpan di browser (' + error.message + ').', true);
+          return false;
+        }
+      }
+
+      function getSeedData() {
+        return SEED_DATA.map(function (item) { return Object.assign({}, item); });
+      }
+
+      function isValidCategory(category) {
+        return category && typeof category === 'object' &&
+          typeof category.id === 'string' && category.id.length > 0 &&
+          typeof category.label === 'string' && category.label.trim().length > 0 &&
+          typeof category.title === 'string' && category.title.trim().length > 0 &&
+          Array.isArray(category.cols) && category.cols.length === 3 &&
+          category.cols.every(function (column) {
+            return typeof column === 'string' && column.trim().length > 0;
+          });
+      }
+
+      function loadCategories() {
+        var raw;
+        try {
+          raw = window.localStorage.getItem(CATEGORY_STORAGE_KEY);
+        } catch (error) {
+          showStorageNotice('Penyimpanan kategori tidak dapat dibaca (' + error.message + '). Kategori bawaan dimuat.');
+          return DEFAULT_CATEGORIES.slice();
+        }
+        if (raw === null) return DEFAULT_CATEGORIES.slice();
+
+        var parsed;
+        try {
+          parsed = JSON.parse(raw);
+        } catch (error) {
+          showStorageNotice('Data kategori lokal tidak valid (' + error.message + '). Kategori bawaan dimuat.');
+          return DEFAULT_CATEGORIES.slice();
+        }
+        var ids = {};
+        var validList = Array.isArray(parsed) && parsed.every(function (category) {
+          if (!isValidCategory(category) || ids[category.id]) return false;
+          ids[category.id] = true;
+          return true;
+        });
+        var hasDefaults = validList && DEFAULT_CATEGORIES.every(function (category) {
+          return ids[category.id];
+        });
+        if (hasDefaults) return parsed;
+
+        showStorageNotice('Format data kategori lokal tidak sesuai. Kategori bawaan dimuat.');
+        return DEFAULT_CATEGORIES.slice();
+      }
+
+      function saveCategories(categories) {
+        try {
+          window.localStorage.setItem(CATEGORY_STORAGE_KEY, JSON.stringify(categories));
+          CATEGORIES = categories;
+          showStorageNotice('');
+          return true;
+        } catch (error) {
+          showStorageNotice('Kategori belum tersimpan karena penyimpanan lokal gagal (' + error.message + ').');
+          return false;
+        }
+      }
+
+      function isValidAsset(item) {
+        return item && typeof item === 'object' &&
+          typeof item.id === 'string' &&
+          CATEGORIES.some(function (category) { return category.id === item.kategori; }) &&
+          ['stasiun', 'col1', 'col2', 'col3', 'overhaul', 'penggantian'].every(function (key) {
+            return typeof item[key] === 'string';
+          }) &&
+          (item.status === 'SUDAH' || item.status === 'BELUM');
+      }
+
+      function loadItems() {
+        var raw;
+        try {
+          raw = window.localStorage.getItem(STORAGE_KEY);
+        } catch (error) {
+          showStorageNotice('Penyimpanan lokal tidak dapat dibaca (' + error.message + '). Data awal dimuat.');
+          return getSeedData();
+        }
+        if (raw === null) return getSeedData();
+
+        var parsed;
+        try {
+          parsed = JSON.parse(raw);
+        } catch (error) {
+          showStorageNotice('Data penyimpanan lokal tidak valid (' + error.message + '). Data awal dimuat.');
+          return getSeedData();
+        }
+        if (Array.isArray(parsed) && parsed.every(isValidAsset)) return parsed;
+
+        showStorageNotice('Format data penyimpanan lokal tidak sesuai. Data awal dimuat.');
+        return getSeedData();
+      }
+
+      function saveItems(items) {
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+          showStorageNotice('');
+          return true;
+        } catch (error) {
+          showStorageNotice('Perubahan hanya tersimpan sementara karena penyimpanan lokal gagal (' + error.message + ').');
+          return false;
+        }
+      }
+
+      CATEGORIES = loadCategories();
+      var items = loadItems();
+      var activeCategory = CATEGORIES[0].id;
+      var activeStatusFilter = 'ALL';
+      var searchQuery = '';
+
+      function getCategoryMeta(id) {
+        return CATEGORIES.find(function (c) { return c.id === id; }) || CATEGORIES[0];
+      }
+
+      function renderTabs() {
+        var tablist = document.getElementById('category-tablist');
+        tablist.innerHTML = '';
+        CATEGORIES.forEach(function (cat) {
+          var selected = cat.id === activeCategory;
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.setAttribute('role', 'tab');
+          btn.setAttribute('aria-selected', selected ? 'true' : 'false');
+          btn.className = 'cat-tab py-1.5 px-3.5 rounded font-label text-label-sm transition-colors duration-state-change whitespace-nowrap ' +
+            (selected
+              ? 'bg-light-primary text-light-on-primary'
+              : 'text-light-on-surface-variant hover:text-light-on-surface');
+          btn.textContent = cat.label;
+          btn.addEventListener('click', function () {
+            activeCategory = cat.id;
+            activeStatusFilter = 'ALL';
+            window.addEventListener('storage', function (event) {
+              if (event.key === LOCATION_ASSETS_STORAGE_KEY || event.key === null) {
+                locationAssets = loadLocationAssets();
+                renderLocationAssetGroups();
+              }
+            });
+
+            renderAll();
+          });
+          tablist.appendChild(btn);
+        });
+      }
+
+      function renderAll() {
+        renderTabs();
+        var meta = getCategoryMeta(activeCategory);
+        var catItems = items.filter(function (i) { return i.kategori === activeCategory; });
+
+        var total = catItems.length;
+        var sudah = catItems.filter(function (i) { return i.status === 'SUDAH'; }).length;
+        var belum = total - sudah;
+        var pct = total ? Math.round((sudah / total) * 100) : 0;
+
+        document.getElementById('kpi-total').textContent = total + ' Stasiun';
+        document.getElementById('kpi-sudah').textContent = String(sudah);
+        document.getElementById('kpi-sudah-pct').textContent = pct + '%';
+        document.getElementById('kpi-belum').textContent = String(belum);
+        document.getElementById('kpi-belum-badge').textContent = belum === 0 ? 'Terkendali' : 'Perlu Jadwal';
+
+        document.querySelectorAll('.kpi-filter').forEach(function (el) {
+          var f = el.getAttribute('data-status-filter');
+          var active = f === activeStatusFilter;
+          el.classList.toggle('border-2', active);
+          el.classList.toggle('border-light-primary', active && f === 'ALL');
+          el.classList.toggle('border-success-dot', active && f === 'SUDAH');
+          el.classList.toggle('border-warning-dot', active && f === 'BELUM');
+        });
+
+        // Header tabel
+        var headRow = document.getElementById('table-head-row');
+        var headers = ['Stasiun'].concat(meta.cols, ['Overhaul', 'Status', 'Penggantian', 'Aksi']);
+        headRow.innerHTML = headers.map(function (h) {
+          return '<th scope="col" class="px-5 py-3 font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider whitespace-nowrap">' + escapeHtml(h) + '</th>';
+        }).join('');
+
+        // Filter baris
+        var q = searchQuery.trim().toLowerCase();
+        var filtered = catItems.filter(function (row) {
+          if (activeStatusFilter !== 'ALL' && row.status !== activeStatusFilter) return false;
+          if (!q) return true;
+          return [row.stasiun, row.col1, row.col2, row.col3, row.overhaul, row.status, row.penggantian]
+            .join(' ')
+            .toLowerCase()
+            .indexOf(q) !== -1;
+        });
+
+        document.getElementById('table-title').textContent = meta.title;
+        document.getElementById('table-count').textContent = filtered.length + ' dari ' + total + ' Unit Ditampilkan';
+
+        var tbody = document.getElementById('table-body');
+        if (!filtered.length) {
+          tbody.innerHTML = '<tr><td colspan="8" class="px-5 py-8 text-center font-body text-body-md text-light-on-surface-variant">Tidak ada data aset yang cocok dengan filter saat ini.</td></tr>';
+          return;
+        }
+
+        tbody.innerHTML = filtered.map(function (row) {
+          var badge = row.status === 'SUDAH'
+            ? '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">SUDAH</span>'
+            : '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">BELUM</span>';
+
+          return (
+            '<tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">' +
+              '<td class="px-5 py-3.5 font-body text-body-md font-semibold text-light-primary whitespace-nowrap">' + escapeHtml(row.stasiun) + '</td>' +
+              '<td class="px-5 py-3.5 font-mono text-mono-sm text-light-on-surface tabular-nums whitespace-nowrap">' + escapeHtml(row.col1) + '</td>' +
+              '<td class="px-5 py-3.5 font-mono text-mono-sm text-light-on-surface tabular-nums whitespace-nowrap">' + escapeHtml(row.col2) + '</td>' +
+              '<td class="px-5 py-3.5 font-mono text-mono-sm text-light-on-surface tabular-nums whitespace-nowrap">' + escapeHtml(row.col3) + '</td>' +
+              '<td class="px-5 py-3.5 font-mono text-mono-sm text-light-on-surface tabular-nums whitespace-nowrap">' + escapeHtml(row.overhaul || '-') + '</td>' +
+              '<td class="px-5 py-3.5 whitespace-nowrap"><button type="button" data-toggle-status="' + escapeHtml(row.id) + '" title="Klik untuk ubah status">' + badge + '</button></td>' +
+              '<td class="px-5 py-3.5 font-mono text-mono-sm text-light-on-surface-variant tabular-nums whitespace-nowrap">' + escapeHtml(row.penggantian || '-') + '</td>' +
+              '<td class="px-5 py-3.5 whitespace-nowrap"><button type="button" data-edit-id="' + escapeHtml(row.id) + '" class="text-light-primary hover:underline font-label text-label-sm">Edit</button></td>' +
+            '</tr>'
+          );
+        }).join('');
+
+        tbody.querySelectorAll('[data-toggle-status]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            if (!window.ResorAuth.requireLogin()) return;
+            var id = btn.getAttribute('data-toggle-status');
+            items = items.map(function (it) {
+              if (it.id !== id) return it;
+              var nextStatus = it.status === 'SUDAH' ? 'BELUM' : 'SUDAH';
+              return Object.assign({}, it, {
+                status: nextStatus,
+                overhaul: nextStatus === 'SUDAH' && (!it.overhaul || it.overhaul === '-') ? '2026' : it.overhaul
+              });
+            });
+            saveItems(items);
+            renderAll();
+          });
+        });
+
+        tbody.querySelectorAll('[data-edit-id]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            if (!window.ResorAuth.requireLogin()) return;
+            var id = btn.getAttribute('data-edit-id');
+            var target = items.find(function (it) { return it.id === id; });
+            if (target) openModal(target);
+          });
+        });
+      }
+
+      function escapeHtml(str) {
+        return String(str || '').replace(/[&<>"']/g, function (m) {
+          return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[m];
+        });
+      }
+
+      function getLocationLabel(value) {
+        for (var i = 0; i < LOCATION_ASSET_GROUPS.length; i++) {
+          var location = LOCATION_ASSET_GROUPS[i].locations.find(function (item) { return item.value === value; });
+          if (location) return location.label;
+        }
+        return value;
+      }
+
+      function populateLocationAssetOptions() {
+        var locationSelect = document.getElementById('location-asset-location');
+        var woKeySelect = document.getElementById('location-asset-wo-key');
+        LOCATION_ASSET_GROUPS.forEach(function (group) {
+          var optgroup = document.createElement('optgroup');
+          optgroup.label = group.label;
+          group.locations.forEach(function (location) {
+            optgroup.appendChild(new Option(location.label, location.value));
+          });
+          locationSelect.appendChild(optgroup);
+        });
+        getLocationAssetCategories().forEach(function (category) {
+          woKeySelect.appendChild(new Option(category.label, category.key));
+        });
+      }
+
+      function showLocationAssetPhoto(asset) {
+        var dialog = document.getElementById('location-asset-photo-dialog');
+        var image = document.getElementById('location-asset-photo-zoom');
+        document.getElementById('location-asset-photo-title').textContent = asset.code + ' · ' + asset.name;
+        image.src = asset.photoDataUrl;
+        image.alt = 'Foto ' + asset.name + ' di ' + getLocationLabel(asset.location);
+        dialog.showModal();
+      }
+
+      function appendLocationAssetAction(parent, label, onClick, colorClass) {
+        var button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'rounded px-2 py-1 font-label text-label-sm ' + colorClass +
+          ' hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary';
+        button.textContent = label;
+        button.addEventListener('click', onClick);
+        parent.appendChild(button);
+      }
+
+      function renderLocationAssetGroups() {
+        var container = document.getElementById('location-asset-groups');
+        if (!container) return;
+        container.replaceChildren();
+        LOCATION_ASSET_GROUPS.forEach(function (group) {
+          var groupSection = document.createElement('section');
+          groupSection.className = 'flex flex-col gap-3';
+          var heading = document.createElement('h3');
+          heading.className = 'border-b border-light-outline-variant pb-2 font-headline text-title-lg text-light-primary';
+          heading.textContent = group.label;
+          groupSection.appendChild(heading);
+          var locationGrid = document.createElement('div');
+          locationGrid.className = 'grid min-w-0 grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3';
+
+          group.locations.forEach(function (location) {
+            var assetsAtLocation = locationAssets.filter(function (asset) {
+              return asset.location === location.value;
+            }).slice().sort(function (a, b) {
+              return a.code.localeCompare(b.code, 'id', { numeric: true });
+            });
+            var locationCard = document.createElement('section');
+            locationCard.className = 'min-w-0 rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-3 sm:p-4';
+            var locationHeader = document.createElement('div');
+            locationHeader.className = 'mb-3 flex items-center justify-between gap-2';
+            var locationTitle = document.createElement('h4');
+            locationTitle.className = 'font-label text-label-lg font-semibold text-light-on-surface';
+            locationTitle.textContent = location.label;
+            var countBadge = document.createElement('span');
+            countBadge.className = 'shrink-0 rounded-full bg-light-surface-container px-2.5 py-1 font-label text-label-sm text-light-on-surface-variant';
+            countBadge.textContent = assetsAtLocation.length + ' aset';
+            locationHeader.append(locationTitle, countBadge);
+            locationCard.appendChild(locationHeader);
+
+            var list = document.createElement('div');
+            list.className = 'flex flex-col gap-2';
+            if (!assetsAtLocation.length) {
+              var empty = document.createElement('p');
+              empty.className = 'rounded border border-dashed border-light-outline-variant px-3 py-4 text-center font-body text-body-sm text-light-on-surface-variant';
+              empty.textContent = 'Belum ada aset terdaftar.';
+              list.appendChild(empty);
+            }
+            assetsAtLocation.forEach(function (asset) {
+              var card = document.createElement('article');
+              card.className = 'flex min-w-0 flex-col gap-3 rounded border border-light-outline-variant bg-white p-3 sm:flex-row sm:items-center';
+              var detailRow = document.createElement('div');
+              detailRow.className = 'flex min-w-0 flex-1 items-center gap-3';
+
+              if (asset.photoDataUrl) {
+                var photoButton = document.createElement('button');
+                photoButton.type = 'button';
+                photoButton.className = 'h-16 w-16 shrink-0 overflow-hidden rounded border border-light-outline-variant focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary';
+                photoButton.setAttribute('aria-label', 'Perbesar foto ' + asset.name);
+                var photo = document.createElement('img');
+                photo.src = asset.photoDataUrl;
+                photo.alt = 'Thumbnail ' + asset.name;
+                photo.className = 'h-full w-full object-cover';
+                photoButton.appendChild(photo);
+                photoButton.addEventListener('click', function () { showLocationAssetPhoto(asset); });
+                detailRow.appendChild(photoButton);
+              } else {
+                var noPhoto = document.createElement('span');
+                noPhoto.className = 'flex h-16 w-16 shrink-0 items-center justify-center rounded border border-dashed border-light-outline-variant bg-light-surface-container-low text-light-on-surface-variant';
+                noPhoto.appendChild(Object.assign(document.createElement('span'), {
+                  className: 'material-symbols-outlined',
+                  textContent: 'image'
+                }));
+                noPhoto.setAttribute('aria-label', 'Tidak ada foto');
+                detailRow.appendChild(noPhoto);
+              }
+
+              var details = document.createElement('div');
+              details.className = 'min-w-0 flex-1';
+              var code = document.createElement('p');
+              code.className = 'font-mono text-label-sm font-semibold text-light-primary';
+              code.textContent = 'Kode ' + asset.code;
+              var name = document.createElement('h5');
+              name.className = 'break-words font-body text-body-md font-semibold text-light-on-surface';
+              name.textContent = asset.name;
+              var units = document.createElement('p');
+              units.className = 'mt-1 font-body text-body-sm text-light-on-surface-variant';
+              units.textContent = 'Jumlah Unit: ' + Number(asset.units).toLocaleString('id-ID');
+              var category = getLocationAssetCategories().find(function (item) { return item.key === asset.woAssetKey; });
+              var woCategory = document.createElement('p');
+              woCategory.className = 'mt-1 break-words font-body text-body-sm text-light-on-surface-variant';
+              woCategory.textContent = 'Kategori WO: ' + (category ? category.label : asset.woAssetKey);
+              details.append(code, name, units, woCategory);
+              detailRow.appendChild(details);
+
+              var actions = document.createElement('div');
+              actions.className = 'flex shrink-0 items-center justify-end gap-1 self-end sm:self-auto';
+              appendLocationAssetAction(actions, 'Edit', function () {
+                if (!window.ResorAuth.requireLogin()) return;
+                openLocationAssetModal(asset);
+              }, 'text-light-primary');
+              appendLocationAssetAction(actions, 'Hapus', function () {
+                if (!window.ResorAuth.requireLogin()) return;
+                if (!window.confirm('Hapus aset ' + asset.code + ' — ' + asset.name + '?')) return;
+                saveLocationAssets(locationAssets.filter(function (item) { return item.id !== asset.id; }));
+              }, 'text-light-error');
+              card.append(detailRow, actions);
+              list.appendChild(card);
+            });
+            locationCard.appendChild(list);
+            locationGrid.appendChild(locationCard);
+          });
+          groupSection.appendChild(locationGrid);
+          container.appendChild(groupSection);
+        });
+      }
+
+      function nextLocationAssetCode(location) {
+        var used = new Set(locationAssets.filter(function (asset) {
+          return asset.location === location;
+        }).map(function (asset) { return asset.code.trim().toUpperCase(); }));
+        for (var index = 0; index < 26; index++) {
+          var code = String.fromCharCode(65 + index);
+          if (!used.has(code)) return code;
+        }
+        return 'A' + (used.size + 1);
+      }
+
+      function updateLocationAssetPhotoPreview() {
+        var image = document.getElementById('location-asset-photo-preview');
+        var empty = document.getElementById('location-asset-photo-empty');
+        var removeButton = document.getElementById('remove-location-asset-photo');
+        image.classList.toggle('hidden', !pendingLocationAssetPhoto);
+        empty.classList.toggle('hidden', Boolean(pendingLocationAssetPhoto));
+        removeButton.classList.toggle('hidden', !pendingLocationAssetPhoto);
+        if (pendingLocationAssetPhoto) image.src = pendingLocationAssetPhoto;
+        else image.removeAttribute('src');
+      }
+
+      function openLocationAssetModal(asset, defaultLocation) {
+        if (!window.ResorAuth.requireLogin()) return;
+        var form = document.getElementById('location-asset-form');
+        form.reset();
+        editingLocationAssetId = asset ? asset.id : null;
+        pendingLocationAssetPhoto = asset ? asset.photoDataUrl : '';
+        document.getElementById('location-asset-modal-title').textContent = asset ? 'Edit Aset' : 'Tambah Aset';
+        document.getElementById('location-asset-id').value = asset ? asset.id : '';
+        var locationSelect = document.getElementById('location-asset-location');
+        locationSelect.value = asset ? asset.location : (defaultLocation || LOCATION_ASSET_GROUPS[0].locations[0].value);
+        var codeInput = document.getElementById('location-asset-code');
+        codeInput.value = asset ? asset.code : nextLocationAssetCode(locationSelect.value);
+        codeInput.dataset.autoGenerated = asset ? 'false' : 'true';
+        document.getElementById('location-asset-name').value = asset ? asset.name : '';
+        document.getElementById('location-asset-units').value = asset ? String(asset.units) : '1';
+        document.getElementById('location-asset-wo-key').value = asset ? asset.woAssetKey : getLocationAssetCategories()[0].key;
+        document.getElementById('location-asset-photo').value = '';
+        showLocationAssetFormStatus('', false);
+        showLocationAssetStatus('', false);
+        updateLocationAssetPhotoPreview();
+        var modal = document.getElementById('location-asset-modal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        document.getElementById('location-asset-name').focus();
+      }
+
+      function closeLocationAssetModal() {
+        var modal = document.getElementById('location-asset-modal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        editingLocationAssetId = null;
+        pendingLocationAssetPhoto = '';
+      }
+
+      function loadLocationAssetImage(file) {
+        return new Promise(function (resolve, reject) {
+          var image = new Image();
+          var objectUrl = URL.createObjectURL(file);
+          image.onload = function () {
+            URL.revokeObjectURL(objectUrl);
+            resolve(image);
+          };
+          image.onerror = function () {
+            URL.revokeObjectURL(objectUrl);
+            reject(new Error('Foto tidak dapat dibaca. Pilih file PNG, JPG, atau WebP yang valid.'));
+          };
+          image.src = objectUrl;
+        });
+      }
+
+      function imageBlobToDataUrl(blob) {
+        return new Promise(function (resolve, reject) {
+          var reader = new FileReader();
+          reader.onload = function () {
+            if (typeof reader.result !== 'string') {
+              reject(new Error('Foto hasil kompresi tidak dapat dibaca.'));
+              return;
+            }
+            resolve(reader.result);
+          };
+          reader.onerror = function () {
+            reject(reader.error || new Error('Foto hasil kompresi gagal dibaca.'));
+          };
+          reader.readAsDataURL(blob);
+        });
+      }
+
+      async function compressLocationAssetPhoto(file) {
+        var supportedTypes = ['image/png', 'image/jpeg', 'image/jpg', 'image/webp'];
+        var supportedExtension = /\.(png|jpe?g|webp)$/i.test(file.name);
+        if (supportedTypes.indexOf(file.type.toLowerCase()) === -1 && !(file.type === '' && supportedExtension)) {
+          throw new Error('Gunakan foto PNG, JPG, atau WebP.');
+        }
+        if (file.size > 10 * 1024 * 1024) throw new Error('Ukuran foto melebihi 10 MB.');
+        var image = await loadLocationAssetImage(file);
+        if (!image.naturalWidth || !image.naturalHeight) throw new Error('Dimensi foto tidak valid.');
+        var scale = Math.min(1, 1000 / image.naturalWidth, 700 / image.naturalHeight);
+        var canvas = document.createElement('canvas');
+        canvas.width = Math.max(1, Math.round(image.naturalWidth * scale));
+        canvas.height = Math.max(1, Math.round(image.naturalHeight * scale));
+        var context = canvas.getContext('2d');
+        if (!context) throw new Error('Browser tidak dapat memproses foto.');
+        context.fillStyle = '#FFFFFF';
+        context.fillRect(0, 0, canvas.width, canvas.height);
+        context.drawImage(image, 0, 0, canvas.width, canvas.height);
+        var blob = await new Promise(function (resolve) { canvas.toBlob(resolve, 'image/webp', 0.78); });
+        if (!blob || blob.type !== 'image/webp') {
+          blob = await new Promise(function (resolve) { canvas.toBlob(resolve, 'image/jpeg', 0.78); });
+        }
+        if (!blob) throw new Error('Browser gagal mengompres foto.');
+        return imageBlobToDataUrl(blob);
+      }
+
+      function selectMainTab(tabName) {
+        var isOverhaul = tabName === 'overhaul';
+        var overhaulTab = document.getElementById('overhaul-tab');
+        var locationTab = document.getElementById('location-assets-tab');
+        overhaulTab.setAttribute('aria-selected', isOverhaul ? 'true' : 'false');
+        locationTab.setAttribute('aria-selected', isOverhaul ? 'false' : 'true');
+        overhaulTab.className = 'rounded-t-md border-b-2 px-4 py-2 font-label text-label-lg ' +
+          (isOverhaul
+            ? 'border-light-primary text-light-primary'
+            : 'border-transparent text-light-on-surface-variant hover:text-light-primary');
+        locationTab.className = 'rounded-t-md border-b-2 px-4 py-2 font-label text-label-lg ' +
+          (!isOverhaul
+            ? 'border-light-primary text-light-primary'
+            : 'border-transparent text-light-on-surface-variant hover:text-light-primary');
+        var overhaulPanel = document.getElementById('overhaul-panel');
+        var locationPanel = document.getElementById('location-assets-panel');
+        overhaulPanel.hidden = !isOverhaul;
+        locationPanel.hidden = isOverhaul;
+        overhaulPanel.classList.toggle('hidden', !isOverhaul);
+        locationPanel.classList.toggle('hidden', isOverhaul);
+      }
+
+      populateLocationAssetOptions();
+      renderLocationAssetGroups();
+      document.getElementById('overhaul-tab').addEventListener('click', function () {
+        selectMainTab('overhaul');
+      });
+      document.getElementById('location-assets-tab').addEventListener('click', function () {
+        selectMainTab('location-assets');
+      });
+      document.getElementById('add-location-asset-btn').addEventListener('click', function () {
+        openLocationAssetModal();
+      });
+      document.getElementById('location-asset-location').addEventListener('change', function () {
+        var codeInput = document.getElementById('location-asset-code');
+        if (codeInput.dataset.autoGenerated === 'true' && !editingLocationAssetId) {
+          codeInput.value = nextLocationAssetCode(this.value);
+        }
+      });
+      document.getElementById('location-asset-code').addEventListener('input', function () {
+        this.dataset.autoGenerated = 'false';
+      });
+      document.getElementById('location-asset-photo').addEventListener('change', async function () {
+        var file = this.files && this.files[0];
+        if (!file) return;
+        showLocationAssetFormStatus('Foto sedang dikompres…', false);
+        try {
+          pendingLocationAssetPhoto = await compressLocationAssetPhoto(file);
+          updateLocationAssetPhotoPreview();
+          showLocationAssetFormStatus('Foto siap disimpan.', false);
+        } catch (error) {
+          console.error('Foto aset gagal diproses:', error);
+          showLocationAssetFormStatus(error.message || 'Foto gagal diproses.', true);
+        } finally {
+          this.value = '';
+        }
+      });
+      document.getElementById('remove-location-asset-photo').addEventListener('click', function () {
+        pendingLocationAssetPhoto = '';
+        updateLocationAssetPhotoPreview();
+        showLocationAssetFormStatus('Foto akan dihapus setelah aset disimpan.', false);
+      });
+      document.getElementById('close-location-asset-modal').addEventListener('click', closeLocationAssetModal);
+      document.getElementById('cancel-location-asset-modal').addEventListener('click', closeLocationAssetModal);
+      document.getElementById('location-asset-modal').addEventListener('click', function (event) {
+        if (event.target === this) closeLocationAssetModal();
+      });
+      document.querySelector('[data-close-location-asset-photo]').addEventListener('click', function () {
+        document.getElementById('location-asset-photo-dialog').close();
+      });
+      document.getElementById('location-asset-photo-dialog').addEventListener('click', function (event) {
+        if (event.target === this) this.close();
+      });
+
+      document.getElementById('location-asset-form').addEventListener('submit', function (event) {
+        event.preventDefault();
+        if (!window.ResorAuth.requireLogin()) return;
+        var location = document.getElementById('location-asset-location').value;
+        var code = document.getElementById('location-asset-code').value.trim().toUpperCase();
+        var name = document.getElementById('location-asset-name').value.trim();
+        var units = Number(document.getElementById('location-asset-units').value);
+        var woAssetKey = document.getElementById('location-asset-wo-key').value;
+        if (!location || !code || !name || !Number.isInteger(units) || units < 1 || units > 1000000) {
+          showLocationAssetFormStatus('Lengkapi lokasi, kode, nama, dan jumlah unit bilangan bulat 1–1.000.000.', true);
+          return;
+        }
+        if (locationAssets.some(function (asset) {
+          return asset.location === location &&
+            asset.code.toUpperCase() === code &&
+            asset.id !== editingLocationAssetId;
+        })) {
+          showLocationAssetFormStatus('Kode tersebut sudah digunakan di lokasi ini.', true);
+          return;
+        }
+        if (!getLocationAssetCategories().some(function (category) { return category.key === woAssetKey; })) {
+          showLocationAssetFormStatus('Pilih kategori WO yang valid.', true);
+          return;
+        }
+
+        var asset = {
+          id: editingLocationAssetId || (String(Date.now()) + '-' + Math.random().toString(36).slice(2, 8)),
+          location: location,
+          code: code,
+          name: name,
+          units: units,
+          woAssetKey: woAssetKey,
+          photoDataUrl: pendingLocationAssetPhoto
+        };
+        var nextAssets = editingLocationAssetId
+          ? locationAssets.map(function (item) { return item.id === editingLocationAssetId ? asset : item; })
+          : locationAssets.concat([asset]);
+        if (!saveLocationAssets(nextAssets)) return;
+        closeLocationAssetModal();
+      });
+
+      // Modal logic
+      var modal = document.getElementById('asset-modal');
+      var form = document.getElementById('asset-form');
+      var deleteBtn = document.getElementById('delete-asset-btn');
+      var categoryModal = document.getElementById('category-modal');
+      var categoryForm = document.getElementById('category-form');
+      var categoryError = document.getElementById('category-error');
+
+      function showCategoryError(message) {
+        categoryError.textContent = message;
+        categoryError.classList.toggle('hidden', !message);
+      }
+
+      function openCategoryModal() {
+        if (!window.ResorAuth.requireLogin()) return;
+        categoryForm.reset();
+        showCategoryError('');
+        categoryModal.classList.remove('hidden');
+        categoryModal.classList.add('flex');
+        document.getElementById('category-name').focus();
+      }
+
+      function closeCategoryModal() {
+        categoryModal.classList.add('hidden');
+        categoryModal.classList.remove('flex');
+      }
+
+      document.getElementById('open-category-modal-btn').addEventListener('click', openCategoryModal);
+      document.getElementById('close-category-modal-btn').addEventListener('click', closeCategoryModal);
+      document.getElementById('cancel-category-modal-btn').addEventListener('click', closeCategoryModal);
+      categoryModal.addEventListener('click', function (event) {
+        if (event.target === categoryModal) closeCategoryModal();
+      });
+      categoryForm.addEventListener('input', function () { showCategoryError(''); });
+      categoryForm.addEventListener('submit', function (event) {
+        event.preventDefault();
+        if (!window.ResorAuth.requireLogin()) return;
+        var label = document.getElementById('category-name').value.trim();
+        var title = document.getElementById('category-title').value.trim();
+        var cols = [
+          document.getElementById('category-col1').value.trim(),
+          document.getElementById('category-col2').value.trim(),
+          document.getElementById('category-col3').value.trim()
+        ];
+        if (!label || !title || cols.some(function (column) { return !column; })) {
+          showCategoryError('Lengkapi nama kategori, judul tabel, dan ketiga nama kolom.');
+          return;
+        }
+        if (CATEGORIES.some(function (category) {
+          return category.label.trim().toLowerCase() === label.toLowerCase();
+        })) {
+          showCategoryError('Nama kategori tersebut sudah digunakan.');
+          return;
+        }
+
+        var slug = label.toLowerCase();
+        if (typeof slug.normalize === 'function') {
+          slug = slug.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+        }
+        var baseId = 'custom-' + (slug.replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'category');
+        var id = baseId;
+        var suffix = 2;
+        while (CATEGORIES.some(function (category) { return category.id === id; })) {
+          id = baseId + '-' + suffix;
+          suffix += 1;
+        }
+
+        var newCategory = { id: id, label: label, title: title, cols: cols };
+        if (!saveCategories(CATEGORIES.concat([newCategory]))) return;
+
+        activeCategory = id;
+        activeStatusFilter = 'ALL';
+        searchQuery = '';
+        if (searchInput) searchInput.value = '';
+        populateKategoriSelect(id);
+        closeCategoryModal();
+        renderAll();
+      });
+
+      function populateKategoriSelect(selectedId) {
+        var sel = document.getElementById('form-kategori');
+        sel.innerHTML = CATEGORIES.map(function (c) {
+          return '<option value="' + escapeHtml(c.id) + '"' + (c.id === selectedId ? ' selected' : '') + '>' + escapeHtml(c.label) + '</option>';
+        }).join('');
+        syncFormLabels(selectedId);
+      }
+
+      function syncFormLabels(catId) {
+        var meta = getCategoryMeta(catId);
+        document.getElementById('label-col1').textContent = meta.cols[0];
+        document.getElementById('label-col2').textContent = meta.cols[1];
+        document.getElementById('label-col3').textContent = meta.cols[2];
+      }
+
+      document.getElementById('form-kategori').addEventListener('change', function (e) {
+        syncFormLabels(e.target.value);
+      });
+
+      function openModal(existing) {
+        var catId = existing ? existing.kategori : activeCategory;
+        populateKategoriSelect(catId);
+        document.getElementById('modal-title').textContent = existing ? 'Edit Aset & Overhaul' : 'Tambah Data Aset & Overhaul';
+        document.getElementById('form-id').value = existing ? existing.id : '';
+        document.getElementById('form-stasiun').value = existing ? existing.stasiun : '';
+        document.getElementById('form-col1').value = existing ? existing.col1 : '';
+        document.getElementById('form-col2').value = existing ? existing.col2 : '';
+        document.getElementById('form-col3').value = existing ? existing.col3 : '';
+        document.getElementById('form-overhaul').value = existing ? existing.overhaul : '2026';
+        document.getElementById('form-status').value = existing ? existing.status : 'SUDAH';
+        document.getElementById('form-penggantian').value = existing ? existing.penggantian : '2028';
+        deleteBtn.classList.toggle('hidden', !existing);
+        document.getElementById('open-category-modal-btn').classList.toggle('hidden', Boolean(existing));
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+
+      function closeModal() {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape') {
+          if (!document.getElementById('location-asset-modal').classList.contains('hidden')) {
+            closeLocationAssetModal();
+          } else if (document.getElementById('location-asset-photo-dialog').open) {
+            document.getElementById('location-asset-photo-dialog').close();
+          } else if (!categoryModal.classList.contains('hidden')) {
+            closeCategoryModal();
+          } else if (!modal.classList.contains('hidden')) {
+            closeModal();
+          }
+        }
+      });
+
+      document.getElementById('open-add-modal-btn').addEventListener('click', function () {
+        if (!window.ResorAuth.requireLogin()) return;
+        openModal(null);
+      });
+      document.getElementById('close-modal-btn').addEventListener('click', closeModal);
+      document.getElementById('cancel-modal-btn').addEventListener('click', closeModal);
+      modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
+
+      deleteBtn.addEventListener('click', function () {
+        if (!window.ResorAuth.requireLogin()) return;
+        var id = document.getElementById('form-id').value;
+        if (!id) return;
+        if (!window.confirm('Hapus data aset ini?')) return;
+        items = items.filter(function (it) { return it.id !== id; });
+        saveItems(items);
+        closeModal();
+        renderAll();
+      });
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (!window.ResorAuth.requireLogin()) return;
+        var id = document.getElementById('form-id').value;
+        var payload = {
+          id: id || String(Date.now()),
+          kategori: document.getElementById('form-kategori').value,
+          stasiun: document.getElementById('form-stasiun').value.trim(),
+          col1: document.getElementById('form-col1').value.trim(),
+          col2: document.getElementById('form-col2').value.trim(),
+          col3: document.getElementById('form-col3').value.trim(),
+          overhaul: document.getElementById('form-overhaul').value.trim() || '-',
+          status: document.getElementById('form-status').value,
+          penggantian: document.getElementById('form-penggantian').value.trim() || '-'
+        };
+        if (id) {
+          items = items.map(function (it) { return it.id === id ? payload : it; });
+        } else {
+          items.push(payload);
+        }
+        saveItems(items);
+        activeCategory = payload.kategori;
+        closeModal();
+        renderAll();
+      });
+
+      // KPI status filter
+      document.querySelectorAll('.kpi-filter').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeStatusFilter = btn.getAttribute('data-status-filter');
+          renderAll();
+        });
+      });
+
+      // Search
+      var searchInput = document.getElementById('search-input');
+      if (searchInput) {
+        searchInput.addEventListener('input', function () {
+          searchQuery = searchInput.value;
+          renderAll();
+        });
+      }
+
+      // Reset demo
+      document.getElementById('reset-data-btn').addEventListener('click', function () {
+        if (!window.ResorAuth.requireLogin()) return;
+        items = SEED_DATA.slice();
+        saveItems(items);
+        activeStatusFilter = 'ALL';
+        searchQuery = '';
+        if (searchInput) searchInput.value = '';
+        renderAll();
+      });
+
+      // Export follows the active category, status, and search filters.
+      document.getElementById('export-csv-btn').addEventListener('click', function () {
+        var meta = getCategoryMeta(activeCategory);
+        var query = searchQuery.trim().toLowerCase();
+        var exportItems = items.filter(function (row) {
+          if (row.kategori !== activeCategory) return false;
+          if (activeStatusFilter !== 'ALL' && row.status !== activeStatusFilter) return false;
+          if (!query) return true;
+          return [row.stasiun, row.col1, row.col2, row.col3, row.overhaul, row.status, row.penggantian]
+            .join(' ')
+            .toLowerCase()
+            .indexOf(query) !== -1;
+        });
+        var columns = [
+          { key: 'stasiun', label: 'Stasiun', text: true },
+          { key: 'col1', label: meta.cols[0], text: true },
+          { key: 'col2', label: meta.cols[1], text: true },
+          { key: 'col3', label: meta.cols[2], text: true },
+          { key: 'overhaul', label: 'Overhaul Terakhir', text: true },
+          { key: 'status', label: 'Status Perawatan', text: true, status: true },
+          { key: 'penggantian', label: 'Rencana Penggantian', text: true }
+        ];
+        var rows = exportItems.map(function (row) {
+          return {
+            stasiun: row.stasiun,
+            col1: row.col1,
+            col2: row.col2,
+            col3: row.col3,
+            overhaul: row.overhaul,
+            status: row.status,
+            penggantian: row.penggantian
+          };
+        });
+        window.ResorExport.open({
+          title: 'Aset & Overhaul — ' + meta.label,
+          fileName: 'aset-overhaul-' + activeCategory + '-stl27',
+          columns: columns,
+          rows: rows
+        });
+      });
+
+      renderAll();
+    })();
+  </script>
+  <script src="assets/js/sidebar.js"></script>
+  <script src="assets/js/apps-script-api.js"></script>
+  <script src="assets/js/work-status.js"></script>
+  <script src="assets/sync-queue.js"></script>
+  <script src="assets/js/sync-queue-ui.js"></script>
+</body>
+</html>

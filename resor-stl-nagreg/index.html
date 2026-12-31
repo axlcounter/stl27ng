@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Masuk ke Sistem — Resor STL 2.7 Nagreg</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'kai-orange': '#F16622',
+            'light-primary': '#163C6B',
+            'light-on-primary': '#FFFFFF',
+            'light-on-primary-container': '#E0E7FF',
+            'light-secondary': '#C2410C',
+            'light-on-secondary': '#FFFFFF',
+            'light-error': '#DC2626',
+            'light-error-container': '#FEE2E2',
+            'light-on-error-container': '#991B1B',
+            'light-surface': '#F4F6F9',
+            'light-surface-container-lowest': '#FFFFFF',
+            'light-surface-container': '#F1F5F9',
+            'light-on-surface': '#0F172A',
+            'light-on-surface-variant': '#475569',
+            'light-outline-variant': '#E2E8F0',
+          },
+          borderRadius: {
+            'sm': '4px',
+            'DEFAULT': '8px',
+            'md': '12px',
+            'lg': '16px',
+            'full': '9999px',
+          },
+          fontFamily: {
+            'headline': ['"Red Hat Text"', 'sans-serif'],
+            'body': ['"Instrument Sans"', 'sans-serif'],
+            'label': ['"Instrument Sans"', 'sans-serif'],
+            'mono': ['"Spline Sans Mono"', 'monospace'],
+          },
+          fontSize: {
+            'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '600' }],
+            'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+            'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+            'title-md': ['15px', { lineHeight: '22px', fontWeight: '600' }],
+            'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+            'body-sm': ['12px', { lineHeight: '18px', fontWeight: '400' }],
+            'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+            'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+            'mono-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/custom.css">
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased min-h-screen flex flex-col justify-between">
+
+  <!-- Mobile Top Header (Hanya tampil di layar < lg) -->
+  <header class="lg:hidden bg-light-primary text-light-on-primary px-6 pt-10 pb-12 rounded-b-lg flex flex-col items-center text-center gap-3">
+    <div class="w-12 h-12 rounded-md bg-light-on-primary/15 border border-light-on-primary/25 flex items-center justify-center text-light-on-primary">
+      <span class="material-symbols-outlined text-[28px]" aria-hidden="true">train</span>
+    </div>
+    <div class="flex flex-col gap-1">
+      <h1 class="font-headline text-headline-lg text-light-on-primary">Resor STL 2.7 Nagreg</h1>
+      <p class="font-mono text-mono-sm text-light-on-primary-container">DAOP 2 Bandung</p>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <div class="flex-1 flex items-start lg:items-center justify-center px-4 lg:p-6 -mt-6 lg:mt-0">
+    <main class="w-full max-w-[430px] lg:max-w-[1040px] lg:min-h-[600px] bg-light-surface-container-lowest border border-light-outline-variant rounded-lg shadow-md overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+
+      <!-- Left Panel Desktop (Hanya tampil di layar >= lg) -->
+      <section aria-label="Identitas Resor" class="hidden lg:flex lg:col-span-5 bg-light-primary text-light-on-primary track-pattern p-10 flex-col justify-between gap-8 relative">
+        <div class="flex flex-col gap-6">
+          <div class="w-12 h-12 rounded-md bg-light-on-primary/15 border border-light-on-primary/25 flex items-center justify-center text-light-on-primary">
+            <span class="material-symbols-outlined text-[28px]" aria-hidden="true">train</span>
+          </div>
+          <div class="flex flex-col gap-3">
+            <div class="h-1 w-12 bg-kai-orange rounded-full" aria-hidden="true"></div>
+            <h1 class="font-headline text-display-lg text-light-on-primary text-balance">Resor STL 2.7 Nagreg</h1>
+            <p class="font-body text-body-md text-light-on-primary-container text-pretty">Dashboard Operasional, Perawatan &amp; Data Aset • DAOP 2 Bandung</p>
+          </div>
+        </div>
+        <p class="font-body text-body-sm text-light-on-primary-container/85">© 2026 UPT Resor STL 2.7 Nagreg</p>
+      </section>
+
+      <!-- Right Panel / Mobile Card (Formulir Masuk) -->
+      <section aria-label="Formulir Masuk" class="lg:col-span-7 bg-light-surface-container-lowest p-5 lg:p-12 flex items-center justify-center">
+        <div class="w-full max-w-[400px] flex flex-col gap-5 lg:gap-6">
+
+          <!-- Form Header -->
+          <div class="flex flex-col gap-1">
+            <div class="flex items-center gap-2.5">
+              <div class="hidden lg:flex w-9 h-9 rounded bg-light-primary/10 text-light-primary items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">train</span>
+              </div>
+              <h2 class="font-headline text-headline-md lg:text-headline-lg text-light-primary">Masuk ke Sistem</h2>
+            </div>
+            <p class="font-body text-body-sm lg:text-body-md text-light-on-surface-variant">Resor Sinyal Telekomunikasi 2.7 Nagreg</p>
+          </div>
+
+          <!-- Login Form -->
+          <form id="login-form" class="flex flex-col gap-4" novalidate>
+
+            <!-- Field 1: NIPP -->
+            <div class="flex flex-col gap-1.5">
+              <label for="nipp" class="font-label text-label-lg text-light-on-surface">NIPP</label>
+              <div class="relative flex items-center">
+                <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant absolute left-3 pointer-events-none" aria-hidden="true">badge</span>
+                <input id="nipp" name="nipp" type="text" inputmode="numeric" placeholder="Masukkan NIPP pegawai" class="w-full pl-10 pr-3.5 py-2.5 rounded border border-light-outline-variant bg-light-surface-container-lowest font-mono text-body-md text-light-on-surface tabular-nums focus:outline-none focus:border-light-primary focus:ring-2 focus:ring-light-primary/20">
+              </div>
+            </div>
+
+            <!-- Field 2: Password -->
+            <div class="flex flex-col gap-1.5">
+              <label for="password" class="font-label text-label-lg text-light-on-surface">Password</label>
+              <div class="relative flex items-center">
+                <span id="lock-icon" class="material-symbols-outlined text-[18px] text-light-on-surface-variant absolute left-3 pointer-events-none" aria-hidden="true">lock</span>
+                <input id="password" name="password" type="password" placeholder="Masukkan password" class="w-full pl-10 pr-10 py-2.5 rounded border border-light-outline-variant bg-light-surface-container-lowest font-body text-body-md text-light-on-surface focus:outline-none focus:border-light-primary focus:ring-2 focus:ring-light-primary/20">
+                <button id="toggle-password" type="button" aria-label="Tampilkan password" aria-pressed="false" class="absolute right-2.5 w-8 h-8 rounded flex items-center justify-center text-light-on-surface-variant hover:text-light-primary hover:bg-light-surface-container transition-colors">
+                  <span id="eye-icon" class="material-symbols-outlined text-[20px]" aria-hidden="true">visibility</span>
+                </button>
+              </div>
+
+              <!-- Inline Error Box (tersembunyi secara default) -->
+              <div id="login-error" role="alert" class="hidden mt-1 px-3 py-2.5 rounded bg-light-error-container border border-light-error/50 items-start gap-2 text-light-on-error-container">
+                <span class="material-symbols-outlined text-[18px] text-light-error shrink-0 mt-0.5" aria-hidden="true">error</span>
+                <p id="login-error-text" class="font-body text-body-sm text-light-on-error-container"></p>
+              </div>
+            </div>
+
+            <!-- Helper Row -->
+            <div class="flex items-center justify-between gap-2 pt-0.5">
+              <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+                <input id="remember-me" type="checkbox" checked class="w-4 h-4 rounded border-light-outline-variant text-light-primary focus:ring-light-primary/30">
+                <span class="font-body text-body-sm text-light-on-surface-variant">Ingat saya</span>
+              </label>
+              <a href="#lupa-password" onclick="window.ResorNotifications.show('Silakan hubungi KUPT atau Admin Resor STL 2.7 Nagreg untuk reset password.', 'info'); return false;" class="font-label text-label-sm text-light-primary hover:underline whitespace-nowrap">Lupa password?</a>
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit" class="w-full py-3 px-4 rounded bg-light-secondary text-light-on-secondary font-headline text-title-md hover:bg-kai-orange transition-colors shadow-sm">
+              Masuk
+            </button>
+
+          </form>
+
+          <!-- Footer Note -->
+          <p class="font-body text-body-sm text-light-on-surface-variant text-center pt-2 border-t border-light-outline-variant">
+            Akses khusus pegawai UPT Resor STL 2.7 Nagreg
+          </p>
+
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Global Signature Footer di Setiap Layar -->
+  <footer class="w-full py-3.5 px-6 text-center bg-light-surface border-t border-light-outline-variant/60">
+    <p class="font-mono text-mono-sm text-light-on-surface-variant tracking-wide">
+      Dashboard KUPT SINTELIS DAOP 2 BANDUNG &bull; Developed by <span class="font-semibold text-light-primary">JA69837</span>
+    </p>
+  </footer>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/settings.js"></script>
+  <script src="assets/js/notifications.js"></script>
+  <script src="assets/js/auth.js"></script>
+</body>
+</html>

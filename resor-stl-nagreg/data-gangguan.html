@@ -1,0 +1,2318 @@
+<!DOCTYPE html>
+<html lang="id" data-auth-required>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="assets/js/notifications.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/settings.js"></script>
+  <script src="assets/js/export-tools.js"></script>
+  <title>Data Gangguan — Resor STL 2.7 Nagreg</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            "kai-orange": "#F16622",
+            "on-kai-orange": "#111827",
+            "light-primary": "#163C6B",
+            "light-on-primary": "#FFFFFF",
+            "light-on-primary-container": "#E0E7FF",
+            "light-secondary": "#C2410C",
+            "light-on-secondary": "#FFFFFF",
+            "light-secondary-container": "#FFEDD5",
+            "light-on-secondary-container": "#9A3412",
+            "light-error": "#DC2626",
+            "light-error-container": "#FEE2E2",
+            "light-on-error-container": "#991B1B",
+            "warning-container": "#FEF3C7",
+            "on-warning-container": "#78350F",
+            "light-surface": "#F4F6F9",
+            "light-surface-container-lowest": "#FFFFFF",
+            "light-surface-container-low": "#F8FAFC",
+            "light-surface-container": "#F1F5F9",
+            "light-surface-container-high": "#E2E8F0",
+            "light-on-surface": "#0F172A",
+            "light-on-surface-variant": "#475569",
+            "light-outline-variant": "#E2E8F0",
+            "light-inverse-surface": "#0F294A"
+          },
+          borderRadius: {
+            "sm": "4px",
+            "DEFAULT": "8px",
+            "md": "12px",
+            "lg": "16px",
+            "full": "9999px"
+          },
+          fontFamily: {
+            "display": ['"Red Hat Text"', "sans-serif"],
+            "headline": ['"Red Hat Text"', "sans-serif"],
+            "title": ['"Instrument Sans"', "sans-serif"],
+            "body": ['"Instrument Sans"', "sans-serif"],
+            "label": ['"Instrument Sans"', "sans-serif"],
+            "mono": ['"Spline Sans Mono"', "monospace"]
+          },
+          fontSize: {
+            "display-lg": ["36px", { lineHeight: "44px", letterSpacing: "-0.5px", fontWeight: "600" }],
+            "display-lg-mobile": ["28px", { lineHeight: "36px", letterSpacing: "-0.25px", fontWeight: "600" }],
+            "headline-lg": ["24px", { lineHeight: "32px", letterSpacing: "-0.25px", fontWeight: "600" }],
+            "headline-md": ["18px", { lineHeight: "24px", letterSpacing: "-0.1px", fontWeight: "600" }],
+            "title-md": ["15px", { lineHeight: "22px", fontWeight: "600" }],
+            "body-md": ["14px", { lineHeight: "20px" }],
+            "body-sm": ["12px", { lineHeight: "18px" }],
+            "label-lg": ["13px", { lineHeight: "18px", letterSpacing: "0.1px", fontWeight: "500" }],
+            "label-sm": ["12px", { lineHeight: "16px", letterSpacing: "0.4px", fontWeight: "600" }],
+            "mono-sm": ["12px", { lineHeight: "16px", fontWeight: "500" }]
+          }
+        }
+      }
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    dialog::backdrop {
+      background: rgb(15 23 42 / 55%);
+    }
+    .incident-field {
+      width: 100%;
+      border: 1.5px solid #94A3B8 !important;
+      background: #F8FAFC !important;
+      color: #0F172A !important;
+      font-weight: 500 !important;
+    }
+    .incident-field::placeholder {
+      color: #64748B !important;
+      font-weight: 400;
+      opacity: 1 !important;
+    }
+    .incident-field:focus {
+      border-color: #163C6B !important;
+      background: #FFFFFF !important;
+      outline: none !important;
+      box-shadow: 0 0 0 2px rgb(22 60 107 / 20%) !important;
+    }
+    .incident-detail-dialog.is-fullscreen {
+      position: fixed;
+      inset: 0;
+      margin: 0;
+      width: 100vw;
+      height: 100vh;
+      max-width: none;
+      max-height: none;
+      border-radius: 0;
+      overflow: auto;
+    }
+    .incident-detail-dialog.is-fullscreen > div { max-height: 100vh; height: 100%; }
+    @supports (height: 100dvh) {
+      .incident-detail-dialog.is-fullscreen { height: 100dvh; }
+      .incident-detail-dialog.is-fullscreen > div { max-height: 100dvh; }
+    }
+    .incident-photo-thumb { aspect-ratio: 4 / 3; object-fit: cover; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="hidden lg:flex min-h-screen bg-light-surface">
+    <aside data-app-sidebar data-desktop-sidebar class="hidden lg:flex w-60 shrink-0 bg-light-primary text-light-on-primary flex-col justify-between sticky top-0 h-screen">
+      <div class="flex flex-col gap-5 p-5">
+        <div class="flex flex-col gap-3">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded bg-light-on-primary/15 flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]">train</span>
+            </div>
+            <div class="min-w-0">
+              <p class="font-headline text-title-md truncate">Resor STL 2.7</p>
+              <p class="font-mono text-mono-sm text-light-on-primary-container truncate">Nagreg • DAOP 2</p>
+            </div>
+          </div>
+          <div class="h-0.5 w-full bg-kai-orange rounded-full"></div>
+        </div>
+        <nav data-app-navigation aria-label="Navigasi utama" class="flex flex-col gap-1">
+          <a href="dashboard.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-primary/85 hover:bg-light-on-primary/10 font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-[20px]">dashboard</span><span>Ringkasan</span>
+          </a>
+          <a href="work-order.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-primary/85 hover:bg-light-on-primary/10 font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-[20px]">assignment</span><span>Work Order</span>
+          </a>
+          <a href="aset-overhaul.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-primary/85 hover:bg-light-on-primary/10 font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-[20px]">precision_manufacturing</span><span>Aset &amp; Overhaul</span>
+          </a>
+          <a href="data-gangguan.html" aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded bg-kai-orange text-on-kai-orange font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]">warning</span><span>Data Gangguan</span>
+          </a>
+          <a href="ibpr.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-primary/85 hover:bg-light-on-primary/10 font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-[20px]">health_and_safety</span><span>Temuan IBPR</span>
+          </a>
+          <a href="peta-wilayah.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-primary/85 hover:bg-light-on-primary/10 font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-[20px]">alt_route</span><span>Peta Wilayah</span>
+          </a>
+          <a href="daftar-pekerja.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-primary/85 hover:bg-light-on-primary/10 font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-[20px]">group</span><span>Daftar Pekerja</span>
+          </a>
+        </nav>
+      </div>
+      <div data-sidebar-profile class="p-4 flex flex-col gap-2"></div>
+    </aside>
+
+    <div class="flex-1 min-w-0 flex flex-col">
+      <header class="bg-light-surface-container-lowest border-b border-light-outline-variant px-6 py-4 flex items-center justify-between gap-4">
+        <div>
+          <h1 class="font-headline text-headline-lg text-light-primary">Data Gangguan</h1>
+          <p class="font-body text-body-sm text-light-on-surface-variant">Rekap kejadian operasional tahun 2025</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" data-export-incidents class="inline-flex items-center justify-center gap-1.5 rounded border border-light-outline-variant bg-white px-3 py-2 font-label text-label-sm text-light-primary hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span><span>Export Data</span>
+          </button>
+          <button type="button" data-open-form class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded bg-kai-orange text-on-kai-orange font-label text-label-lg hover:bg-light-secondary hover:text-light-on-secondary transition-colors">
+            <span class="material-symbols-outlined text-[18px]">add</span><span>Catat Gangguan</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="flex-1 p-6 flex flex-col gap-5 max-w-[1600px] w-full mx-auto">
+        <p role="note" class="rounded-md border border-warning-container bg-warning-container/60 px-4 py-3 font-body text-body-sm text-on-warning-container">
+          Data awal statis dari rekap yang diberikan (13 kejadian, tahun 2025). Perubahan status dan laporan baru tersimpan lokal; laporan baru dapat disinkronkan melalui antrean.
+        </p>
+        <section aria-label="Ringkasan gangguan" class="grid grid-cols-2 xl:grid-cols-4 gap-3">
+          <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-4 flex flex-col gap-2">
+            <span class="font-label text-label-sm text-light-on-surface-variant">Total Gangguan</span>
+            <strong data-stat-total class="font-display text-display-lg text-light-primary tabular-nums">13</strong>
+            <span class="font-body text-body-sm text-light-on-surface-variant">Sesuai data yang sedang ditampilkan</span>
+          </article>
+          <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-4 flex flex-col gap-2">
+            <span class="font-label text-label-sm text-light-on-surface-variant">Controllable</span>
+            <strong data-stat-controllable class="font-display text-display-lg text-light-primary tabular-nums">8</strong>
+            <span class="font-body text-body-sm text-light-on-surface-variant">Klasifikasi terkendali</span>
+          </article>
+          <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-4 flex flex-col gap-2">
+            <span class="font-label text-label-sm text-light-on-surface-variant">Uncontrollable</span>
+            <strong data-stat-uncontrollable class="font-display text-display-lg text-light-error tabular-nums">5</strong>
+            <span class="font-body text-body-sm text-light-on-surface-variant">Termasuk Uncontrollable Satker</span>
+          </article>
+          <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-4 flex flex-col gap-2">
+            <span class="font-label text-label-sm text-light-on-surface-variant">Terlapor OP Pusat</span>
+            <strong data-stat-reported class="font-display text-display-lg text-light-secondary tabular-nums">3</strong>
+            <span data-stat-reported-detail class="font-body text-body-sm text-light-on-surface-variant">Tidak terlapor: 10 kejadian</span>
+            <span data-stat-reported-breakdown class="font-body text-body-sm text-light-on-surface-variant">1 Controllable • 2 Uncontrollable</span>
+          </article>
+        </section>
+        <section aria-label="Status Perbaikan" class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+          <div class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2"><span class="font-label text-label-sm text-light-on-surface-variant">Perbaikan OPEN</span><strong data-stat-work-open class="ml-2 font-mono text-light-error">0</strong></div>
+          <div class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2"><span class="font-label text-label-sm text-light-on-surface-variant">Dalam Pantauan</span><strong data-stat-work-monitoring class="ml-2 font-mono text-light-secondary">0</strong></div>
+          <div class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2"><span class="font-label text-label-sm text-light-on-surface-variant">Perbaikan CLOSE</span><strong data-stat-work-close class="ml-2 font-mono text-light-primary">0</strong></div>
+          <div class="col-span-2 sm:col-span-1 rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2"><span class="font-label text-label-sm text-light-on-surface-variant">Belum selesai</span><strong data-stat-work-unresolved class="ml-2 font-mono text-light-error">0</strong></div>
+        </section>
+
+        <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5 flex flex-col gap-4">
+          <div class="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <h2 class="font-headline text-headline-md text-light-primary">Daftar Kejadian</h2>
+              <p data-result-count class="font-body text-body-sm text-light-on-surface-variant mt-1">Menampilkan 13 dari 13 kejadian</p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-4 gap-2 w-full lg:w-auto">
+              <label class="sr-only" for="search-desktop">Cari gangguan</label>
+              <div class="relative">
+                <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-[18px] text-light-on-surface-variant">search</span>
+                <input id="search-desktop" data-search type="search" placeholder="Cari kejadian..." class="w-full sm:w-56 rounded border border-light-outline-variant bg-light-surface-container-lowest pl-10 pr-3 py-2 font-body text-body-sm focus:border-light-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary/20">
+              </div>
+              <label class="sr-only" for="class-desktop">Filter klasifikasi</label>
+              <select id="class-desktop" data-class-filter class="rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 font-label text-label-sm focus:border-light-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary/20">
+                <option value="">Semua klasifikasi</option>
+                <option value="CONTROLLABLE">Controllable</option>
+                <option value="UNCONTROLLABLE">Uncontrollable</option>
+                <option value="UNCONTROLLABLE SATKER">Uncontrollable Satker</option>
+              </select>
+              <label class="sr-only" for="reported-desktop">Filter laporan pusat</label>
+              <select id="reported-desktop" data-reported-filter class="rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 font-label text-label-sm focus:border-light-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary/20">
+                <option value="">Semua status laporan</option>
+                <option value="true">Terlapor OP Pusat</option>
+                <option value="false">Tidak Terlapor Pusat</option>
+              </select>
+              <label class="sr-only" for="work-status-desktop">Filter status perbaikan</label>
+              <select id="work-status-desktop" data-work-status-filter class="rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 font-label text-label-sm focus:border-light-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary/20">
+                <option value="">Semua</option>
+                <option value="OPEN">Perbaikan OPEN</option>
+                <option value="MONITORING">Dalam Pantauan</option>
+                <option value="CLOSE">Perbaikan CLOSE</option>
+                <option value="RECURRING">Berulang</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto border border-light-outline-variant rounded-md">
+            <table class="w-full min-w-[1360px] text-left">
+              <thead class="bg-light-surface-container text-light-on-surface-variant">
+                <tr class="font-label text-label-sm">
+                  <th scope="col" class="px-3 py-3 w-12">No</th>
+                  <th scope="col" class="px-3 py-3">Tanggal</th>
+                  <th scope="col" class="px-3 py-3">Waktu</th>
+                  <th scope="col" class="px-3 py-3">Lokasi</th>
+                  <th scope="col" class="px-3 py-3 min-w-[260px]">Gangguan</th>
+                  <th scope="col" class="px-3 py-3">Peralatan</th>
+                  <th scope="col" class="px-3 py-3">Kategori</th>
+                  <th scope="col" class="px-3 py-3 text-right">Durasi</th>
+                  <th scope="col" class="px-3 py-3">Klasifikasi</th>
+                  <th scope="col" class="px-3 py-3">Keterangan</th>
+                  <th scope="col" class="px-3 py-3">Status / Tindakan Penutupan</th>
+                  <th scope="col" class="px-3 py-3">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="desktop-rows" class="divide-y divide-light-outline-variant bg-light-surface-container-lowest"></tbody>
+            </table>
+            <p data-empty class="hidden px-5 py-10 text-center font-body text-body-sm text-light-on-surface-variant">Tidak ada gangguan yang cocok dengan filter.</p>
+          </div>
+        </section>
+        <p class="font-body text-body-sm text-light-on-surface-variant">Angka ringkasan mengikuti hasil filter dan pencarian. Data awal berasal dari rekap yang diberikan; tidak terhubung ke sumber live.</p>
+      </main>
+      <footer class="w-full py-3.5 px-6 text-center bg-light-surface border-t border-light-outline-variant/60 mt-auto">
+        <p class="font-mono text-[12px] text-light-on-surface-variant tracking-wide">Dashboard KUPT SINTELIS DAOP 2 BANDUNG • Developed by <span class="font-semibold text-light-primary">JA69837</span></p>
+      </footer>
+    </div>
+  </div>
+
+  <div class="lg:hidden min-h-screen flex flex-col bg-light-surface max-w-[430px] mx-auto relative">
+    <header data-sidebar-mobile-header class="sticky top-0 z-30 flex items-center gap-2 border-b border-light-on-primary/15 bg-light-primary px-3 py-2.5 text-light-on-primary">
+      <a href="dashboard.html" aria-label="Kembali ke Ringkasan" class="inline-flex items-center justify-center w-9 h-9 rounded-full hover:bg-light-on-primary/10 shrink-0">
+        <span class="material-symbols-outlined text-[22px]">arrow_back</span>
+      </a>
+      <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded bg-light-on-primary/15">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">train</span>
+      </div>
+      <div class="min-w-0 flex-1">
+        <h1 class="truncate font-headline text-title-sm">Resor STL 2.7</h1>
+        <p class="truncate font-body text-body-sm text-light-on-primary-container">Data Gangguan</p>
+      </div>
+    </header>
+    <main class="flex-1 px-4 pt-4 pb-24 flex flex-col gap-4">
+      <p role="note" class="rounded-md border border-warning-container bg-warning-container/60 px-3 py-2.5 font-body text-body-sm text-on-warning-container">
+        Data awal statis: 13 kejadian tahun 2025. Perubahan dan laporan baru tersimpan lokal; antrean sync dikirim secara terpisah.
+      </p>
+      <section aria-label="Ringkasan gangguan" class="grid grid-cols-2 gap-3">
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-3.5 flex flex-col gap-1">
+          <span class="font-label text-label-sm text-light-on-surface-variant">Total Gangguan</span>
+          <strong data-stat-total class="font-display text-display-lg-mobile text-light-primary tabular-nums">13</strong>
+        </article>
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-3.5 flex flex-col gap-1">
+          <span class="font-label text-label-sm text-light-on-surface-variant">Controllable</span>
+          <strong data-stat-controllable class="font-display text-display-lg-mobile text-light-primary tabular-nums">8</strong>
+        </article>
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-3.5 flex flex-col gap-1">
+          <span class="font-label text-label-sm text-light-on-surface-variant">Uncontrollable</span>
+          <strong data-stat-uncontrollable class="font-display text-display-lg-mobile text-light-error tabular-nums">5</strong>
+        </article>
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-3.5 flex flex-col gap-1">
+          <span class="font-label text-label-sm text-light-on-surface-variant">Terlapor OP Pusat</span>
+          <strong data-stat-reported class="font-display text-display-lg-mobile text-light-secondary tabular-nums">3</strong>
+          <span data-stat-reported-detail class="font-body text-[11px] leading-4 text-light-on-surface-variant">Tidak terlapor: 10 kejadian</span>
+          <span data-stat-reported-breakdown class="font-body text-[11px] leading-4 text-light-on-surface-variant">1 Controllable • 2 Uncontrollable</span>
+        </article>
+      </section>
+      <section aria-label="Status Perbaikan" class="grid grid-cols-2 gap-2">
+        <div class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2"><span class="font-label text-label-sm text-light-on-surface-variant">OPEN</span><strong data-stat-work-open class="ml-2 font-mono text-light-error">0</strong></div>
+        <div class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2"><span class="font-label text-label-sm text-light-on-surface-variant">Dalam Pantauan</span><strong data-stat-work-monitoring class="ml-2 font-mono text-light-secondary">0</strong></div>
+        <div class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2"><span class="font-label text-label-sm text-light-on-surface-variant">CLOSE</span><strong data-stat-work-close class="ml-2 font-mono text-light-primary">0</strong></div>
+        <div class="col-span-2 rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2"><span class="font-label text-label-sm text-light-on-surface-variant">Belum selesai</span><strong data-stat-work-unresolved class="ml-2 font-mono text-light-error">0</strong></div>
+      </section>
+
+      <section aria-label="Pencarian dan filter gangguan" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-3 flex flex-col gap-2.5">
+        <label class="sr-only" for="search-mobile">Cari gangguan</label>
+        <div class="relative">
+          <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-[18px] text-light-on-surface-variant">search</span>
+          <input id="search-mobile" data-search type="search" placeholder="Cari tanggal, lokasi, gangguan..." class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest pl-10 pr-3 py-2.5 font-body text-body-sm focus:border-light-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary/20">
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <label class="sr-only" for="class-mobile">Filter klasifikasi</label>
+          <select id="class-mobile" data-class-filter class="min-w-0 rounded border border-light-outline-variant bg-light-surface-container-lowest px-2 py-2 font-label text-label-sm focus:border-light-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary/20">
+            <option value="">Semua klasifikasi</option>
+            <option value="CONTROLLABLE">Controllable</option>
+            <option value="UNCONTROLLABLE">Uncontrollable</option>
+            <option value="UNCONTROLLABLE SATKER">Uncontrollable Satker</option>
+          </select>
+          <label class="sr-only" for="reported-mobile">Filter laporan pusat</label>
+          <select id="reported-mobile" data-reported-filter class="min-w-0 rounded border border-light-outline-variant bg-light-surface-container-lowest px-2 py-2 font-label text-label-sm focus:border-light-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary/20">
+            <option value="">Semua status</option>
+            <option value="true">Terlapor Pusat</option>
+            <option value="false">Tidak Terlapor</option>
+          </select>
+        </div>
+        <label class="sr-only" for="work-status-mobile">Filter status perbaikan</label>
+        <select id="work-status-mobile" data-work-status-filter class="w-full min-w-0 rounded border border-light-outline-variant bg-light-surface-container-lowest px-2 py-2 font-label text-label-sm">
+          <option value="">Semua</option>
+          <option value="OPEN">Perbaikan OPEN</option>
+          <option value="MONITORING">Dalam Pantauan</option>
+          <option value="CLOSE">Perbaikan CLOSE</option>
+          <option value="RECURRING">Berulang</option>
+        </select>
+      </section>
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="font-headline text-title-md text-light-primary">Daftar Kejadian</h2>
+        <div class="flex items-center gap-2">
+          <button type="button" data-export-incidents class="inline-flex items-center gap-1 rounded border border-light-outline-variant bg-white px-2.5 py-1.5 font-label text-[11px] font-semibold text-light-primary">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">download</span><span>Export</span>
+          </button>
+          <span data-result-count class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">13 dari 13</span>
+        </div>
+      </div>
+      <section id="mobile-cards" aria-label="Daftar gangguan" class="flex flex-col gap-2.5"></section>
+      <p data-empty class="hidden px-3 py-8 text-center font-body text-body-sm text-light-on-surface-variant">Tidak ada gangguan yang cocok dengan filter.</p>
+      <p class="font-body text-body-sm text-light-on-surface-variant">Angka ringkasan mengikuti hasil filter. Data awal statis dari rekap yang diberikan.</p>
+      <footer class="w-full py-3 px-2 text-center border-t border-light-outline-variant/60">
+        <p class="font-mono text-[11px] text-light-on-surface-variant tracking-wide">Dashboard KUPT SINTELIS DAOP 2 BANDUNG • Developed by <span class="font-semibold text-light-primary">JA69837</span></p>
+      </footer>
+    </main>
+    <div class="fixed bottom-0 inset-x-0 z-30 max-w-[430px] mx-auto bg-light-surface-container-lowest border-t border-light-outline-variant px-4 py-3">
+      <button type="button" data-open-form class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded bg-kai-orange text-on-kai-orange font-label text-label-lg hover:bg-light-secondary hover:text-light-on-secondary transition-colors">
+        <span class="material-symbols-outlined text-[20px]">add</span><span>Catat Gangguan Baru</span>
+      </button>
+    </div>
+  </div>
+
+  <dialog id="incident-dialog" aria-labelledby="dialog-title" class="max-h-[90vh] w-[calc(100%-2rem)] max-w-2xl overflow-y-auto rounded-lg border border-slate-300 bg-white p-0 text-slate-900 shadow-xl">
+    <form id="incident-form" class="flex flex-col">
+      <header class="flex items-start justify-between gap-4 border-b border-slate-300 bg-white px-5 py-4">
+        <div>
+          <h2 id="dialog-title" class="font-headline text-headline-md text-light-primary">Catat Gangguan</h2>
+          <p class="mt-1 font-body text-body-sm text-slate-600">Laporan tersimpan di browser dan menunggu sinkronisasi antrean.</p>
+        </div>
+        <button type="button" data-close-form aria-label="Tutup formulir" class="inline-flex h-9 w-9 items-center justify-center rounded-full text-slate-700 hover:bg-slate-100">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </header>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 p-5">
+        <label class="flex flex-col gap-1 font-label text-label-sm font-semibold text-slate-800">Tanggal
+          <input name="date" type="date" required class="incident-field rounded px-3 py-2 font-body text-body-sm">
+        </label>
+        <label class="flex flex-col gap-1 font-label text-label-sm font-semibold text-slate-800">Waktu kejadian
+          <input name="time" type="time" required class="incident-field rounded px-3 py-2 font-body text-body-sm">
+          <span class="font-body text-[11px] font-normal text-slate-600">Diisi menurut waktu setempat.</span>
+        </label>
+        <div class="sm:col-span-2 flex flex-col gap-2">
+          <label for="location-search" class="font-label text-label-sm font-semibold text-slate-800">Lokasi / Aset</label>
+          <div class="relative">
+            <input id="location-search" name="location" type="search" required maxlength="80" autocomplete="off" role="combobox" aria-autocomplete="list" aria-controls="location-options" aria-expanded="false" placeholder="Cari stasiun, JPL, atau KM..." class="incident-field rounded px-3 py-2 font-body text-body-sm">
+            <div id="location-options" role="listbox" class="hidden max-h-56 overflow-y-auto rounded-md border border-slate-300 bg-white p-1 shadow-sm"></div>
+          </div>
+          <div class="flex flex-wrap gap-1.5" aria-label="Saran lokasi cepat">
+            <button type="button" data-location-chip="Cicalengka" class="rounded-full border border-slate-300 bg-slate-50 px-2.5 py-1 font-label text-[11px] font-semibold text-slate-800 hover:border-light-primary">Cicalengka</button>
+            <button type="button" data-location-chip="Nagreg" class="rounded-full border border-slate-300 bg-slate-50 px-2.5 py-1 font-label text-[11px] font-semibold text-slate-800 hover:border-light-primary">Nagreg</button>
+            <button type="button" data-location-chip="Lebakjero" class="rounded-full border border-slate-300 bg-slate-50 px-2.5 py-1 font-label text-[11px] font-semibold text-slate-800 hover:border-light-primary">Lebakjero</button>
+            <button type="button" data-location-chip="Leles" class="rounded-full border border-slate-300 bg-slate-50 px-2.5 py-1 font-label text-[11px] font-semibold text-slate-800 hover:border-light-primary">Leles</button>
+            <button type="button" data-location-chip="Karangsari" class="rounded-full border border-slate-300 bg-slate-50 px-2.5 py-1 font-label text-[11px] font-semibold text-slate-800 hover:border-light-primary">Karangsari</button>
+            <button type="button" data-location-chip="Tower R.27 Ng" class="rounded-full border border-slate-300 bg-slate-50 px-2.5 py-1 font-label text-[11px] font-semibold text-slate-800 hover:border-light-primary">R.27 Ng</button>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="detect-asset" type="button" disabled class="rounded bg-light-primary px-3 py-2 font-label text-label-sm font-semibold text-white hover:bg-light-inverse-surface disabled:cursor-not-allowed disabled:opacity-50">Deteksi dari KM / Aset</button>
+            <span id="detected-km" class="hidden rounded-full border border-blue-300 bg-blue-50 px-2.5 py-1 font-mono text-[11px] font-semibold text-blue-900"></span>
+            <span id="asset-detection-status" aria-live="polite" class="font-body text-[11px] text-slate-600"></span>
+          </div>
+          <div id="asset-options" class="hidden flex-wrap gap-1.5" aria-label="Saran peralatan terkait"></div>
+        </div>
+        <label class="sm:col-span-2 flex flex-col gap-1 font-label text-label-sm font-semibold text-slate-800">Uraian gangguan
+          <textarea name="incident" required maxlength="500" rows="2" class="incident-field rounded px-3 py-2 font-body text-body-sm"></textarea>
+        </label>
+        <label class="flex flex-col gap-1 font-label text-label-sm font-semibold text-slate-800">Peralatan
+          <input name="equipment" type="text" required maxlength="100" readonly placeholder="Pilih lokasi lalu deteksi aset" class="incident-field rounded px-3 py-2 font-body text-body-sm">
+        </label>
+        <label class="flex flex-col gap-1 font-label text-label-sm font-semibold text-slate-800">Kategori
+          <input name="category" type="text" required maxlength="30" readonly placeholder="Terisi otomatis dari aset" class="incident-field rounded px-3 py-2 font-body text-body-sm">
+        </label>
+        <label class="flex flex-col gap-1 font-label text-label-sm font-semibold text-slate-800">Durasi (menit)
+          <input name="duration" type="number" min="0" step="1" required class="incident-field rounded px-3 py-2 font-body text-body-sm">
+        </label>
+        <label class="flex flex-col gap-1 font-label text-label-sm font-semibold text-slate-800">Klasifikasi
+          <select name="classification" required class="incident-field rounded px-3 py-2 font-body text-body-sm">
+            <option value="CONTROLLABLE">CONTROLLABLE</option>
+            <option value="UNCONTROLLABLE">UNCONTROLLABLE</option>
+            <option value="UNCONTROLLABLE SATKER">UNCONTROLLABLE SATKER</option>
+          </select>
+        </label>
+        <label class="sm:col-span-2 flex flex-col gap-1 font-label text-label-sm font-semibold text-slate-800">Keterangan laporan
+          <select name="reported" required class="incident-field rounded px-3 py-2 font-body text-body-sm">
+            <option value="false">Tidak Terlapor Pusat</option>
+            <option value="true">Terlapor OP Pusat</option>
+          </select>
+        </label>
+      </div>
+      <footer class="flex justify-end gap-2 border-t border-slate-300 bg-white px-5 py-4">
+        <button type="button" data-close-form class="rounded border border-slate-400 px-4 py-2 font-label text-label-lg font-semibold text-slate-800 hover:bg-slate-100">Batal</button>
+        <button type="submit" class="rounded bg-kai-orange px-4 py-2 font-label text-label-lg text-on-kai-orange hover:bg-light-secondary hover:text-light-on-secondary">Simpan sementara</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <dialog id="close-incident-dialog" aria-labelledby="close-dialog-title" class="max-h-[90vh] w-[calc(100%-2rem)] max-w-2xl overflow-y-auto rounded-lg border border-slate-300 bg-white p-0 text-slate-900 shadow-xl">
+    <form id="close-incident-form" class="flex flex-col">
+      <header class="flex items-start justify-between gap-4 border-b border-slate-300 bg-white px-5 py-4">
+        <div>
+          <h2 id="close-dialog-title" class="font-headline text-headline-md text-light-primary">Tutup Perbaikan</h2>
+          <p data-close-incident-summary class="mt-1 font-body text-body-sm text-slate-600"></p>
+        </div>
+        <button type="button" data-dismiss-close-dialog aria-label="Tutup dialog penutupan" class="inline-flex h-9 w-9 items-center justify-center rounded-full text-slate-700 hover:bg-slate-100">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </header>
+      <div class="grid grid-cols-1 gap-3 p-5">
+        <label class="flex flex-col gap-1 font-label text-label-sm font-semibold text-slate-800">Tindakan yang Telah Dilakukan
+          <textarea name="closing_action" required maxlength="2000" rows="3" class="incident-field rounded px-3 py-2 font-body text-body-sm" placeholder="Jelaskan tindakan perbaikan dan hasil pemeriksaan"></textarea>
+        </label>
+        <label class="flex items-center gap-2 font-label text-label-sm font-semibold text-slate-800">
+          <input name="is_recurring" type="checkbox" class="h-4 w-4 accent-blue-700">
+          Tandai sebagai gangguan berulang
+        </label>
+        <div class="grid grid-cols-1 gap-2 rounded border border-light-outline-variant bg-light-surface-container-low p-3">
+          <label class="flex flex-col gap-1 font-label text-label-sm font-semibold text-slate-800">Riwayat gangguan pada lokasi/aset yang sama
+            <select name="previous_incident_id" class="incident-field rounded px-3 py-2 font-body text-body-sm">
+              <option value="">Tidak ada rujukan sebelumnya</option>
+            </select>
+          </label>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="font-label text-[11px] font-semibold text-slate-600">Tindakan penutupan terdahulu</span>
+            <button type="button" data-copy-previous-action class="rounded border border-light-outline-variant px-2.5 py-1 font-label text-[11px] font-semibold text-light-primary disabled:opacity-50">Salin tindakan terdahulu</button>
+          </div>
+          <p data-previous-action-preview class="min-h-8 whitespace-pre-wrap rounded bg-white px-3 py-2 font-body text-body-sm text-slate-700">Pilih riwayat gangguan untuk melihat tindakannya.</p>
+          <label class="flex flex-col gap-1 font-label text-label-sm font-semibold text-slate-800">Catatan pengulangan
+            <textarea name="recurrence_note" maxlength="1000" rows="2" class="incident-field rounded px-3 py-2 font-body text-body-sm"></textarea>
+          </label>
+        </div>
+        <div class="grid grid-cols-1 gap-2 rounded border border-light-outline-variant bg-light-surface-container-low p-3">
+          <label class="flex items-center gap-2 font-label text-label-sm font-semibold text-slate-800">
+            <input name="monitoring" type="checkbox" class="h-4 w-4 accent-blue-700">
+            + Dalam Pantauan
+          </label>
+          <label class="flex flex-col gap-1 font-label text-label-sm font-semibold text-slate-800">Durasi pantauan
+            <select name="monitoring_days" class="incident-field rounded px-3 py-2 font-body text-body-sm">
+              <option value="3">3 hari</option>
+              <option value="7" selected>7 hari</option>
+              <option value="14">14 hari</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-1 font-label text-label-sm font-semibold text-slate-800">Catatan pantauan
+            <textarea name="monitoring_note" maxlength="1000" rows="2" class="incident-field rounded px-3 py-2 font-body text-body-sm" placeholder="Gejala atau parameter yang perlu dipantau"></textarea>
+          </label>
+        </div>
+        <p data-close-form-error role="alert" class="hidden rounded bg-light-error-container px-3 py-2 font-body text-body-sm text-light-on-error-container"></p>
+      </div>
+      <footer class="flex flex-wrap justify-end gap-2 border-t border-slate-300 bg-white px-5 py-4">
+        <button type="button" data-dismiss-close-dialog class="rounded border border-slate-400 px-4 py-2 font-label text-label-lg font-semibold text-slate-800 hover:bg-slate-100">Batal</button>
+        <button type="submit" data-close-submit class="rounded bg-light-primary px-4 py-2 font-label text-label-lg font-semibold text-white hover:bg-light-inverse-surface">Tandai CLOSE</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <dialog id="incident-detail-dialog" aria-labelledby="incident-detail-title" class="incident-detail-dialog max-h-[92vh] w-[calc(100%-1rem)] max-w-4xl overflow-hidden rounded-lg border border-slate-300 bg-white p-0 text-slate-900 shadow-xl">
+    <div class="flex max-h-[92vh] flex-col">
+      <header class="flex items-start justify-between gap-3 bg-light-primary px-4 py-4 text-white sm:px-6">
+        <div class="min-w-0">
+          <h2 id="incident-detail-title" data-detail-title class="font-headline text-headline-md">Detail Gangguan</h2>
+          <p data-detail-subtitle class="mt-1 break-words font-body text-body-sm text-white/80"></p>
+        </div>
+        <div class="flex shrink-0 gap-2">
+          <button type="button" data-detail-fullscreen class="rounded border border-white/30 px-3 py-2 font-label text-label-sm hover:bg-white/10">Full Screen</button>
+          <button type="button" data-close-detail aria-label="Tutup detail" class="inline-flex h-9 w-9 items-center justify-center rounded-full hover:bg-white/10"><span class="material-symbols-outlined">close</span></button>
+        </div>
+      </header>
+      <div class="min-h-0 flex-1 overflow-y-auto p-4 sm:p-6">
+        <section data-detail-fields class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3"></section>
+        <section class="mt-6">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h3 class="font-headline text-headline-md text-light-primary">Galeri Bukti Foto</h3>
+              <p class="mt-1 font-body text-body-sm text-light-on-surface-variant">Foto bersifat opsional; gambar disimpan terkompresi pada perangkat dan diunggah ke Drive melalui antrean.</p>
+            </div>
+            <button type="button" data-open-photo-manager class="inline-flex items-center gap-1.5 rounded bg-kai-orange px-3 py-2 font-label text-label-sm font-semibold text-on-kai-orange hover:bg-light-secondary hover:text-light-on-secondary">
+              <span class="material-symbols-outlined text-[18px]">add_a_photo</span><span>+ Tambah Foto</span>
+            </button>
+          </div>
+          <div data-detail-gallery class="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2"></div>
+          <p data-detail-photo-status role="status" aria-live="polite" hidden class="mt-3 rounded border border-light-outline-variant bg-light-surface-container-low px-3 py-2 font-body text-body-sm text-light-on-surface-variant"></p>
+        </section>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="incident-photo-dialog" aria-labelledby="incident-photo-title" class="max-h-[90vh] w-[calc(100%-2rem)] max-w-xl overflow-y-auto rounded-lg border border-slate-300 bg-white p-0 text-slate-900 shadow-xl">
+    <form id="incident-photo-form" class="flex flex-col">
+      <header class="flex items-start justify-between gap-3 border-b border-slate-300 bg-white px-5 py-4">
+        <div><h2 id="incident-photo-title" class="font-headline text-headline-md text-light-primary">Tambah Foto Bukti</h2><p data-photo-incident-summary class="mt-1 font-body text-body-sm text-slate-600"></p></div>
+        <button type="button" data-close-photo-manager aria-label="Tutup foto" class="inline-flex h-9 w-9 items-center justify-center rounded-full text-slate-700 hover:bg-slate-100"><span class="material-symbols-outlined">close</span></button>
+      </header>
+      <div class="flex flex-col gap-3 p-5">
+        <label class="flex flex-col gap-1 font-label text-label-sm font-semibold text-slate-800">Slot foto
+          <select name="stage" required class="incident-field rounded px-3 py-2 font-body text-body-sm">
+            <option value="handling">Foto Penanganan</option>
+            <option value="open">Foto Awal / 0%</option>
+            <option value="cause">Foto Penyebab</option>
+            <option value="close">Foto Hasil Akhir / 100%</option>
+          </select>
+        </label>
+        <label class="flex flex-col gap-1 font-label text-label-sm font-semibold text-slate-800"><span data-photo-note-label>Catatan penanganan</span>
+          <textarea name="note" maxlength="1000" rows="3" class="incident-field rounded px-3 py-2 font-body text-body-sm"></textarea>
+        </label>
+        <label class="flex flex-col gap-1 font-label text-label-sm font-semibold text-slate-800">Pilih atau ganti foto (opsional)
+          <input name="photo" type="file" accept="image/*" capture="environment" class="incident-field rounded px-3 py-2 font-body text-body-sm">
+          <span class="font-body text-[11px] font-normal text-slate-600">JPG, PNG, atau WebP. Foto dikompres menjadi JPEG maksimal 1024 px / 250 KB.</span>
+        </label>
+        <img data-photo-preview alt="Pratinjau foto gangguan" class="incident-photo-thumb hidden max-h-64 w-full rounded border border-light-outline-variant bg-slate-50">
+        <button type="button" data-remove-incident-photo class="hidden self-start rounded border border-red-300 px-3 py-2 font-label text-label-sm font-semibold text-red-800 hover:bg-red-50">Hapus foto pada slot ini</button>
+        <p data-photo-manager-status role="status" aria-live="polite" class="min-h-5 font-body text-body-sm text-slate-600"></p>
+      </div>
+      <footer class="flex flex-col-reverse gap-2 border-t border-slate-300 bg-white px-5 py-4 sm:flex-row sm:justify-end">
+        <button type="button" data-close-photo-manager class="rounded border border-slate-400 px-4 py-2 font-label text-label-lg font-semibold text-slate-800 hover:bg-slate-100">Batal</button>
+        <button type="submit" data-save-incident-photo class="rounded bg-kai-orange px-4 py-2 font-label text-label-lg font-semibold text-on-kai-orange hover:bg-light-secondary hover:text-light-on-secondary">Simpan foto</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <script src="assets/js/sidebar.js"></script>
+  <script src="assets/js/apps-script-api.js"></script>
+  <script src="assets/js/work-status.js"></script>
+  <script src="assets/sync-queue.js"></script>
+  <script src="assets/js/sync-queue-ui.js"></script>
+  <script>
+    (function () {
+      "use strict";
+
+      const INCIDENT_STORAGE_KEY = "resor-stl-incidents-local-v1";
+      const INCIDENT_PHOTO_DB = "resor-stl-incident-photos-v1";
+      const MAX_IMAGE_BYTES = 20 * 1024 * 1024;
+      const MAX_COMPRESSED_BYTES = 250 * 1024;
+      const MAX_IMAGE_DIMENSION = 1024;
+      const photoStages = {
+        handling: { key: "photo_handling", note: "handling_note", label: "Foto Penanganan" },
+        open: { key: "photo_open", note: "open_note", label: "Foto Awal / 0%" },
+        cause: { key: "photo_cause", note: "cause_note", label: "Foto Penyebab" },
+        close: { key: "photo_close", note: "closing_action", label: "Foto Hasil Akhir / 100%" }
+      };
+      const incidents = [
+        { id: "seed-1", date: "11.01.2025", location: "Cicalengka", incident: "Track merah jalur IV 22T", equipment: "Pendeteksi KA", category: "PLSE", duration: 83, classification: "UNCONTROLLABLE SATKER", reported: false },
+        { id: "seed-2", date: "12.02.2025", location: "Nagreg", incident: "Wesel 4 tidak bisa dibalik ke arah belok", equipment: "Wesel Mekanik", category: "PLSM", duration: 62, classification: "CONTROLLABLE", reported: false },
+        { id: "seed-3", date: "15/04/2025", location: "Leles", incident: "Warta masuk dari Stasiun Krai - LL tidak sampai", equipment: "Pesawat Blok Mekanik", category: "PDSM", duration: 48, classification: "CONTROLLABLE", reported: false },
+        { id: "seed-4", date: "05/05/2025", location: "Leles", incident: "Warta masuk dari Stasiun LL ke Krai tidak sampai", equipment: "Interlocking mekanik", category: "PDSM", duration: 45, classification: "CONTROLLABLE", reported: false },
+        { id: "seed-5", date: "09/06/2025", location: "Cicalengka", incident: "Track Merah 143T", equipment: "Pendeteksi KA", category: "PLSE", duration: 23, classification: "UNCONTROLLABLE SATKER", reported: false },
+        { id: "seed-6", date: "15/06/2025", location: "Leles", incident: "Warta aman dari Stasiun Krai - LL tidak sampai", equipment: "Pesawat Blok Mekanik", category: "PDSM", duration: 35, classification: "CONTROLLABLE", reported: false },
+        { id: "seed-7", date: "07/07/2025", location: "Tower R 27", incident: "Komunikasi Section 8 Mengalami gangguan", equipment: "Genset", category: "CD", duration: 60, classification: "CONTROLLABLE", reported: false },
+        { id: "seed-8", date: "10/10/2025", location: "Leles", incident: "Hubungan blok LBJ - LL Terganggu", equipment: "Pesawat Blok Mekanik", category: "PDSM", duration: 14, classification: "CONTROLLABLE", reported: false },
+        { id: "seed-9", date: "11/10/2025", location: "Cicalengka", incident: "Track Merah 14CT, 14DT dan muncul panah blok dari Ng ke Ccl", equipment: "Pendeteksi KA", category: "PLSE", duration: 25, classification: "UNCONTROLLABLE SATKER", reported: true },
+        { id: "seed-10", date: "13/10/2025", location: "Karangsari", incident: "Sinyal masuk AI (jalur belok) tidak menunjukan S.6 setelah dilayani", equipment: "Peraga Sinyal Mekanik", category: "PLSM", duration: 43, classification: "CONTROLLABLE", reported: true },
+        { id: "seed-11", date: "04/12/2025", location: "Cicalengka", incident: "Track 14CT dan 14DT Meninggalkan Merah", equipment: "Pendeteksi KA", category: "PLSE", duration: 28, classification: "UNCONTROLLABLE SATKER", reported: true },
+        { id: "seed-12", date: "10/12/2025", location: "Karangsari", incident: "Sinyal masuk AI Tidak bisa dilayani", equipment: "Peraga Sinyal Mekanik", category: "PLSM", duration: 29, classification: "UNCONTROLLABLE", reported: false },
+        { id: "seed-13", date: "10/12/2025", location: "Lebakjero", incident: "Pemberian warta lepas dari LBJ ke NG tidak sampai", equipment: "Pesawat Blok Mekanik", category: "PDSM", duration: 10, classification: "CONTROLLABLE", reported: false }
+      ];
+
+      const equipmentProfiles = {
+        detector: { equipment: "Pendeteksi KA", category: "PLSE" },
+        point: { equipment: "Wesel Mekanik", category: "PLSM" },
+        block: { equipment: "Pesawat Blok Mekanik", category: "PDSM" },
+        signal: { equipment: "Peraga Sinyal Mekanik", category: "PLSM" },
+        radio: { equipment: "Base Station / Way Station", category: "CD" },
+        generator: { equipment: "Genset", category: "CD" }
+      };
+      const locations = [
+        { name: "Cicalengka", type: "Stasiun", km: "182+171", assets: ["detector", "point", "block", "signal"] },
+        { name: "Nagreg", type: "Stasiun", km: "190+756", assets: ["point", "detector", "block", "signal"] },
+        { name: "Lebakjero", type: "Stasiun", km: "196+560", assets: ["block", "detector", "signal"] },
+        { name: "Leles", type: "Stasiun", km: "202+960", assets: ["block", "detector", "signal"] },
+        { name: "Karangsari", type: "Stasiun", km: "207+430", assets: ["signal", "block", "detector"] },
+        { name: "JPL 193", type: "JPL", km: "", assets: ["detector"] },
+        { name: "JPL 194", type: "JPL", km: "", assets: ["detector"] },
+        { name: "JPL 196", type: "JPL", km: "", assets: ["detector"] },
+        { name: "JPL 197", type: "JPL", km: "", assets: ["detector"] },
+        { name: "JPL 204", type: "JPL", km: "", assets: ["detector"] },
+        { name: "JPL 206", type: "JPL", km: "", assets: ["detector"] },
+        { name: "JPL 213", type: "JPL", km: "", assets: ["detector"] },
+        { name: "JPL 221", type: "JPL", km: "", assets: ["detector"] },
+        { name: "Tower R.27 Ng", aliases: ["R.27 Ng"], type: "Pos / Tower", km: "190+756", assets: ["radio", "generator"] }
+      ];
+
+      const desktopRows = document.getElementById("desktop-rows");
+      const mobileCards = document.getElementById("mobile-cards");
+      const dialog = document.getElementById("incident-dialog");
+      const closeDialog = document.getElementById("close-incident-dialog");
+      const detailDialog = document.getElementById("incident-detail-dialog");
+      const photoDialog = document.getElementById("incident-photo-dialog");
+      const form = document.getElementById("incident-form");
+      const closeForm = document.getElementById("close-incident-form");
+      const photoForm = document.getElementById("incident-photo-form");
+      const locationSearch = document.getElementById("location-search");
+      const timeInput = form.elements.namedItem("time");
+      const locationOptions = document.getElementById("location-options");
+      const detectAssetButton = document.getElementById("detect-asset");
+      const detectedKm = document.getElementById("detected-km");
+      const assetDetectionStatus = document.getElementById("asset-detection-status");
+      const assetOptions = document.getElementById("asset-options");
+      const equipmentInput = form.elements.namedItem("equipment");
+      const categoryInput = form.elements.namedItem("category");
+      const emptyMessages = document.querySelectorAll("[data-empty]");
+      const searches = document.querySelectorAll("[data-search]");
+      const classFilters = document.querySelectorAll("[data-class-filter]");
+      const reportedFilters = document.querySelectorAll("[data-reported-filter]");
+      const workStatusFilters = document.querySelectorAll("[data-work-status-filter]");
+      const resultCounts = document.querySelectorAll("[data-result-count]");
+      let selectedLocation = null;
+      let matchingLocations = [];
+      let closingIncident = null;
+      let detailIncident = null;
+      let photoIncident = null;
+      let photoSelection = null;
+      let reconcilingPhotoUploads = false;
+      let detailPhotoStatus = "";
+      let finishingMonitoring = false;
+      let monitoringTouched = false;
+
+      function normalizeIncidentPhotoFields(item) {
+        Object.keys(photoStages).forEach(function (stage) {
+          const definition = photoStages[stage];
+          const photo = item[definition.key];
+          if (photo !== undefined && photo !== null) {
+            if (!photo || typeof photo !== "object" || Array.isArray(photo)) {
+              throw new Error("Metadata " + definition.label + " tidak valid.");
+            }
+            if (photo.dataUrl && (typeof photo.dataUrl !== "string" ||
+              !/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(photo.dataUrl) ||
+              photo.dataUrl.length > 360000)) {
+              throw new Error("Data " + definition.label + " tidak valid atau melebihi 250 KB.");
+            }
+            item[definition.key] = {
+              name: String(photo.name || ""),
+              type: String(photo.type || (photo.dataUrl ? "image/jpeg" : "")),
+              size: Number(photo.size) || 0,
+              dataUrl: photo.dataUrl || "",
+              fileId: String(photo.fileId || ""),
+              viewUrl: String(photo.viewUrl || ""),
+              captured_at: String(photo.captured_at || ""),
+              uploaded_at: String(photo.uploaded_at || ""),
+              upload_idempotency_key: String(photo.upload_idempotency_key || ""),
+              local_photo_id: String(photo.local_photo_id || ""),
+              local_storage_data: photo.local_storage_data === true
+            };
+          } else {
+            item[definition.key] = null;
+          }
+          if (definition.note !== "closing_action") {
+            if (item[definition.note] !== undefined && typeof item[definition.note] !== "string") {
+              throw new Error("Catatan " + definition.label + " tidak valid.");
+            }
+            item[definition.note] = item[definition.note] || "";
+          }
+        });
+        if (!item.idempotency_key) item.idempotency_key = "incident:" + item.id;
+      }
+
+      incidents.forEach(function (item) {
+        item.status = window.ResorWorkStatus.normalizeIncidentStatus(item.status, "OPEN");
+        item.time = item.time || "";
+        item.closed_at = item.closed_at || "";
+        item.updated_at = item.updated_at || "";
+        item.closing_action = item.closing_action || "";
+        item.closed_by = item.closed_by || "";
+        item.is_recurring = item.is_recurring === true;
+        item.previous_incident_id = item.previous_incident_id || "";
+        item.recurrence_note = item.recurrence_note || "";
+        item.monitoring = item.status === "MONITORING";
+        item.monitoring_days = item.monitoring_days || "";
+        item.monitoring_until = item.monitoring_until || "";
+        item.monitoring_note = item.monitoring_note || "";
+        normalizeIncidentPhotoFields(item);
+      });
+
+      function readIncidentStorage() {
+        const serialized = localStorage.getItem(INCIDENT_STORAGE_KEY);
+        if (!serialized) return;
+        const saved = JSON.parse(serialized);
+        if (!saved || typeof saved !== "object" || Array.isArray(saved)) {
+          throw new Error("Format laporan gangguan lokal tidak valid.");
+        }
+        Object.keys(saved.overrides || {}).forEach(function (id) {
+          const item = incidents.find(function (incident) { return incident.id === id; });
+          if (!item) return;
+          const override = saved.overrides[id];
+          item.status = window.ResorWorkStatus.normalizeIncidentStatus(override.status, "OPEN");
+          item.time = override.time || "";
+          item.closed_at = override.closed_at || "";
+          item.updated_at = override.updated_at || "";
+          item.closing_action = override.closing_action || "";
+          item.closed_by = override.closed_by || "";
+          item.is_recurring = override.is_recurring === true;
+          item.previous_incident_id = override.previous_incident_id || "";
+          item.recurrence_note = override.recurrence_note || "";
+          item.monitoring = item.status === "MONITORING";
+          item.monitoring_days = override.monitoring_days || "";
+          item.monitoring_until = override.monitoring_until || "";
+          item.monitoring_note = override.monitoring_note || "";
+          ["photo_handling", "photo_open", "photo_cause", "photo_close",
+            "handling_note", "open_note", "cause_note", "idempotency_key",
+            "reporter_nipp", "reporter_name"].forEach(function (key) {
+            if (Object.prototype.hasOwnProperty.call(override, key)) item[key] = override[key];
+          });
+          normalizeIncidentPhotoFields(item);
+        });
+        (Array.isArray(saved.created) ? saved.created : []).forEach(function (item) {
+          if (!item || typeof item.id !== "string" || !item.id) return;
+          item.status = window.ResorWorkStatus.normalizeIncidentStatus(item.status, "OPEN");
+          item.time = item.time || "";
+          item.is_recurring = item.is_recurring === true;
+          item.monitoring = item.status === "MONITORING";
+          item.closing_action = item.closing_action || "";
+          item.closed_by = item.closed_by || "";
+          item.previous_incident_id = item.previous_incident_id || "";
+          item.recurrence_note = item.recurrence_note || "";
+          item.monitoring_days = item.monitoring_days || "";
+          item.monitoring_until = item.monitoring_until || "";
+          item.monitoring_note = item.monitoring_note || "";
+          normalizeIncidentPhotoFields(item);
+          incidents.push(item);
+        });
+      }
+
+      function openIncidentPhotoDb() {
+        if (!window.indexedDB) return Promise.resolve(null);
+        return new Promise(function (resolve, reject) {
+          const request = window.indexedDB.open(INCIDENT_PHOTO_DB, 1);
+          request.onupgradeneeded = function () {
+            if (!request.result.objectStoreNames.contains("photos")) {
+              request.result.createObjectStore("photos");
+            }
+          };
+          request.onsuccess = function () { resolve(request.result); };
+          request.onerror = function () { reject(new Error("Penyimpanan lokal foto tidak dapat dibuka.")); };
+        });
+      }
+
+      async function storeIncidentPhotoLocally(photo) {
+        const photoId = photo.local_photo_id || "incident-photo:" + createLocalId();
+        const db = await openIncidentPhotoDb();
+        if (!db) return Object.assign({}, photo, { local_storage_data: true });
+        return new Promise(function (resolve, reject) {
+          const transaction = db.transaction("photos", "readwrite");
+          transaction.objectStore("photos").put({
+            dataUrl: photo.dataUrl,
+            name: photo.name || "",
+            type: photo.type || "image/jpeg",
+            size: Number(photo.size) || 0
+          }, photoId);
+          transaction.oncomplete = function () {
+            db.close();
+            resolve(Object.assign({}, photo, { local_photo_id: photoId, local_storage_data: false }));
+          };
+          transaction.onerror = function () {
+            db.close();
+            reject(new Error("Foto tidak dapat disimpan di penyimpanan lokal browser."));
+          };
+          transaction.onabort = function () {
+            db.close();
+            reject(new Error("Penyimpanan lokal membatalkan penyimpanan foto."));
+          };
+        });
+      }
+
+      async function readIncidentPhotoLocally(photoId) {
+        const db = await openIncidentPhotoDb();
+        if (!db) return null;
+        return new Promise(function (resolve, reject) {
+          const transaction = db.transaction("photos", "readonly");
+          const request = transaction.objectStore("photos").get(photoId);
+          request.onsuccess = function () {
+            db.close();
+            resolve(request.result || null);
+          };
+          request.onerror = function () {
+            db.close();
+            reject(new Error("Foto lokal tidak dapat dibaca."));
+          };
+        });
+      }
+
+      async function deleteIncidentPhotoLocally(photoId) {
+        if (!photoId) return;
+        const db = await openIncidentPhotoDb();
+        if (!db) return;
+        return new Promise(function (resolve, reject) {
+          const transaction = db.transaction("photos", "readwrite");
+          transaction.objectStore("photos").delete(photoId);
+          transaction.oncomplete = function () { db.close(); resolve(); };
+          transaction.onerror = function () {
+            db.close();
+            reject(new Error("Salinan foto lokal lama tidak dapat dihapus."));
+          };
+        });
+      }
+
+      function hydrateIncidentPhotos() {
+        const tasks = [];
+        incidents.forEach(function (item) {
+          Object.keys(photoStages).forEach(function (stage) {
+            const key = photoStages[stage].key;
+            const photo = item[key];
+            if (!photo) return;
+            if (photo.dataUrl && !photo.local_photo_id && window.indexedDB) {
+              tasks.push(storeIncidentPhotoLocally(photo).then(function (storedPhoto) {
+                item[key] = storedPhoto;
+                return true;
+              }));
+            } else if (!photo.dataUrl && photo.local_photo_id) {
+              tasks.push(readIncidentPhotoLocally(photo.local_photo_id).then(function (stored) {
+                if (!stored || !stored.dataUrl) return false;
+                item[key] = Object.assign({}, photo, {
+                  dataUrl: stored.dataUrl,
+                  name: photo.name || stored.name,
+                  type: photo.type || stored.type,
+                  size: photo.size || stored.size
+                });
+                return true;
+              }));
+            }
+          });
+        });
+        Promise.all(tasks).then(function (results) {
+          if (!results.some(Boolean)) return;
+          writeIncidentStorage();
+          render();
+          if (detailIncident) renderIncidentDetail(detailIncident);
+        }).catch(function (error) {
+          console.error("Foto gangguan lokal tidak dapat dipulihkan:", error);
+          if (window.ResorSyncQueue) {
+            window.ResorSyncQueue.reportError("Foto tersimpan lokal tetapi gagal dipulihkan: " + error.message);
+          }
+        });
+      }
+
+      function writeIncidentStorage() {
+        function storageSafeIncident(item) {
+          const copy = JSON.parse(JSON.stringify(item));
+          Object.keys(photoStages).forEach(function (stage) {
+            const key = photoStages[stage].key;
+            if (window.indexedDB && copy[key] && copy[key].local_photo_id) delete copy[key].dataUrl;
+          });
+          return copy;
+        }
+        const overrides = {};
+        incidents.filter(function (item) { return item.id.indexOf("seed-") === 0; })
+          .forEach(function (item) {
+            const storedItem = storageSafeIncident(item);
+            overrides[item.id] = {
+              status: item.status,
+              time: item.time || "",
+              closed_at: item.closed_at,
+              updated_at: item.updated_at,
+              closing_action: item.closing_action,
+              closed_by: item.closed_by,
+              is_recurring: item.is_recurring,
+              previous_incident_id: item.previous_incident_id,
+              recurrence_note: item.recurrence_note,
+              monitoring: item.monitoring,
+              monitoring_days: item.monitoring_days,
+              monitoring_until: item.monitoring_until,
+              monitoring_note: item.monitoring_note,
+              photo_handling: storedItem.photo_handling,
+              photo_open: storedItem.photo_open,
+              photo_cause: storedItem.photo_cause,
+              photo_close: storedItem.photo_close,
+              handling_note: item.handling_note,
+              open_note: item.open_note,
+              cause_note: item.cause_note,
+              idempotency_key: item.idempotency_key,
+              reporter_nipp: item.reporter_nipp || "",
+              reporter_name: item.reporter_name || "",
+              date: parseDateToIso(item.date),
+              location: item.location,
+              asset: item.equipment,
+              description: item.incident
+            };
+          });
+        const created = incidents.filter(function (item) { return item.id.indexOf("seed-") !== 0; })
+          .map(storageSafeIncident);
+        localStorage.setItem(INCIDENT_STORAGE_KEY, JSON.stringify({
+          version: 1,
+          overrides: overrides,
+          created: created
+        }));
+      }
+
+      try {
+        readIncidentStorage();
+      } catch (error) {
+        console.error("Gagal membaca data gangguan lokal:", error);
+        if (window.ResorSyncQueue) window.ResorSyncQueue.reportError("Data gangguan lokal tidak dapat dibaca: " + error.message);
+      }
+
+      function formatNumber(value) {
+        return Number(value).toLocaleString("id-ID");
+      }
+
+      function createLocalId() {
+        return window.crypto && typeof window.crypto.randomUUID === "function"
+          ? window.crypto.randomUUID()
+          : Date.now().toString(36) + "-" + Math.random().toString(36).slice(2);
+      }
+
+      function makeElement(tag, className, text) {
+        const element = document.createElement(tag);
+        if (className) element.className = className;
+        if (text !== undefined) element.textContent = text;
+        return element;
+      }
+
+      function makeClassificationBadge(classification) {
+        const isControllable = classification === "CONTROLLABLE";
+        const classes = isControllable
+          ? "inline-flex rounded-full bg-warning-container px-2 py-1 font-label text-[11px] leading-4 text-on-warning-container"
+          : "inline-flex rounded-full bg-light-error-container px-2 py-1 font-label text-[11px] leading-4 text-light-on-error-container";
+        return makeElement("span", classes, classification);
+      }
+
+      function makeReportBadge(reported) {
+        const classes = reported
+          ? "inline-flex rounded-full bg-light-secondary-container px-2 py-1 font-label text-[11px] leading-4 text-light-on-secondary-container"
+          : "inline-flex rounded-full bg-light-surface-container px-2 py-1 font-label text-[11px] leading-4 text-light-on-surface-variant";
+        return makeElement("span", classes, reported ? "Terlapor OP Pusat" : "Tidak Terlapor Pusat");
+      }
+
+      function getFilteredIncidents() {
+        const searchValue = (searches[0].value || "").trim().toLocaleLowerCase("id-ID");
+        const classification = classFilters[0].value;
+        const reported = reportedFilters[0].value;
+        const workStatus = workStatusFilters[0].value;
+
+        return incidents.filter(function (item) {
+          const searchText = [
+            item.date,
+            item.time,
+            item.location,
+            item.incident,
+            item.equipment,
+            item.category,
+            item.duration,
+            item.classification,
+            item.reported ? "Terlapor OP Pusat" : "Tidak Terlapor Pusat"
+          ].join(" ").toLocaleLowerCase("id-ID");
+          const matchesSearch = !searchValue || searchText.includes(searchValue);
+          const matchesClassification = !classification || item.classification === classification;
+          const matchesReported = reported === "" || String(item.reported) === reported;
+          const matchesWorkStatus = !workStatus ||
+            (workStatus === "RECURRING" ? item.is_recurring : item.status === workStatus);
+          return matchesSearch && matchesClassification && matchesReported && matchesWorkStatus;
+        });
+      }
+
+      function makeWorkStatusBadge(item) {
+        const status = item.status;
+        const classes = status === "CLOSE"
+          ? "bg-success-container text-on-success-container"
+          : status === "MONITORING"
+            ? "bg-warning-container text-on-warning-container"
+            : "bg-light-error-container text-light-on-error-container";
+        const label = status === "MONITORING" ? "Dalam Pantauan" : "Perbaikan " + status;
+        return makeElement("span",
+          "inline-flex whitespace-nowrap rounded-full px-2 py-1 font-label text-[11px] leading-4 " +
+            classes,
+          label);
+      }
+
+      async function compressImage(file) {
+        if (!file || !/^image\/(jpeg|png|webp)$/.test(file.type)) {
+            throw new Error("Pilih foto berformat JPG, PNG, atau WebP.");
+        }
+        if (file.size <= 0 || file.size > MAX_IMAGE_BYTES) {
+            throw new Error("Ukuran file foto harus lebih dari 0 dan tidak melebihi 20 MB.");
+        }
+        if (typeof createImageBitmap !== "function") {
+            throw new Error("Browser ini belum mendukung kompresi foto; gunakan browser yang lebih baru.");
+        }
+
+        let bitmap;
+        try {
+            bitmap = await createImageBitmap(file);
+        } catch (error) {
+            throw new Error("Browser tidak dapat membuka foto. Coba pilih file gambar lain.");
+        }
+        let compressedBlob = null;
+        try {
+            const baseScale = Math.min(1, MAX_IMAGE_DIMENSION / Math.max(bitmap.width, bitmap.height));
+            const scales = [1, 0.8, 0.6];
+            const qualities = [0.72, 0.62, 0.52, 0.42];
+            for (let scaleIndex = 0; scaleIndex < scales.length && !compressedBlob; scaleIndex++) {
+              const scale = baseScale * scales[scaleIndex];
+              const canvas = document.createElement("canvas");
+              canvas.width = Math.max(1, Math.round(bitmap.width * scale));
+              canvas.height = Math.max(1, Math.round(bitmap.height * scale));
+              const context = canvas.getContext("2d");
+              if (!context) throw new Error("Browser tidak dapat menyiapkan kompresi foto.");
+              context.fillStyle = "#FFFFFF";
+              context.fillRect(0, 0, canvas.width, canvas.height);
+              context.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+              for (let qualityIndex = 0; qualityIndex < qualities.length; qualityIndex++) {
+                const blob = await new Promise(function (resolve) {
+                  canvas.toBlob(resolve, "image/jpeg", qualities[qualityIndex]);
+                });
+                if (blob && blob.size <= MAX_COMPRESSED_BYTES) {
+                  compressedBlob = blob;
+                  break;
+                }
+              }
+            }
+        } finally {
+            bitmap.close();
+        }
+        if (!compressedBlob) {
+            throw new Error("Foto tidak dapat dikompres hingga 250 KB. Pilih foto yang lebih sederhana.");
+        }
+        return new Promise(function (resolve, reject) {
+            const reader = new FileReader();
+            reader.onerror = function () { reject(new Error("Foto terkompresi tidak dapat dibaca.")); };
+            reader.onload = function () {
+              resolve({
+                name: file.name,
+                type: compressedBlob.type,
+                size: compressedBlob.size,
+                dataUrl: String(reader.result),
+                captured_at: new Date().toISOString()
+              });
+            };
+            reader.readAsDataURL(compressedBlob);
+        });
+      }
+
+      function photoImageUrl(photo) {
+        if (!photo || !photo.dataUrl) return "";
+        return photo.dataUrl;
+      }
+
+      function photoOpenUrl(photo) {
+        if (!photo) return "";
+        if (photo.dataUrl) return photo.dataUrl;
+        if (photo.viewUrl) return photo.viewUrl;
+        return photo.fileId
+            ? "https://drive.google.com/uc?export=view&id=" + encodeURIComponent(photo.fileId)
+            : "";
+      }
+
+      function photoHasContent(photo) {
+        return Boolean(photo && (photo.dataUrl || photo.fileId || photo.viewUrl));
+      }
+
+      function preferredIncidentPhoto(item) {
+        const order = ["handling", "open", "cause", "close"];
+        for (let index = 0; index < order.length; index++) {
+            const definition = photoStages[order[index]];
+            if (photoHasContent(item[definition.key])) {
+              return { stage: order[index], photo: item[definition.key], label: definition.label };
+            }
+        }
+        return null;
+      }
+
+      function formatPhotoTime(value) {
+        if (!value) return "Waktu tidak dicatat";
+        const date = new Date(value);
+        return Number.isNaN(date.getTime())
+            ? String(value)
+            : date.toLocaleString("id-ID", { dateStyle: "medium", timeStyle: "short" });
+      }
+
+      function renderIncidentDetail(item) {
+        if (!item) return;
+        detailIncident = item;
+        detailDialog.querySelector("[data-detail-title]").textContent =
+            item.location + " · " + item.equipment;
+        detailDialog.querySelector("[data-detail-subtitle]").textContent =
+            item.date + (item.time ? " · " + item.time : "") + " · " + item.incident;
+        const fields = detailDialog.querySelector("[data-detail-fields]");
+        fields.replaceChildren();
+        [
+            ["Lokasi", item.location],
+            ["Aset", item.equipment],
+            ["Tanggal / Waktu", item.date + (item.time ? " · " + item.time : "")],
+            ["Durasi", formatNumber(item.duration) + " menit"],
+            ["Status", item.status === "MONITORING" ? "MONITORING (Dalam Pantauan)" : item.status],
+            ["Klasifikasi", item.classification],
+            ["Uraian awal", item.incident],
+            ["Catatan penanganan", item.handling_note || "—"],
+            ["Catatan awal", item.open_note || "—"],
+            ["Catatan penyebab", item.cause_note || "—"],
+            ["Tindakan penutupan", item.closing_action || "—"],
+            ["Pelapor", item.reporter_name || item.reporter || "—"]
+        ].forEach(function (entry) {
+            fields.appendChild(makeDetail(entry[0], entry[1]));
+        });
+        const recurrence = makeElement("div", "min-w-0");
+        recurrence.appendChild(makeElement("span", "block font-label text-[10px] uppercase tracking-wide text-light-on-surface-variant", "Gangguan berulang"));
+        if (item.previous_incident_id) {
+            const previous = incidents.find(function (candidate) { return candidate.id === item.previous_incident_id; });
+            const link = makeElement("button", "mt-0.5 break-words text-left font-body text-body-sm font-semibold text-light-primary underline", previous
+              ? previous.date + " · " + previous.location + " · " + previous.incident
+              : "ID terkait: " + item.previous_incident_id);
+            link.type = "button";
+            link.disabled = !previous;
+            link.addEventListener("click", function () {
+              if (previous) renderIncidentDetail(previous);
+            });
+            recurrence.appendChild(link);
+        } else {
+            recurrence.appendChild(makeElement("span", "mt-0.5 block font-body text-body-sm text-light-on-surface", "Tidak"));
+        }
+        fields.appendChild(recurrence);
+
+        const gallery = detailDialog.querySelector("[data-detail-gallery]");
+        gallery.replaceChildren();
+        const attached = Object.keys(photoStages).filter(function (stage) {
+            return photoHasContent(item[photoStages[stage].key]);
+        });
+        const photoStatus = detailDialog.querySelector("[data-detail-photo-status]");
+        photoStatus.hidden = !detailPhotoStatus;
+        photoStatus.textContent = detailPhotoStatus;
+        if (!attached.length) {
+            gallery.appendChild(makeElement("p", "col-span-full rounded border border-dashed border-light-outline-variant bg-light-surface-container-low px-3 py-3 font-body text-body-sm text-light-on-surface-variant", "Belum ada foto bukti terlampir"));
+            return;
+        }
+        attached.forEach(function (stage) {
+            const definition = photoStages[stage];
+            const photo = item[definition.key];
+            const source = photoImageUrl(photo);
+            const figure = makeElement("figure", "min-w-0 rounded-md border border-light-outline-variant bg-white p-3");
+            const anchor = makeElement("a", source
+              ? "block overflow-hidden rounded border border-light-outline-variant"
+              : "inline-flex rounded bg-light-surface-container-low px-3 py-2 font-label text-label-sm font-semibold text-light-primary underline");
+            anchor.href = photoOpenUrl(photo);
+            anchor.target = "_blank";
+            anchor.rel = "noopener noreferrer";
+            anchor.setAttribute("aria-label", "Buka foto: " + definition.label);
+            if (source) {
+              const image = makeElement("img", "incident-photo-thumb w-full bg-slate-50");
+              image.src = source;
+              image.alt = definition.label + " — " + item.location;
+              anchor.appendChild(image);
+            } else {
+              anchor.textContent = "Buka foto di Google Drive";
+            }
+            figure.appendChild(anchor);
+            figure.appendChild(makeElement("figcaption", "mt-2 font-label text-label-sm font-semibold text-light-primary", definition.label));
+            const timestamp = photo.uploaded_at
+              ? formatPhotoTime(photo.uploaded_at)
+              : photo.captured_at ? formatPhotoTime(photo.captured_at) : "Waktu tidak dicatat";
+            figure.appendChild(makeElement("p", "mt-1 font-body text-[11px] text-light-on-surface-variant", timestamp));
+            const note = stage === "close" ? item.closing_action : item[definition.note];
+            if (note) figure.appendChild(makeElement("p", "mt-1 whitespace-pre-wrap break-words font-body text-body-sm text-light-on-surface", note));
+            if (!photo.fileId) {
+              figure.appendChild(makeElement("p", "mt-1 font-body text-[11px] font-semibold text-on-warning-container", "Tersimpan lokal · menunggu upload"));
+            }
+            gallery.appendChild(figure);
+        });
+      }
+
+      function getIncidentPayload(item) {
+        return {
+          date: parseDateToIso(item.date),
+          time: item.time || "",
+          location: item.location,
+          asset: item.equipment,
+          description: item.incident,
+          status: item.status,
+          closed_at: item.closed_at,
+          closing_action: item.closing_action,
+          closed_by: item.closed_by,
+          is_recurring: item.is_recurring,
+          previous_incident_id: item.previous_incident_id,
+          recurrence_note: item.recurrence_note,
+          monitoring: item.monitoring,
+          monitoring_days: item.monitoring_days,
+          monitoring_until: item.monitoring_until,
+          monitoring_note: item.monitoring_note,
+          idempotency_key: item.idempotency_key || ("incident:" + item.id),
+          updated_at: item.updated_at,
+          reporter: item.reporter || "",
+          reporter_nipp: item.reporter_nipp || "",
+          reporter_name: item.reporter_name || "",
+          category: item.category,
+          durationMinutes: Number(item.duration) || 0,
+          classification: item.classification,
+          reported: Boolean(item.reported),
+          handling_note: item.handling_note || "",
+          open_note: item.open_note || "",
+          cause_note: item.cause_note || "",
+          photo_handling: item.photo_handling ? Object.assign({}, item.photo_handling, { dataUrl: "" }) : null,
+          photo_open: item.photo_open ? Object.assign({}, item.photo_open, { dataUrl: "" }) : null,
+          photo_cause: item.photo_cause ? Object.assign({}, item.photo_cause, { dataUrl: "" }) : null,
+          photo_close: item.photo_close ? Object.assign({}, item.photo_close, { dataUrl: "" }) : null
+        };
+      }
+
+      function persistIncidentUpdate(item, changes) {
+        const timestamp = new Date().toISOString();
+        if (!item.idempotency_key) item.idempotency_key = "incident:" + item.id;
+        Object.assign(item, changes, { updated_at: timestamp });
+        item.monitoring = item.status === "MONITORING";
+        let localSaved = false;
+        try {
+          writeIncidentStorage();
+          localSaved = true;
+          if (!window.ResorSyncQueue) throw new Error("Modul antrean sync tidak tersedia.");
+          window.ResorSyncQueue.updateIncident(item.id, getIncidentPayload(item));
+        } catch (error) {
+          console.error("Perubahan gangguan tersimpan lokal; antrean sinkronisasi gagal:", error);
+          if (window.ResorSyncQueue) {
+            window.ResorSyncQueue.reportError("Perubahan tersimpan lokal, tetapi antrean sync gagal: " + error.message);
+          }
+        }
+        render();
+        return localSaved;
+      }
+
+      function openIncidentDetail(item) {
+        if (!window.ResorAuth.requireLogin()) return;
+        detailPhotoStatus = "";
+        renderIncidentDetail(item);
+        detailDialog.showModal();
+      }
+
+      function refreshPhotoEditor() {
+        if (!photoIncident) return;
+        const stage = photoForm.elements.namedItem("stage").value;
+        const definition = photoStages[stage];
+        const existing = photoIncident[definition.key];
+        const noteInput = photoForm.elements.namedItem("note");
+        const noteLabel = photoDialog.querySelector("[data-photo-note-label]");
+        const preview = photoDialog.querySelector("[data-photo-preview]");
+        const removeButton = photoDialog.querySelector("[data-remove-incident-photo]");
+        noteLabel.textContent = stage === "close"
+          ? "Tindakan penutupan (closing_action)"
+          : "Catatan " + definition.label.toLocaleLowerCase("id-ID");
+        noteInput.value = stage === "close"
+          ? photoIncident.closing_action || ""
+          : photoIncident[definition.note] || "";
+        const source = photoSelection ? photoSelection.dataUrl : photoImageUrl(existing);
+        if (source && !photoRemovalRequested) {
+          preview.src = source;
+          preview.classList.remove("hidden");
+        } else {
+          preview.removeAttribute("src");
+          preview.classList.add("hidden");
+        }
+        removeButton.classList.toggle("hidden", !photoHasContent(existing));
+        removeButton.textContent = photoRemovalRequested
+          ? "Batalkan penghapusan foto"
+          : "Hapus foto pada slot ini";
+      }
+
+      let photoRemovalRequested = false;
+
+      function openPhotoManager(item, stage) {
+        if (!window.ResorAuth.requireLogin()) return;
+        photoIncident = item;
+        photoSelection = null;
+        photoRemovalRequested = false;
+        photoForm.reset();
+        photoForm.elements.namedItem("stage").value = stage || "handling";
+        photoDialog.querySelector("[data-photo-incident-summary]").textContent =
+          item.date + " · " + item.location + " · " + item.equipment;
+        photoDialog.querySelector("[data-photo-manager-status]").textContent = "";
+        photoDialog.querySelector("[data-save-incident-photo]").disabled = false;
+        refreshPhotoEditor();
+        photoDialog.showModal();
+      }
+
+      async function uploadIncidentPhoto(item, stage, photo, note) {
+        if (!window.ResorSyncQueue) throw new Error("Modul antrean sinkronisasi tidak tersedia.");
+        const user = window.ResorAuth.getUser() || {};
+        const idempotencyKey = photo.upload_idempotency_key;
+        const definition = photoStages[stage];
+        const queueItem = window.ResorSyncQueue.enqueue("incident_photo", {
+          incident_id: item.id,
+          stage: stage,
+          photo: {
+            name: photo.name || "bukti-gangguan.jpg",
+            type: "image/jpeg",
+            size: photo.size,
+            dataUrl: photo.dataUrl
+          },
+          note: note || "",
+          reporter_nipp: item.reporter_nipp || user.nipp || "",
+          reporter_name: item.reporter_name || user.nama || "",
+          idempotency_key: idempotencyKey,
+          updated_at: item.updated_at || new Date().toISOString()
+        });
+        const result = await window.ResorSyncQueue.sendPending([queueItem.id]);
+        const syncedItem = window.ResorSyncQueue.read().find(function (queued) {
+          return queued.id === queueItem.id;
+        });
+        if (!syncedItem || syncedItem.status !== "synced" || !syncedItem.result) {
+          const firstError = result.errors && result.errors[0];
+          throw new Error(firstError ? firstError.message : "Foto masih pending; data tetap tersimpan lokal.");
+        }
+        if (syncedItem.result.stage !== stage ||
+          syncedItem.result.idempotency_key !== idempotencyKey ||
+          !syncedItem.result.fileId || !syncedItem.result.viewUrl) {
+          throw new Error("Respons upload tidak sesuai dengan foto yang dipilih.");
+        }
+        if (item[definition.key] &&
+          item[definition.key].upload_idempotency_key === idempotencyKey) {
+          detailPhotoStatus = "Foto " + definition.label + " berhasil diunggah ke Google Drive.";
+          const currentPhoto = item[definition.key];
+          if (currentPhoto.fileId !== syncedItem.result.fileId ||
+            currentPhoto.viewUrl !== syncedItem.result.viewUrl ||
+            currentPhoto.uploaded_at !== syncedItem.result.uploaded_at) {
+            const uploadedPhoto = Object.assign({}, currentPhoto, {
+              fileId: syncedItem.result.fileId,
+              viewUrl: syncedItem.result.viewUrl,
+              uploaded_at: syncedItem.result.uploaded_at
+            });
+            persistIncidentUpdate(item, { [definition.key]: uploadedPhoto });
+          }
+          if (detailIncident && detailIncident.id === item.id) renderIncidentDetail(item);
+        }
+      }
+
+      function reconcilePhotoUploads() {
+        if (reconcilingPhotoUploads || !window.ResorSyncQueue) return;
+        reconcilingPhotoUploads = true;
+        try {
+          const queuedPhotos = window.ResorSyncQueue.read().filter(function (item) {
+            return item.type === "incident_photo" && item.status === "synced" && item.result;
+          });
+          queuedPhotos.forEach(function (queued) {
+            const incident = incidents.find(function (item) { return item.id === queued.payload.incident_id; });
+            const definition = photoStages[queued.payload.stage];
+            const photo = incident && definition && incident[definition.key];
+            if (!photo || photo.upload_idempotency_key !== queued.payload.idempotency_key ||
+              (photo.fileId === queued.result.fileId && photo.viewUrl === queued.result.viewUrl)) return;
+            const updatedPhoto = Object.assign({}, photo, {
+              fileId: queued.result.fileId,
+              viewUrl: queued.result.viewUrl,
+              uploaded_at: queued.result.uploaded_at
+            });
+            incident[definition.key] = updatedPhoto;
+            detailPhotoStatus = "Foto " + definition.label + " berhasil diunggah ke Google Drive.";
+            persistIncidentUpdate(incident, { [definition.key]: updatedPhoto });
+            if (detailIncident && detailIncident.id === incident.id) renderIncidentDetail(incident);
+          });
+        } catch (error) {
+          console.error("Hasil upload foto gangguan tidak dapat diselaraskan:", error);
+          if (window.ResorSyncQueue) {
+            window.ResorSyncQueue.reportError("Foto berhasil diantrekan, tetapi metadata lokal gagal diperbarui: " + error.message);
+          }
+        } finally {
+          reconcilingPhotoUploads = false;
+        }
+      }
+
+      function updatePreviousIncidentPreview() {
+        const previousId = closeForm.elements.namedItem("previous_incident_id").value;
+        const previous = incidents.find(function (item) { return item.id === previousId; });
+        const preview = closeDialog.querySelector("[data-previous-action-preview]");
+        const copyButton = closeDialog.querySelector("[data-copy-previous-action]");
+        const action = previous ? String(previous.closing_action || "").trim() : "";
+        preview.textContent = action || "Tidak ada tindakan penutupan terdahulu untuk kejadian ini.";
+        copyButton.disabled = !action;
+      }
+
+      function openCloseDialog(item, finishPantauan) {
+        if (!window.ResorAuth.requireLogin()) return;
+        closingIncident = item;
+        finishingMonitoring = Boolean(finishPantauan);
+        monitoringTouched = false;
+        closeForm.reset();
+        closeForm.elements.namedItem("closing_action").value = item.closing_action || "";
+        closeForm.elements.namedItem("is_recurring").checked = item.is_recurring === true;
+        closeForm.elements.namedItem("recurrence_note").value = item.recurrence_note || "";
+        closeForm.elements.namedItem("monitoring").checked =
+          !finishingMonitoring && (item.status === "MONITORING" || item.is_recurring === true);
+        closeForm.elements.namedItem("monitoring_days").value = String(item.monitoring_days || "7");
+        closeForm.elements.namedItem("monitoring_note").value = item.monitoring_note || "";
+        const monitoringToggle = closeForm.elements.namedItem("monitoring");
+        monitoringToggle.disabled = finishingMonitoring;
+        closeForm.elements.namedItem("monitoring_days").disabled =
+          finishingMonitoring || !monitoringToggle.checked;
+        closeForm.elements.namedItem("monitoring_note").disabled =
+          finishingMonitoring || !monitoringToggle.checked;
+        const previousSelect = closeForm.elements.namedItem("previous_incident_id");
+        previousSelect.replaceChildren(new Option("Tidak ada rujukan sebelumnya", ""));
+        const currentDate = parseDateToIso(item.date);
+        incidents.filter(function (candidate) {
+          return candidate.id !== item.id &&
+            candidate.location.trim().toLocaleLowerCase("id-ID") === item.location.trim().toLocaleLowerCase("id-ID") &&
+            candidate.equipment.trim().toLocaleLowerCase("id-ID") === item.equipment.trim().toLocaleLowerCase("id-ID") &&
+            String(candidate.closing_action || "").trim() &&
+            parseDateToIso(candidate.date) <= currentDate;
+        }).forEach(function (candidate) {
+          const option = new Option(
+            candidate.date + " • " + candidate.incident.slice(0, 70),
+            candidate.id
+          );
+          previousSelect.appendChild(option);
+        });
+        previousSelect.value = item.previous_incident_id || "";
+        closeDialog.querySelector("[data-close-incident-summary]").textContent =
+          item.date + (item.time ? " • " + item.time : "") + " • " + item.location +
+            " • " + item.equipment + " — " + item.incident;
+        closeDialog.querySelector("#close-dialog-title").textContent =
+          finishingMonitoring ? "Selesaikan Pantauan" : "Tutup Perbaikan";
+        closeDialog.querySelector("[data-close-submit]").textContent =
+          finishingMonitoring ? "Selesaikan Pantauan (CLOSE)" :
+            closeForm.elements.namedItem("monitoring").checked ? "Close & Pantau" : "Tandai CLOSE";
+        closeDialog.querySelector("[data-close-form-error]").classList.add("hidden");
+        updatePreviousIncidentPreview();
+        syncCloseFormControls();
+        closeDialog.showModal();
+      }
+
+      function makeStatusAction(item) {
+        const button = makeElement("button",
+          "max-w-48 whitespace-normal rounded border border-light-outline-variant px-2.5 py-1.5 text-left font-label text-[11px] font-semibold text-light-primary hover:bg-light-surface-container-low",
+          item.status === "OPEN" ? "Tandai CLOSE" :
+            item.status === "MONITORING" ? "Selesaikan Pantauan (CLOSE)" : "Buka Kembali OPEN");
+        button.type = "button";
+        button.addEventListener("click", function () {
+          if (item.status === "CLOSE") {
+            if (!window.ResorAuth.requireLogin()) return;
+            persistIncidentUpdate(item, { status: "OPEN", closed_at: "", monitoring: false });
+            return;
+          }
+          openCloseDialog(item, item.status === "MONITORING");
+        });
+        return button;
+      }
+
+      function makeLifecycleBadges(item) {
+        const wrapper = makeElement("div", "flex flex-wrap items-center gap-1.5");
+        wrapper.appendChild(makeWorkStatusBadge(item));
+        if (item.is_recurring) {
+          wrapper.appendChild(makeElement("span",
+            "inline-flex whitespace-nowrap rounded-full bg-light-secondary-container px-2 py-1 font-label text-[11px] leading-4 text-light-on-secondary-container",
+            "Berulang"));
+        }
+        return wrapper;
+      }
+
+      function parseDateToIso(value) {
+        const text = String(value || "");
+        if (/^\d{4}-\d{2}-\d{2}$/.test(text)) return text;
+        const parts = text.split(/[./]/);
+        if (parts.length !== 3) throw new Error("Tanggal gangguan tidak valid.");
+        const year = parts[2].length === 4 ? parts[2] : parts[0];
+        const month = parts[2].length === 4 ? parts[1] : parts[0];
+        const day = parts[2].length === 4 ? parts[0] : parts[1];
+        return year + "-" + String(month).padStart(2, "0") + "-" + String(day).padStart(2, "0");
+      }
+
+      function renderDesktop(items) {
+        desktopRows.replaceChildren();
+        items.forEach(function (item, index) {
+          const row = document.createElement("tr");
+          row.className = "align-top cursor-pointer font-body text-body-sm text-light-on-surface hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary";
+          row.tabIndex = 0;
+          row.setAttribute("aria-label", "Buka detail gangguan " + item.location + ": " + item.incident);
+          row.addEventListener("click", function (event) {
+            if (event.target.closest("button, a")) return;
+            openIncidentDetail(item);
+          });
+          row.addEventListener("keydown", function (event) {
+            if ((event.key === "Enter" || event.key === " ") && event.target === row) {
+              event.preventDefault();
+              openIncidentDetail(item);
+            }
+          });
+          const values = [
+            String(index + 1),
+            item.date,
+            item.time || "—",
+            item.location,
+            item.incident,
+            item.equipment,
+            item.category
+          ];
+
+          values.forEach(function (value, cellIndex) {
+            const cell = makeElement("td", "px-3 py-3" + (cellIndex === 4 ? " min-w-[260px]" : ""));
+            if (cellIndex === 4) {
+              const photo = preferredIncidentPhoto(item);
+              if (photo) {
+                const content = makeElement("div", "flex items-start gap-2");
+                const source = photoImageUrl(photo.photo);
+                if (source) {
+                  const image = makeElement("img", "incident-photo-thumb h-12 w-16 shrink-0 rounded border border-light-outline-variant");
+                  image.src = source;
+                  image.alt = photo.label + " — " + item.location;
+                  content.appendChild(image);
+                } else {
+                  const link = makeElement("a", "shrink-0 rounded bg-light-surface-container-low px-2 py-1 font-label text-[10px] font-semibold text-light-primary underline", "Drive");
+                  link.href = photoOpenUrl(photo.photo);
+                  link.target = "_blank";
+                  link.rel = "noopener noreferrer";
+                  content.appendChild(link);
+                }
+                content.appendChild(makeElement("span", "min-w-0 break-words", value));
+                cell.appendChild(content);
+              } else {
+                cell.textContent = value;
+              }
+            } else {
+              cell.textContent = value;
+            }
+            row.appendChild(cell);
+          });
+
+          const durationCell = makeElement("td", "px-3 py-3 text-right font-mono text-mono-sm tabular-nums", formatNumber(item.duration) + " menit");
+          row.appendChild(durationCell);
+          const classificationCell = makeElement("td", "px-3 py-3");
+          classificationCell.appendChild(makeClassificationBadge(item.classification));
+          row.appendChild(classificationCell);
+          const reportCell = makeElement("td", "px-3 py-3");
+          reportCell.appendChild(makeReportBadge(item.reported));
+          row.appendChild(reportCell);
+          const statusCell = makeElement("td", "px-3 py-3");
+          const statusContent = makeElement("div", "flex min-w-[190px] flex-col items-start gap-1.5");
+          statusContent.appendChild(makeLifecycleBadges(item));
+          if (item.closing_action) {
+            statusContent.appendChild(makeElement("span", "max-w-xs whitespace-pre-wrap font-body text-[11px] text-light-on-surface-variant", item.closing_action));
+          }
+          if (item.status === "MONITORING" && item.monitoring_note) {
+            statusContent.appendChild(makeElement("span", "max-w-xs whitespace-pre-wrap font-body text-[11px] text-on-warning-container", "Pantauan: " + item.monitoring_note));
+          }
+          if (item.is_recurring && item.recurrence_note) {
+            statusContent.appendChild(makeElement("span", "max-w-xs whitespace-pre-wrap font-body text-[11px] text-light-on-surface-variant", "Berulang: " + item.recurrence_note));
+          }
+          statusCell.appendChild(statusContent);
+          row.appendChild(statusCell);
+          const actionCell = makeElement("td", "px-3 py-3");
+          actionCell.appendChild(makeStatusAction(item));
+          row.appendChild(actionCell);
+          desktopRows.appendChild(row);
+        });
+      }
+
+      function makeDetail(label, value) {
+        const wrapper = makeElement("div", "min-w-0");
+        wrapper.appendChild(makeElement("span", "block font-label text-[10px] uppercase tracking-wide text-light-on-surface-variant", label));
+        wrapper.appendChild(makeElement("span", "mt-0.5 block break-words font-body text-body-sm text-light-on-surface", value));
+        return wrapper;
+      }
+
+      function renderMobile(items) {
+        mobileCards.replaceChildren();
+        items.forEach(function (item, index) {
+          const card = makeElement("article", "bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-3.5 flex flex-col gap-3");
+          card.tabIndex = 0;
+          card.setAttribute("role", "group");
+          card.setAttribute("aria-label", "Buka detail gangguan " + item.location + ": " + item.incident);
+          card.addEventListener("click", function (event) {
+            if (event.target.closest("button, a")) return;
+            openIncidentDetail(item);
+          });
+          card.addEventListener("keydown", function (event) {
+            if ((event.key === "Enter" || event.key === " ") && event.target === card) {
+              event.preventDefault();
+              openIncidentDetail(item);
+            }
+          });
+          const top = makeElement("div", "flex items-start justify-between gap-3");
+          const heading = makeElement("div", "min-w-0");
+          heading.appendChild(makeElement("p", "font-mono text-mono-sm text-light-on-surface-variant", item.date + " • " + item.location));
+          heading.appendChild(makeElement("p", "mt-0.5 font-mono text-[11px] text-light-on-surface-variant", "Waktu kejadian: " + (item.time || "—")));
+          heading.appendChild(makeElement("h3", "mt-1 font-label text-label-lg text-light-primary", item.incident));
+          top.appendChild(heading);
+          const photo = preferredIncidentPhoto(item);
+          if (photo) {
+            const source = photoImageUrl(photo.photo);
+            if (source) {
+              const image = makeElement("img", "incident-photo-thumb h-16 w-20 shrink-0 rounded border border-light-outline-variant");
+              image.src = source;
+              image.alt = photo.label + " — " + item.location;
+              top.appendChild(image);
+            } else {
+              const link = makeElement("a", "shrink-0 self-start rounded bg-light-surface-container-low px-2 py-1 font-label text-[10px] font-semibold text-light-primary underline", "Drive");
+              link.href = photoOpenUrl(photo.photo);
+              link.target = "_blank";
+              link.rel = "noopener noreferrer";
+              top.appendChild(link);
+            }
+          }
+          top.appendChild(makeElement("span", "shrink-0 rounded-full bg-light-surface-container px-2 py-1 font-mono text-[11px] text-light-on-surface-variant", "#" + formatNumber(index + 1)));
+          card.appendChild(top);
+
+          const details = makeElement("div", "grid grid-cols-2 gap-2 border-y border-light-outline-variant py-2.5");
+          details.appendChild(makeDetail("Peralatan", item.equipment));
+          details.appendChild(makeDetail("Kategori", item.category));
+          details.appendChild(makeDetail("Durasi", formatNumber(item.duration) + " menit"));
+          details.appendChild(makeDetail("Keterangan", item.reported ? "Terlapor OP Pusat" : "Tidak Terlapor Pusat"));
+          card.appendChild(details);
+          if (item.closing_action) {
+            card.appendChild(makeDetail("Tindakan penutupan", item.closing_action));
+          }
+          if (item.status === "MONITORING") {
+            const untilLabel = item.monitoring_until ? "Sampai " + item.monitoring_until : "Pantauan aktif";
+            card.appendChild(makeDetail("Dalam Pantauan", untilLabel + (item.monitoring_note ? " • " + item.monitoring_note : "")));
+          }
+          if (item.is_recurring && item.recurrence_note) {
+            card.appendChild(makeDetail("Catatan pengulangan", item.recurrence_note));
+          }
+
+          const bottom = makeElement("div", "flex items-center justify-between gap-2");
+          bottom.appendChild(makeClassificationBadge(item.classification));
+          const statusArea = makeElement("div", "flex flex-wrap items-center justify-end gap-2");
+          statusArea.appendChild(makeLifecycleBadges(item));
+          statusArea.appendChild(makeStatusAction(item));
+          bottom.appendChild(statusArea);
+          card.appendChild(bottom);
+          mobileCards.appendChild(card);
+        });
+      }
+
+      function updateSummary(items) {
+        const controllable = items.filter(function (item) { return item.classification === "CONTROLLABLE"; }).length;
+        const uncontrollable = items.length - controllable;
+        const reportedItems = items.filter(function (item) { return item.reported; });
+        const reportedControllable = reportedItems.filter(function (item) { return item.classification === "CONTROLLABLE"; }).length;
+        const reportedUncontrollable = reportedItems.length - reportedControllable;
+        const notReported = items.length - reportedItems.length;
+        const opened = items.filter(function (item) { return item.status === "OPEN"; }).length;
+        const monitoring = items.filter(function (item) { return item.status === "MONITORING"; }).length;
+        const closed = items.filter(function (item) { return item.status === "CLOSE"; }).length;
+
+        document.querySelectorAll("[data-stat-total]").forEach(function (element) { element.textContent = formatNumber(items.length); });
+        document.querySelectorAll("[data-stat-controllable]").forEach(function (element) { element.textContent = formatNumber(controllable); });
+        document.querySelectorAll("[data-stat-uncontrollable]").forEach(function (element) { element.textContent = formatNumber(uncontrollable); });
+        document.querySelectorAll("[data-stat-reported]").forEach(function (element) { element.textContent = formatNumber(reportedItems.length); });
+        document.querySelectorAll("[data-stat-reported-detail]").forEach(function (element) {
+          element.textContent = "Tidak terlapor: " + formatNumber(notReported) + " kejadian";
+        });
+        document.querySelectorAll("[data-stat-reported-breakdown]").forEach(function (element) {
+          element.textContent = formatNumber(reportedControllable) + " Controllable • " + formatNumber(reportedUncontrollable) + " Uncontrollable";
+        });
+        document.querySelectorAll("[data-stat-work-open]").forEach(function (element) { element.textContent = formatNumber(opened); });
+        document.querySelectorAll("[data-stat-work-monitoring]").forEach(function (element) { element.textContent = formatNumber(monitoring); });
+        document.querySelectorAll("[data-stat-work-close]").forEach(function (element) { element.textContent = formatNumber(closed); });
+        document.querySelectorAll("[data-stat-work-unresolved]").forEach(function (element) { element.textContent = formatNumber(opened); });
+        resultCounts.forEach(function (element) {
+          element.textContent = "Menampilkan " + formatNumber(items.length) + " dari " + formatNumber(incidents.length) + " kejadian";
+        });
+        emptyMessages.forEach(function (element) { element.classList.toggle("hidden", items.length !== 0); });
+      }
+
+      function render() {
+        const filtered = getFilteredIncidents();
+        renderDesktop(filtered);
+        renderMobile(filtered);
+        updateSummary(filtered);
+      }
+
+      function openIncidentExport() {
+        const columns = [
+          { key: "id", label: "ID Laporan", text: true, identity: true },
+          { key: "date", label: "Tanggal", text: true },
+          { key: "time", label: "Waktu", text: true },
+          { key: "location", label: "Lokasi", text: true },
+          { key: "incident", label: "Uraian Gangguan", text: true },
+          { key: "equipment", label: "Aset / Peralatan", text: true },
+          { key: "category", label: "Kategori", text: true },
+          { key: "duration", label: "Durasi (menit)" },
+          { key: "classification", label: "Klasifikasi", text: true },
+          { key: "reported", label: "Pelaporan ke OP Pusat", text: true },
+          { key: "status", label: "Status Perbaikan", text: true, status: true },
+          { key: "closingAction", label: "Tindakan Penutupan", text: true },
+          { key: "closedBy", label: "Petugas Penutup", text: true },
+          { key: "recurring", label: "Gangguan Berulang", text: true },
+          { key: "recurrenceNote", label: "Catatan Pengulangan", text: true },
+          { key: "monitoringUntil", label: "Pantauan Sampai", text: true },
+          { key: "monitoringNote", label: "Catatan Pantauan", text: true },
+          { key: "createdAt", label: "Dibuat Pada", text: true },
+          { key: "updatedAt", label: "Diperbarui Pada", text: true }
+        ];
+        const rows = getFilteredIncidents().map(function (item) {
+          return {
+            id: item.id,
+            date: parseDateToIso(item.date),
+            time: item.time || "",
+            location: item.location || "",
+            incident: item.incident || "",
+            equipment: item.equipment || "",
+            category: item.category || "",
+            duration: Number(item.duration) || 0,
+            classification: item.classification || "",
+            reported: item.reported ? "Terlapor OP Pusat" : "Tidak Terlapor Pusat",
+            status: item.status,
+            closingAction: item.closing_action || "",
+            closedBy: item.closed_by || "",
+            recurring: item.is_recurring ? "Ya" : "Tidak",
+            recurrenceNote: item.recurrence_note || "",
+            monitoringUntil: item.monitoring_until || "",
+            monitoringNote: item.monitoring_note || "",
+            createdAt: item.created_at || "",
+            updatedAt: item.updated_at || ""
+          };
+        });
+        window.ResorExport.open({
+          title: "Data Gangguan",
+          fileName: "data-gangguan-resor-stl27",
+          columns: columns,
+          rows: rows
+        });
+      }
+
+      function renderLocationOptions(query, shouldShow) {
+        const normalizedQuery = String(query || "").trim().toLocaleLowerCase("id-ID");
+        matchingLocations = locations.filter(function (location) {
+          const searchable = [location.name, location.type, location.km]
+            .concat(location.aliases || [])
+            .join(" ")
+            .toLocaleLowerCase("id-ID");
+          return !normalizedQuery || searchable.includes(normalizedQuery);
+        });
+        locationOptions.replaceChildren();
+
+        matchingLocations.forEach(function (location, index) {
+          const option = makeElement("button", "flex w-full items-center justify-between gap-3 rounded px-3 py-2 text-left hover:bg-blue-50 focus:bg-blue-50 focus:outline-none", "");
+          option.type = "button";
+          option.setAttribute("role", "option");
+          option.setAttribute("aria-selected", String(selectedLocation === location));
+          const details = makeElement("span", "min-w-0");
+          details.appendChild(makeElement("span", "block truncate font-label text-label-sm font-semibold text-slate-900", location.name));
+          details.appendChild(makeElement("span", "block font-body text-[11px] text-slate-600", location.type + (location.km ? " • KM " + location.km : " • KM tidak dicantumkan")));
+          option.appendChild(details);
+          option.appendChild(makeElement("span", "font-mono text-[10px] text-slate-500", String(index + 1)));
+          option.addEventListener("click", function () { selectLocation(location); });
+          locationOptions.appendChild(option);
+        });
+
+        if (matchingLocations.length === 0) {
+          locationOptions.appendChild(makeElement("p", "px-3 py-2 font-body text-body-sm text-slate-600", "Lokasi tidak ditemukan di master wilayah."));
+        }
+        locationOptions.classList.toggle("hidden", !shouldShow);
+        locationSearch.setAttribute("aria-expanded", String(shouldShow));
+      }
+
+      function selectLocation(location) {
+        selectedLocation = location;
+        locationSearch.value = location.name;
+        locationSearch.setCustomValidity("");
+        locationSearch.setAttribute("aria-expanded", "false");
+        locationOptions.classList.add("hidden");
+        detectAssetButton.disabled = false;
+        detectedKm.textContent = location.km ? "KM " + location.km : "KM tidak dicantumkan";
+        detectedKm.classList.remove("hidden");
+        assetOptions.replaceChildren();
+        assetOptions.classList.add("hidden");
+        assetDetectionStatus.textContent = "Lokasi terpilih: " + location.type + ".";
+        equipmentInput.value = "";
+        categoryInput.value = "";
+      }
+
+      function applyAssetProfile(profileKey) {
+        const profile = equipmentProfiles[profileKey];
+        if (!selectedLocation || !profile) return;
+        equipmentInput.value = profile.equipment;
+        categoryInput.value = profile.category;
+        assetDetectionStatus.textContent = "Aset terisi: " + profile.equipment + " • " + profile.category + ".";
+      }
+
+      function detectRelatedAssets() {
+        if (!selectedLocation) {
+          locationSearch.setCustomValidity("Pilih lokasi dari master wilayah terlebih dahulu.");
+          locationSearch.reportValidity();
+          return;
+        }
+
+        assetOptions.replaceChildren();
+        selectedLocation.assets.forEach(function (profileKey, index) {
+          const profile = equipmentProfiles[profileKey];
+          const option = makeElement("button", "rounded-full border border-blue-300 bg-blue-50 px-2.5 py-1 font-label text-[11px] font-semibold text-blue-900 hover:bg-blue-100", profile.equipment + " • " + profile.category);
+          option.type = "button";
+          option.addEventListener("click", function () { applyAssetProfile(profileKey); });
+          assetOptions.appendChild(option);
+          if (index === 0) applyAssetProfile(profileKey);
+        });
+        assetOptions.classList.remove("hidden");
+        const primaryProfile = equipmentProfiles[selectedLocation.assets[0]];
+        assetDetectionStatus.textContent = "Aset utama terdeteksi: " + primaryProfile.equipment + " • " + primaryProfile.category + ". Pilih saran lain bila diperlukan.";
+      }
+
+      function resetLocationPicker() {
+        selectedLocation = null;
+        locationSearch.setCustomValidity("");
+        locationSearch.setAttribute("aria-expanded", "false");
+        locationOptions.classList.add("hidden");
+        detectAssetButton.disabled = true;
+        detectedKm.classList.add("hidden");
+        assetOptions.replaceChildren();
+        assetOptions.classList.add("hidden");
+        assetDetectionStatus.textContent = "";
+      }
+
+      locationSearch.addEventListener("focus", function () {
+        renderLocationOptions(locationSearch.value, true);
+      });
+      locationSearch.addEventListener("input", function () {
+        selectedLocation = null;
+        locationSearch.setCustomValidity("Pilih salah satu lokasi dari daftar saran.");
+        detectAssetButton.disabled = true;
+        detectedKm.classList.add("hidden");
+        assetOptions.replaceChildren();
+        assetOptions.classList.add("hidden");
+        assetDetectionStatus.textContent = "";
+        equipmentInput.value = "";
+        categoryInput.value = "";
+        renderLocationOptions(locationSearch.value, true);
+      });
+      locationSearch.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") {
+          locationOptions.classList.add("hidden");
+          locationSearch.setAttribute("aria-expanded", "false");
+        } else if (event.key === "Enter" && !locationOptions.classList.contains("hidden")) {
+          event.preventDefault();
+          if (matchingLocations.length) selectLocation(matchingLocations[0]);
+        }
+      });
+      timeInput.addEventListener("input", function () { timeInput.setCustomValidity(""); });
+      document.querySelectorAll("[data-location-chip]").forEach(function (button) {
+        button.addEventListener("click", function () {
+          const requestedName = button.dataset.locationChip.toLocaleLowerCase("id-ID");
+          const location = locations.find(function (item) {
+            return item.name.toLocaleLowerCase("id-ID") === requestedName ||
+              (item.aliases || []).some(function (alias) { return alias.toLocaleLowerCase("id-ID") === requestedName; });
+          });
+          if (location) selectLocation(location);
+        });
+      });
+      detectAssetButton.addEventListener("click", detectRelatedAssets);
+      form.addEventListener("reset", function () {
+        requestAnimationFrame(resetLocationPicker);
+      });
+
+      function syncFilter(source, selector) {
+        document.querySelectorAll(selector).forEach(function (element) {
+          if (element !== source) element.value = source.value;
+        });
+        render();
+      }
+
+      searches.forEach(function (input) {
+        input.addEventListener("input", function () { syncFilter(input, "[data-search]"); });
+      });
+      classFilters.forEach(function (select) {
+        select.addEventListener("change", function () { syncFilter(select, "[data-class-filter]"); });
+      });
+      reportedFilters.forEach(function (select) {
+        select.addEventListener("change", function () { syncFilter(select, "[data-reported-filter]"); });
+      });
+      workStatusFilters.forEach(function (select) {
+        select.addEventListener("change", function () { syncFilter(select, "[data-work-status-filter]"); });
+      });
+      document.querySelectorAll("[data-export-incidents]").forEach(function (button) {
+        button.addEventListener("click", openIncidentExport);
+      });
+      detailDialog.querySelector("[data-close-detail]").addEventListener("click", function () {
+        detailDialog.close();
+      });
+      detailDialog.querySelector("[data-open-photo-manager]").addEventListener("click", function () {
+        if (detailIncident) openPhotoManager(detailIncident, "handling");
+      });
+      detailDialog.querySelector("[data-detail-fullscreen]").addEventListener("click", async function () {
+        try {
+          if (document.fullscreenElement === detailDialog) {
+            await document.exitFullscreen();
+            return;
+          }
+          if (typeof detailDialog.requestFullscreen === "function") {
+            await detailDialog.requestFullscreen();
+            detailDialog.classList.remove("is-fullscreen");
+          } else {
+            detailDialog.classList.add("is-fullscreen");
+          }
+        } catch (error) {
+          detailDialog.classList.add("is-fullscreen");
+          console.warn("Mode Full Screen browser tidak tersedia; menggunakan tata letak layar penuh:", error);
+        }
+      });
+      detailDialog.addEventListener("fullscreenchange", function () {
+        if (document.fullscreenElement !== detailDialog) detailDialog.classList.remove("is-fullscreen");
+      });
+      detailDialog.addEventListener("click", function (event) {
+        if (event.target === detailDialog) detailDialog.close();
+      });
+      detailDialog.addEventListener("close", function () {
+        if (document.fullscreenElement === detailDialog && document.exitFullscreen) {
+          document.exitFullscreen().catch(function (error) {
+            console.warn("Full Screen gangguan tidak dapat ditutup:", error);
+          });
+        }
+        detailDialog.classList.remove("is-fullscreen");
+        detailIncident = null;
+      });
+      photoDialog.querySelectorAll("[data-close-photo-manager]").forEach(function (button) {
+        button.addEventListener("click", function () { photoDialog.close(); });
+      });
+      photoDialog.querySelector("[data-remove-incident-photo]").addEventListener("click", function () {
+        photoRemovalRequested = !photoRemovalRequested;
+        if (photoRemovalRequested) {
+          photoSelection = null;
+          photoForm.elements.namedItem("photo").value = "";
+          photoDialog.querySelector("[data-photo-manager-status]").textContent =
+            "Foto akan dihapus dari data gangguan saat disimpan.";
+        } else {
+          photoDialog.querySelector("[data-photo-manager-status]").textContent = "";
+        }
+        refreshPhotoEditor();
+      });
+      photoForm.elements.namedItem("stage").addEventListener("change", function () {
+        photoSelection = null;
+        photoRemovalRequested = false;
+        photoForm.elements.namedItem("photo").value = "";
+        photoDialog.querySelector("[data-photo-manager-status]").textContent = "";
+        refreshPhotoEditor();
+      });
+      photoForm.elements.namedItem("photo").addEventListener("change", async function () {
+        const file = this.files && this.files[0];
+        photoSelection = null;
+        if (!file) {
+          photoDialog.querySelector("[data-photo-manager-status]").textContent = "";
+          refreshPhotoEditor();
+          return;
+        }
+        const status = photoDialog.querySelector("[data-photo-manager-status]");
+        status.textContent = "Mengompres foto…";
+        try {
+          photoSelection = await compressImage(file);
+          photoRemovalRequested = false;
+          status.textContent = "Foto siap disimpan (" + formatNumber(photoSelection.size) + " byte).";
+          refreshPhotoEditor();
+        } catch (error) {
+          status.textContent = error.message;
+          this.value = "";
+          console.error("Kompresi foto gangguan gagal:", error);
+        }
+      });
+      photoForm.addEventListener("submit", async function (event) {
+        event.preventDefault();
+        if (!photoIncident || !window.ResorAuth.requireLogin()) return;
+        const stage = photoForm.elements.namedItem("stage").value;
+        const definition = photoStages[stage];
+        const note = String(photoForm.elements.namedItem("note").value || "").trim();
+        const saveButton = photoDialog.querySelector("[data-save-incident-photo]");
+        const targetIncident = photoIncident;
+        if (stage === "close" && targetIncident.status !== "OPEN" && !note) {
+          photoDialog.querySelector("[data-photo-manager-status]").textContent =
+            "Tindakan penutupan wajib tetap diisi untuk status CLOSE atau MONITORING.";
+          photoForm.elements.namedItem("note").focus();
+          return;
+        }
+
+        const previousPhoto = targetIncident[definition.key];
+        let nextPhoto = previousPhoto;
+        if (photoRemovalRequested) {
+          nextPhoto = null;
+        } else if (photoSelection) {
+          nextPhoto = Object.assign({}, photoSelection, {
+            fileId: previousPhoto && previousPhoto.fileId || "",
+            viewUrl: previousPhoto && previousPhoto.viewUrl || "",
+            uploaded_at: previousPhoto && previousPhoto.uploaded_at || "",
+            upload_idempotency_key: "incident-photo:" + createLocalId()
+          });
+          saveButton.disabled = true;
+          try {
+            nextPhoto = await storeIncidentPhotoLocally(nextPhoto);
+          } catch (error) {
+            photoDialog.querySelector("[data-photo-manager-status]").textContent =
+              "Foto belum disimpan: " + error.message;
+            saveButton.disabled = false;
+            console.error("Penyimpanan lokal foto gangguan gagal:", error);
+            return;
+          }
+        }
+        if (previousPhoto && previousPhoto.upload_idempotency_key &&
+          (!nextPhoto || nextPhoto.upload_idempotency_key !== previousPhoto.upload_idempotency_key)) {
+          try {
+            if (!window.ResorSyncQueue ||
+              typeof window.ResorSyncQueue.cancelIncidentPhotoUpload !== "function") {
+              throw new Error("Modul pembatalan upload foto tidak tersedia.");
+            }
+            window.ResorSyncQueue.cancelIncidentPhotoUpload(previousPhoto.upload_idempotency_key);
+          } catch (error) {
+            photoDialog.querySelector("[data-photo-manager-status]").textContent =
+              "Perubahan dibatalkan karena antrean foto tidak dapat diperbarui: " + error.message;
+            saveButton.disabled = false;
+            return;
+          }
+        }
+        const changes = { [definition.key]: nextPhoto };
+        if (definition.note !== "closing_action") changes[definition.note] = note;
+        else changes.closing_action = note;
+        detailPhotoStatus = photoSelection
+          ? "Foto tersimpan lokal; sedang diunggah ke Google Drive…"
+          : "Perubahan foto dan catatan tersimpan lokal.";
+        const locallySaved = persistIncidentUpdate(targetIncident, changes);
+        if (locallySaved && previousPhoto && previousPhoto.local_photo_id &&
+          (!nextPhoto || nextPhoto.local_photo_id !== previousPhoto.local_photo_id)) {
+          deleteIncidentPhotoLocally(previousPhoto.local_photo_id).catch(function (error) {
+            console.error("Salinan foto sebelumnya tidak dapat dihapus:", error);
+          });
+        }
+        renderIncidentDetail(targetIncident);
+
+        const selectedPhoto = photoSelection ? Object.assign({}, nextPhoto) : null;
+        photoSelection = null;
+        photoRemovalRequested = false;
+        saveButton.disabled = true;
+        refreshPhotoEditor();
+        photoDialog.querySelector("[data-photo-manager-status]").textContent = selectedPhoto
+          ? "Foto tersimpan lokal; sedang diunggah ke Google Drive…"
+          : "Perubahan tersimpan.";
+        if (selectedPhoto) {
+          try {
+            await uploadIncidentPhoto(targetIncident, stage, selectedPhoto, note);
+            photoDialog.querySelector("[data-photo-manager-status]").textContent =
+              "Foto berhasil diunggah ke Google Drive.";
+          } catch (error) {
+            detailPhotoStatus = "Foto tetap tersimpan lokal dan menunggu upload: " + error.message;
+            photoDialog.querySelector("[data-photo-manager-status]").textContent = detailPhotoStatus;
+            if (window.ResorSyncQueue) {
+              window.ResorSyncQueue.reportError(detailPhotoStatus);
+            }
+            console.error("Upload foto gangguan gagal; foto lokal tetap tersedia:", error);
+          } finally {
+            if (detailIncident && detailIncident.id === targetIncident.id) renderIncidentDetail(targetIncident);
+            refreshPhotoEditor();
+            saveButton.disabled = false;
+          }
+        } else {
+          saveButton.disabled = false;
+        }
+      });
+      photoDialog.addEventListener("close", function () {
+        photoIncident = null;
+        photoSelection = null;
+        photoRemovalRequested = false;
+        photoForm.reset();
+        const preview = photoDialog.querySelector("[data-photo-preview]");
+        preview.removeAttribute("src");
+        preview.classList.add("hidden");
+      });
+
+      document.querySelectorAll("[data-open-form]").forEach(function (button) {
+        button.addEventListener("click", function () {
+          if (!window.ResorAuth.requireLogin()) return;
+          const now = new Date();
+          const dateInput = form.elements.namedItem("date");
+          if (!dateInput.value) {
+            dateInput.value = [now.getFullYear(), String(now.getMonth() + 1).padStart(2, "0"), String(now.getDate()).padStart(2, "0")].join("-");
+          }
+          if (!timeInput.value) {
+            timeInput.value = [String(now.getHours()).padStart(2, "0"), String(now.getMinutes()).padStart(2, "0")].join(":");
+          }
+          dialog.showModal();
+        });
+      });
+      document.querySelectorAll("[data-close-form]").forEach(function (button) {
+        button.addEventListener("click", function () { dialog.close(); });
+      });
+
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        if (!window.ResorAuth.requireLogin()) return;
+        if (!selectedLocation) {
+          locationSearch.setCustomValidity("Pilih lokasi dari master wilayah, bukan teks bebas.");
+          locationSearch.reportValidity();
+          return;
+        }
+        if (!equipmentInput.value || !categoryInput.value) {
+          assetDetectionStatus.textContent = "Tekan Deteksi dari KM / Aset sebelum menyimpan.";
+          detectAssetButton.focus();
+          return;
+        }
+        locationSearch.setCustomValidity("");
+        const values = new FormData(form);
+        const incidentTime = String(values.get("time") || "").trim();
+        if (!/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(incidentTime)) {
+          timeInput.setCustomValidity("Waktu kejadian wajib diisi dengan format jam dan menit.");
+          timeInput.reportValidity();
+          return;
+        }
+        timeInput.setCustomValidity("");
+        const isoDate = String(values.get("date"));
+        const dateParts = isoDate.split("-");
+        const user = window.ResorAuth.getUser() || {};
+        const incidentPayload = {
+          date: isoDate,
+          time: incidentTime,
+          location: String(values.get("location")).trim(),
+          asset: String(values.get("equipment")).trim(),
+          description: String(values.get("incident")).trim(),
+          status: "OPEN",
+          closed_at: "",
+          closing_action: "",
+          closed_by: "",
+          is_recurring: false,
+          previous_incident_id: "",
+          recurrence_note: "",
+          monitoring: false,
+          monitoring_days: "",
+          monitoring_until: "",
+          monitoring_note: "",
+          idempotency_key: "incident:" + createLocalId(),
+          updated_at: new Date().toISOString(),
+          reporter: user.nipp || user.nama || "",
+          reporter_nipp: user.nipp || "",
+          reporter_name: user.nama || "",
+          category: String(values.get("category")).trim(),
+          durationMinutes: Number(values.get("duration")),
+          classification: String(values.get("classification")),
+          reported: values.get("reported") === "true"
+        };
+        let queueItem = null;
+        try {
+          if (!window.ResorSyncQueue) throw new Error("Modul antrean sync tidak tersedia.");
+          queueItem = window.ResorSyncQueue.enqueue("incident", incidentPayload);
+        } catch (error) {
+          console.error("Gangguan tetap dicatat di halaman, tetapi antrean sync gagal disimpan:", error);
+          if (window.ResorSyncQueue) {
+            window.ResorSyncQueue.reportError("Gangguan tercatat sementara, tetapi antrean sync gagal disimpan: " + error.message);
+          }
+        }
+        const localIncident = {
+          id: queueItem ? queueItem.id : "local-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2),
+          date: dateParts.reverse().join("."),
+          time: incidentPayload.time,
+          location: incidentPayload.location,
+          incident: incidentPayload.description,
+          equipment: incidentPayload.asset,
+          category: incidentPayload.category,
+          duration: incidentPayload.durationMinutes,
+          classification: incidentPayload.classification,
+          reported: incidentPayload.reported,
+          status: "OPEN",
+          closed_at: "",
+          closing_action: "",
+          closed_by: "",
+          is_recurring: false,
+          previous_incident_id: "",
+          recurrence_note: "",
+          monitoring: false,
+          monitoring_days: "",
+          monitoring_until: "",
+          monitoring_note: "",
+          photo_handling: null,
+          photo_open: null,
+          photo_cause: null,
+          photo_close: null,
+          handling_note: "",
+          open_note: "",
+          cause_note: "",
+          idempotency_key: incidentPayload.idempotency_key,
+          reporter_nipp: incidentPayload.reporter_nipp,
+          reporter_name: incidentPayload.reporter_name,
+          updated_at: incidentPayload.updated_at,
+          reporter: incidentPayload.reporter
+        };
+        incidents.push(localIncident);
+        try {
+          writeIncidentStorage();
+        } catch (error) {
+          console.error("Gangguan belum tersimpan di browser:", error);
+          if (window.ResorSyncQueue) {
+            window.ResorSyncQueue.reportError("Gangguan tercatat selama halaman terbuka, tetapi penyimpanan lokal gagal: " + error.message);
+          }
+        }
+        form.reset();
+        dialog.close();
+        render();
+      });
+
+      const previousIncidentSelect = closeForm.elements.namedItem("previous_incident_id");
+      const recurringToggle = closeForm.elements.namedItem("is_recurring");
+      const monitoringToggle = closeForm.elements.namedItem("monitoring");
+      const monitoringDays = closeForm.elements.namedItem("monitoring_days");
+      const monitoringNote = closeForm.elements.namedItem("monitoring_note");
+
+      function syncCloseFormControls() {
+        previousIncidentSelect.disabled = !recurringToggle.checked;
+        monitoringDays.disabled = finishingMonitoring || !monitoringToggle.checked;
+        monitoringNote.disabled = finishingMonitoring || !monitoringToggle.checked;
+        closeDialog.querySelector("[data-close-submit]").textContent =
+          finishingMonitoring ? "Selesaikan Pantauan (CLOSE)" :
+            monitoringToggle.checked ? "Close & Pantau" : "Tandai CLOSE";
+      }
+
+      recurringToggle.addEventListener("change", function () {
+        if (!monitoringTouched && !finishingMonitoring) monitoringToggle.checked = recurringToggle.checked;
+        syncCloseFormControls();
+      });
+      monitoringToggle.addEventListener("change", function () {
+        monitoringTouched = true;
+        syncCloseFormControls();
+      });
+      previousIncidentSelect.addEventListener("change", updatePreviousIncidentPreview);
+      closeDialog.querySelector("[data-copy-previous-action]").addEventListener("click", function () {
+        const previous = incidents.find(function (item) { return item.id === previousIncidentSelect.value; });
+        if (!previous || !previous.closing_action) return;
+        closeForm.elements.namedItem("closing_action").value = previous.closing_action;
+        closeForm.elements.namedItem("closing_action").focus();
+      });
+      closeDialog.querySelectorAll("[data-dismiss-close-dialog]").forEach(function (button) {
+        button.addEventListener("click", function () {
+          closeDialog.close();
+          closingIncident = null;
+        });
+      });
+      closeForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+        if (!window.ResorAuth.requireLogin()) return;
+        if (!closingIncident) return;
+        const action = String(closeForm.elements.namedItem("closing_action").value || "").trim();
+        const errorMessage = closeDialog.querySelector("[data-close-form-error]");
+        if (!action) {
+          errorMessage.textContent = "Tindakan yang Telah Dilakukan wajib diisi.";
+          errorMessage.classList.remove("hidden");
+          closeForm.elements.namedItem("closing_action").focus();
+          return;
+        }
+        const monitoring = !finishingMonitoring && monitoringToggle.checked;
+        const selectedDays = monitoring ? Number(monitoringDays.value) : "";
+        let monitoringUntil = closingIncident.monitoring_until || "";
+        if (monitoring) {
+          monitoringUntil = new Date(Date.now() + selectedDays * 86400000).toISOString().slice(0, 10);
+        }
+        const user = window.ResorAuth.getUser();
+        const timestamp = new Date().toISOString();
+        persistIncidentUpdate(closingIncident, {
+          status: monitoring ? "MONITORING" : "CLOSE",
+          closed_at: timestamp,
+          closing_action: action,
+          closed_by: String(user && (user.nipp || user.nama) || closingIncident.closed_by || ""),
+          is_recurring: recurringToggle.checked,
+          previous_incident_id: recurringToggle.checked ? previousIncidentSelect.value : "",
+          recurrence_note: String(closeForm.elements.namedItem("recurrence_note").value || "").trim(),
+          monitoring: monitoring,
+          monitoring_days: monitoring ? selectedDays : closingIncident.monitoring_days || "",
+          monitoring_until: monitoringUntil,
+          monitoring_note: monitoring
+            ? String(monitoringNote.value || "").trim()
+            : closingIncident.monitoring_note || ""
+        });
+        closeDialog.close();
+        closingIncident = null;
+        closeForm.reset();
+      });
+
+      window.addEventListener("resor-sync-queue-change", reconcilePhotoUploads);
+      window.addEventListener("storage", function (event) {
+        if (event.key === "syncQueue" || event.key === null) reconcilePhotoUploads();
+      });
+      hydrateIncidentPhotos();
+      reconcilePhotoUploads();
+      render();
+    }());
+  </script>
+</body>
+</html>

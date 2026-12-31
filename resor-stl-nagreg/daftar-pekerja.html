@@ -1,0 +1,1232 @@
+<!DOCTYPE html>
+<html lang="id" data-auth-required>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="assets/js/notifications.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/settings.js"></script>
+  <title>Struktur Organisasi &amp; Pekerja — Resor STL 2.7 Nagreg</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            "kai-orange": "#F16622",
+            "on-kai-orange": "#111827",
+            "success-container": "#D1FAE5",
+            "on-success-container": "#065F46",
+            "warning-container": "#FEF3C7",
+            "on-warning-container": "#78350F",
+            "info-container": "#DBEAFE",
+            "on-info-container": "#1E3A8A",
+            "light-primary": "#163C6B",
+            "light-on-primary": "#FFFFFF",
+            "light-on-primary-container": "#E0E7FF",
+            "light-primary-container": "#2D2A70",
+            "light-secondary": "#C2410C",
+            "light-on-secondary": "#FFFFFF",
+            "light-secondary-container": "#FFEDD5",
+            "light-on-secondary-container": "#9A3412",
+            "light-error": "#DC2626",
+            "light-error-container": "#FEE2E2",
+            "light-on-error-container": "#991B1B",
+            "light-surface": "#F4F6F9",
+            "light-surface-container-lowest": "#FFFFFF",
+            "light-surface-container-low": "#F8FAFC",
+            "light-surface-container": "#F1F5F9",
+            "light-surface-container-high": "#E2E8F0",
+            "light-surface-container-highest": "#CBD5E1",
+            "light-on-surface": "#0F172A",
+            "light-on-surface-variant": "#475569",
+            "light-outline": "#64748B",
+            "light-outline-variant": "#E2E8F0",
+            "light-inverse-surface": "#0F294A"
+          },
+          borderRadius: {
+            "sm": "4px",
+            "DEFAULT": "8px",
+            "md": "12px",
+            "lg": "16px",
+            "full": "9999px"
+          },
+          fontFamily: {
+            "display": ['"Red Hat Text"', "sans-serif"],
+            "headline": ['"Red Hat Text"', "sans-serif"],
+            "title": ['"Instrument Sans"', "sans-serif"],
+            "body": ['"Instrument Sans"', "sans-serif"],
+            "label": ['"Instrument Sans"', "sans-serif"],
+            "mono": ['"Spline Sans Mono"', "monospace"]
+          },
+          fontSize: {
+            "display-lg": ["36px", { lineHeight: "44px", letterSpacing: "-0.5px", fontWeight: "600" }],
+            "display-lg-mobile": ["28px", { lineHeight: "36px", letterSpacing: "-0.25px", fontWeight: "600" }],
+            "headline-lg": ["24px", { lineHeight: "32px", letterSpacing: "-0.25px", fontWeight: "600" }],
+            "headline-md": ["18px", { lineHeight: "24px", letterSpacing: "-0.1px", fontWeight: "600" }],
+            "title-md": ["15px", { lineHeight: "22px", fontWeight: "600" }],
+            "body-md": ["14px", { lineHeight: "20px" }],
+            "body-sm": ["12px", { lineHeight: "18px" }],
+            "label-lg": ["13px", { lineHeight: "18px", letterSpacing: "0.1px", fontWeight: "500" }],
+            "label-sm": ["12px", { lineHeight: "16px", letterSpacing: "0.4px", fontWeight: "600" }],
+            "mono-sm": ["12px", { lineHeight: "16px", fontWeight: "500" }]
+          },
+          transitionDuration: {
+            "state-change": "100ms",
+            "surface-enter": "200ms"
+          },
+          transitionTimingFunction: {
+            "state-change": "ease-out",
+            "surface-enter": "cubic-bezier(0.2, 0, 0, 1)"
+          }
+        }
+      }
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    dialog::backdrop {
+      background: rgb(15 23 42 / 55%);
+    }
+    .pnc-connector-list {
+      position: relative;
+    }
+    .pnc-connector-list::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 34px;
+      bottom: 34px;
+      width: 2px;
+      background: #475569;
+    }
+    .pnc-connector-item {
+      position: relative;
+      height: 68px;
+      min-height: 68px;
+      box-sizing: border-box;
+    }
+    .pnc-connector-item::before {
+      content: "";
+      position: absolute;
+      left: -12px;
+      top: 50%;
+      width: 12px;
+      height: 2px;
+      background: #475569;
+      transform: translateY(-50%);
+    }
+    .org-tree-container {
+      position: relative;
+    }
+    .org-tree-connectors {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      pointer-events: none;
+    }
+    .org-tree-content {
+      position: relative;
+      z-index: 1;
+    }
+    .org-tree-content .org-card-kupt {
+      border: 1.5px solid rgb(22 60 107 / 40%);
+      border-left: 4px solid #DC2626;
+      padding-left: 1rem;
+    }
+    .org-tree-content .org-card-kupt.org-card-kupt-selected {
+      border: 2px solid #163C6B;
+      border-left: 4px solid #DC2626;
+    }
+    .org-card-kaur {
+      border: 1.5px solid #94A3B8;
+      border-left: 4px solid #F16622;
+      padding-left: 1rem;
+    }
+    .org-card-kaur.org-card-kaur-selected {
+      border: 2px solid #F16622;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex bg-light-surface">
+    <aside data-app-sidebar data-desktop-sidebar class="hidden lg:flex w-60 shrink-0 bg-light-primary text-light-on-primary flex-col justify-between sticky top-0 h-screen">
+      <div class="flex flex-col gap-5 p-5">
+        <div class="flex flex-col gap-3">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded bg-light-on-primary/15 flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]">train</span>
+            </div>
+            <div class="min-w-0">
+              <p class="font-headline text-title-md truncate">Resor STL 2.7</p>
+              <p class="font-mono text-mono-sm text-light-on-primary-container truncate">Nagreg • DAOP 2</p>
+            </div>
+          </div>
+          <div class="h-0.5 w-full bg-kai-orange rounded-full"></div>
+        </div>
+        <nav data-app-navigation aria-label="Navigasi utama" class="flex flex-col gap-1">
+          <a href="dashboard.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-primary/85 hover:bg-light-on-primary/10 font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-[20px]">dashboard</span><span>Ringkasan</span>
+          </a>
+          <a href="work-order.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-primary/85 hover:bg-light-on-primary/10 font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-[20px]">assignment</span><span>Work Order</span>
+          </a>
+          <a href="aset-overhaul.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-primary/85 hover:bg-light-on-primary/10 font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-[20px]">precision_manufacturing</span><span>Aset &amp; Overhaul</span>
+          </a>
+          <a href="data-gangguan.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-primary/85 hover:bg-light-on-primary/10 font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-[20px]">warning</span><span>Data Gangguan</span>
+          </a>
+          <a href="ibpr.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-primary/85 hover:bg-light-on-primary/10 font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-[20px]">health_and_safety</span><span>Temuan IBPR</span>
+          </a>
+          <a href="peta-wilayah.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-primary/85 hover:bg-light-on-primary/10 font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-[20px]">alt_route</span><span>Peta Wilayah</span>
+          </a>
+          <a href="daftar-pekerja.html" aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded bg-kai-orange text-on-kai-orange font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">group</span><span>Daftar Pekerja</span>
+          </a>
+        </nav>
+      </div>
+      <div data-sidebar-profile class="p-4 flex flex-col gap-2"></div>
+    </aside>
+
+    <div class="flex-1 min-w-0 flex flex-col">
+      <header class="hidden lg:flex bg-light-surface-container-lowest border-b border-light-outline-variant px-6 py-4 items-center justify-between gap-4">
+        <div>
+          <h1 class="font-headline text-headline-lg text-light-primary">Struktur Organisasi &amp; Pekerja</h1>
+          <p class="font-body text-body-sm text-light-on-surface-variant">UPT Resor STL 2.7 Nagreg • DAOP 2 Bandung</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <span id="access-label" class="hidden rounded-full bg-info-container px-3 py-1.5 font-label text-label-sm text-on-info-container"></span>
+          <button type="button" data-mode-toggle class="inline-flex items-center gap-1.5 rounded border border-light-outline-variant bg-white px-3 py-2 font-label text-label-lg text-light-primary hover:border-light-primary disabled:cursor-not-allowed disabled:opacity-50" title="Mode edit hanya untuk akun KUPT">
+            <span class="material-symbols-outlined text-[18px]">edit</span><span class="mode-label">Mode Edit</span>
+          </button>
+          <button type="button" data-save-all class="hidden inline-flex items-center gap-1.5 rounded bg-kai-orange px-3 py-2 font-label text-label-lg text-on-kai-orange hover:bg-light-secondary hover:text-light-on-secondary">
+            <span class="material-symbols-outlined text-[18px]">save</span><span>Simpan Perubahan</span>
+          </button>
+          <button type="button" data-add-person class="hidden inline-flex items-center gap-1.5 rounded border border-light-primary px-3 py-2 font-label text-label-lg text-light-primary hover:bg-info-container">
+            <span class="material-symbols-outlined text-[18px]">person_add</span><span>Tambah Pekerja</span>
+          </button>
+        </div>
+      </header>
+
+      <header data-sidebar-mobile-header class="lg:hidden sticky top-0 z-30 mx-auto flex w-full max-w-[430px] items-center gap-2 border-b border-light-on-primary/15 bg-light-primary px-3 py-2.5 text-light-on-primary">
+        <a href="dashboard.html" aria-label="Kembali ke Ringkasan" class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full hover:bg-light-on-primary/10">
+          <span class="material-symbols-outlined text-[22px]">arrow_back</span>
+        </a>
+        <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded bg-light-on-primary/15">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">train</span>
+        </div>
+        <div class="min-w-0 flex-1">
+          <h1 class="truncate font-headline text-title-sm">Resor STL 2.7</h1>
+          <p class="truncate font-body text-body-sm text-light-on-primary-container">Struktur &amp; Pekerja</p>
+        </div>
+      </header>
+
+      <main class="flex-1 w-full max-w-[430px] lg:max-w-[1440px] mx-auto p-4 lg:p-6 pb-28 lg:pb-6 flex flex-col gap-5">
+        <p id="access-note" role="status" class="hidden rounded-md border border-warning-container bg-warning-container/80 px-3 py-2.5 font-body text-body-sm text-on-warning-container"></p>
+        <div role="toolbar" aria-label="Aksi pekerja" class="flex flex-wrap items-center justify-end gap-2">
+          <button type="button" data-mode-toggle aria-label="Aktifkan Mode Edit" class="inline-flex items-center gap-1.5 rounded border border-light-outline-variant bg-white px-3 py-2 font-label text-label-sm text-light-primary hover:border-light-primary disabled:cursor-not-allowed disabled:opacity-50" title="Mode edit hanya untuk akun KUPT">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span><span>Mode Edit</span>
+          </button>
+          <button type="button" data-save-all aria-label="Simpan Perubahan" class="hidden inline-flex items-center gap-1.5 rounded bg-kai-orange px-3 py-2 font-label text-label-sm text-on-kai-orange hover:bg-light-secondary hover:text-light-on-secondary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">save</span><span>Simpan</span>
+          </button>
+          <button type="button" data-add-person aria-label="Tambah Pekerja" class="hidden inline-flex items-center gap-1.5 rounded border border-light-primary bg-white px-3 py-2 font-label text-label-sm text-light-primary hover:bg-info-container">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">person_add</span><span>Tambah</span>
+          </button>
+        </div>
+
+        <section id="view-mode" class="flex flex-col gap-5">
+          <section aria-label="Komposisi pekerja" class="grid grid-cols-3 gap-2.5 lg:gap-4">
+            <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-3 lg:p-4 flex flex-col gap-1">
+              <span class="font-label text-[10px] lg:text-label-sm uppercase tracking-wide text-light-on-surface-variant">KUPT</span>
+              <strong id="count-kupt" class="font-display text-headline-md lg:text-headline-lg text-light-primary tabular-nums">1</strong>
+              <span class="font-body text-[10px] lg:text-body-sm text-light-on-surface-variant">Kepala Resor</span>
+            </article>
+            <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-3 lg:p-4 flex flex-col gap-1">
+              <span class="font-label text-[10px] lg:text-label-sm uppercase tracking-wide text-light-on-surface-variant">Kaur</span>
+              <strong id="count-kaur" class="font-display text-headline-md lg:text-headline-lg text-light-primary tabular-nums">2</strong>
+              <span class="font-body text-[10px] lg:text-body-sm text-light-on-surface-variant truncate">Corrective &amp; Preventive</span>
+            </article>
+            <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-3 lg:p-4 flex flex-col gap-1">
+              <span class="font-label text-[10px] lg:text-label-sm uppercase tracking-wide text-light-on-surface-variant">PNC</span>
+              <strong id="count-pnc" class="font-display text-headline-md lg:text-headline-lg text-light-primary tabular-nums">6</strong>
+              <span class="font-body text-[10px] lg:text-body-sm text-light-on-surface-variant truncate">Petugas Negative Check</span>
+            </article>
+          </section>
+
+          <div class="hidden lg:flex flex-col gap-4">
+            <div role="tablist" aria-label="Pilih tampilan pekerja desktop" class="grid w-64 grid-cols-2 self-end rounded-md border border-light-outline-variant bg-light-surface-container p-1">
+              <button type="button" data-view-tab="chart" role="tab" aria-selected="true" class="view-tab rounded-sm bg-light-primary px-3 py-2 font-label text-label-sm text-light-on-primary">Bagan</button>
+              <button type="button" data-view-tab="list" role="tab" aria-selected="false" class="view-tab rounded-sm px-3 py-2 font-label text-label-sm text-light-on-surface-variant">Daftar</button>
+            </div>
+            <section id="desktop-view-chart" aria-label="Bagan Struktur Organisasi Desktop" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md shadow-sm p-5 xl:p-6">
+              <div id="desktop-view-tree"></div>
+            </section>
+            <section id="desktop-view-list" aria-label="Tabel Pekerja" class="hidden overflow-x-auto bg-light-surface-container-lowest border border-light-outline-variant rounded-md shadow-sm">
+              <table class="w-full min-w-[760px] border-collapse text-left">
+                <thead class="bg-light-surface-container-low">
+                  <tr class="font-label text-label-sm text-light-on-surface-variant">
+                    <th scope="col" class="px-4 py-3">Foto</th>
+                    <th scope="col" class="px-4 py-3">Nama</th>
+                    <th scope="col" class="px-4 py-3">NIPP</th>
+                    <th scope="col" class="px-4 py-3">Jabatan</th>
+                    <th scope="col" class="px-4 py-3">Atasan</th>
+                    <th scope="col" class="px-4 py-3">Status DJKA</th>
+                  </tr>
+                </thead>
+                <tbody id="desktop-list-body" class="divide-y divide-light-outline-variant"></tbody>
+              </table>
+            </section>
+          </div>
+
+          <section class="lg:hidden flex flex-col gap-4">
+            <div role="tablist" aria-label="Pilih tampilan pekerja" class="grid grid-cols-2 p-1 rounded-md bg-light-surface-container border border-light-outline-variant">
+              <button type="button" data-view-tab="chart" role="tab" aria-selected="true" class="view-tab rounded-sm bg-light-primary px-3 py-2 font-label text-label-sm text-light-on-primary">Bagan</button>
+              <button type="button" data-view-tab="list" role="tab" aria-selected="false" class="view-tab rounded-sm px-3 py-2 font-label text-label-sm text-light-on-surface-variant">Daftar</button>
+            </div>
+            <section id="mobile-view-chart" aria-label="Bagan Struktur Organisasi Mobile"></section>
+            <section id="mobile-view-list" aria-label="Daftar Pekerja" class="hidden flex flex-col gap-2.5"></section>
+          </section>
+        </section>
+
+        <section id="edit-mode" class="hidden flex-col gap-4">
+          <div class="rounded-md border border-light-secondary/30 bg-light-secondary-container px-4 py-3 flex items-start gap-2.5">
+            <span class="material-symbols-outlined text-[20px] text-light-on-secondary-container">edit_note</span>
+            <div>
+              <p class="font-label text-label-lg text-light-on-secondary-container">Mode Edit Struktur Aktif</p>
+              <p class="font-body text-body-sm text-light-on-secondary-container">Pilih kartu pekerja untuk mengatur penempatan dan foto profil. Perubahan disimpan di browser ini.</p>
+            </div>
+          </div>
+
+          <div class="hidden lg:grid grid-cols-12 gap-5 items-start">
+            <section class="lg:col-span-8 bg-light-surface-container-lowest border border-light-outline-variant rounded-md shadow-sm p-4 lg:p-5">
+              <header class="mb-4 flex items-center justify-between gap-3">
+                <div>
+                  <h2 class="font-headline text-headline-md text-light-primary">Bagan Interaktif</h2>
+                  <p class="font-body text-body-sm text-light-on-surface-variant mt-1">Kartu Kaur terpilih ditandai garis oranye.</p>
+                </div>
+                <span class="hidden sm:inline-flex items-center gap-1 rounded-full bg-info-container px-2.5 py-1 font-label text-label-sm text-on-info-container">
+                  <span class="material-symbols-outlined text-[15px]">admin_panel_settings</span>Admin KUPT
+                </span>
+              </header>
+              <div id="desktop-edit-tree"></div>
+            </section>
+            <aside id="desktop-edit-panel" aria-label="Panel Atur Penempatan dan Foto" class="hidden lg:flex lg:col-span-4 bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex-col"></aside>
+          </div>
+
+          <section class="lg:hidden flex flex-col gap-3">
+            <div>
+              <h2 class="font-headline text-headline-md text-light-primary">Pilih Kartu Pekerja</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant mt-1">Ketuk kartu untuk membuka pengaturan pada panel bawah.</p>
+            </div>
+            <div id="mobile-edit-list" class="flex flex-col gap-2.5"></div>
+          </section>
+        </section>
+
+        <footer class="w-full py-3 text-center border-t border-light-outline-variant/60">
+          <p class="font-mono text-[11px] text-light-on-surface-variant tracking-wide">Dashboard KUPT SINTELIS DAOP 2 BANDUNG • Developed by <span class="font-semibold text-light-primary">JA69837</span></p>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <input id="photo-input" type="file" accept="image/jpeg,image/png" class="sr-only">
+
+  <div id="sheet-backdrop" class="hidden lg:hidden fixed inset-0 z-40 bg-light-inverse-surface/55" aria-hidden="true"></div>
+  <section id="mobile-sheet" aria-label="Atur Penempatan dan Foto" class="hidden lg:hidden fixed bottom-0 inset-x-0 z-50 max-w-[430px] mx-auto max-h-[86vh] overflow-y-auto rounded-t-lg border border-light-outline-variant bg-light-surface-container-lowest shadow-2xl">
+    <div class="px-4 pt-3 pb-5">
+      <div class="w-10 h-1 rounded-full bg-light-outline-variant mx-auto mb-3" aria-hidden="true"></div>
+      <header class="flex items-center justify-between gap-3">
+        <h2 id="mobile-sheet-title" class="font-headline text-title-md text-light-primary">Atur Pekerja</h2>
+        <button type="button" data-close-sheet aria-label="Tutup panel" class="inline-flex h-8 w-8 items-center justify-center rounded-full text-light-on-surface-variant hover:bg-light-surface-container">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </header>
+      <div id="mobile-editor-content" class="mt-3"></div>
+    </div>
+  </section>
+
+  <nav aria-label="Navigasi bawah" class="lg:hidden fixed bottom-0 inset-x-0 z-30 max-w-[430px] mx-auto bg-light-surface-container-lowest border-t border-light-outline-variant px-1 py-2 grid grid-cols-5 items-center">
+    <a href="dashboard.html" class="flex flex-col items-center gap-0.5 text-light-on-surface-variant hover:text-light-primary">
+      <span class="material-symbols-outlined text-[20px]">dashboard</span><span class="font-label text-[9px] leading-3">Ringkasan</span>
+    </a>
+    <a href="work-order.html" class="flex flex-col items-center gap-0.5 text-light-on-surface-variant hover:text-light-primary">
+      <span class="material-symbols-outlined text-[20px]">assignment</span><span class="font-label text-[9px] leading-3">WO</span>
+    </a>
+    <a href="aset-overhaul.html" class="flex flex-col items-center gap-0.5 text-light-on-surface-variant hover:text-light-primary">
+      <span class="material-symbols-outlined text-[20px]">precision_manufacturing</span><span class="font-label text-[9px] leading-3">Aset</span>
+    </a>
+    <a href="data-gangguan.html" class="flex flex-col items-center gap-0.5 text-light-on-surface-variant hover:text-light-primary">
+      <span class="material-symbols-outlined text-[20px]">warning</span><span class="font-label text-[9px] leading-3">Gangguan</span>
+    </a>
+    <div class="relative flex min-w-0 justify-center">
+      <button id="workers-more-toggle" type="button" aria-expanded="false" aria-controls="workers-more-menu" class="flex flex-col items-center gap-0.5 text-light-secondary">
+        <span class="material-symbols-outlined text-[20px]">more_horiz</span><span class="font-label text-[9px] leading-3">Lainnya</span>
+      </button>
+      <div id="workers-more-menu" role="menu" class="hidden absolute bottom-full right-0 z-50 mb-2 w-52 max-w-[calc(100vw-1.5rem)] rounded-md border border-light-outline-variant bg-white p-2 shadow-lg">
+        <a role="menuitem" href="peta-wilayah.html" class="flex items-center gap-3 rounded px-3 py-2.5 text-body-sm hover:bg-light-surface-container"><span class="material-symbols-outlined">alt_route</span>Peta Wilayah</a>
+        <a role="menuitem" href="daftar-pekerja.html" aria-current="page" class="flex items-center gap-3 rounded bg-light-surface-container px-3 py-2.5 text-body-sm text-light-primary"><span class="material-symbols-outlined">group</span>Daftar Pekerja</a>
+        <a role="menuitem" href="ibpr.html" class="flex items-center gap-3 rounded px-3 py-2.5 text-body-sm hover:bg-light-surface-container"><span class="material-symbols-outlined">health_and_safety</span>Temuan IBPR</a>
+        <a role="menuitem" href="DaftarPegawai.html" class="flex items-center gap-3 rounded px-3 py-2.5 text-body-sm hover:bg-light-surface-container"><span class="material-symbols-outlined">badge</span>Sertifikasi DJKA</a>
+        <a role="menuitem" href="pengaturan.html" class="flex items-center gap-3 rounded px-3 py-2.5 text-body-sm hover:bg-light-surface-container"><span class="material-symbols-outlined">settings</span>Pengaturan</a>
+      </div>
+    </div>
+  </nav>
+
+  <dialog id="add-dialog" aria-labelledby="add-dialog-title" class="w-[calc(100%-2rem)] max-w-lg rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-0 text-light-on-surface shadow-xl">
+    <form id="add-person-form" class="flex flex-col">
+      <header class="flex items-start justify-between gap-3 border-b border-light-outline-variant px-5 py-4">
+        <div>
+          <h2 id="add-dialog-title" class="font-headline text-headline-md text-light-primary">Tambah Pekerja</h2>
+          <p class="font-body text-body-sm text-light-on-surface-variant mt-1">Data disimpan di localStorage browser.</p>
+        </div>
+        <button type="button" data-close-add aria-label="Tutup formulir" class="inline-flex h-8 w-8 items-center justify-center rounded-full hover:bg-light-surface-container">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </header>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 p-5">
+        <label class="flex flex-col gap-1 font-label text-label-sm">Nama
+          <input name="name" type="text" required maxlength="80" class="rounded border border-light-outline-variant px-3 py-2 font-body text-body-sm focus:border-light-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary/20">
+        </label>
+        <label class="flex flex-col gap-1 font-label text-label-sm">NIPP
+          <input name="nipp" type="text" required inputmode="numeric" pattern="[0-9]+" maxlength="12" class="rounded border border-light-outline-variant px-3 py-2 font-mono text-body-sm tabular-nums focus:border-light-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary/20">
+        </label>
+        <label class="flex flex-col gap-1 font-label text-label-sm">Jabatan
+          <select id="new-role" name="role" required class="rounded border border-light-outline-variant bg-white px-3 py-2 font-body text-body-sm focus:border-light-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary/20">
+            <option value="PNC">PNC</option>
+            <option value="Kaur Corrective">Kaur Corrective</option>
+            <option value="Kaur Preventive">Kaur Preventive</option>
+          </select>
+        </label>
+        <label class="flex flex-col gap-1 font-label text-label-sm">Atasan
+          <select id="new-manager" name="manager" required class="rounded border border-light-outline-variant bg-white px-3 py-2 font-body text-body-sm focus:border-light-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary/20"></select>
+        </label>
+        <label class="sm:col-span-2 flex flex-col gap-1 font-label text-label-sm">Status DJKA
+          <select name="certStatus" required class="rounded border border-light-outline-variant bg-white px-3 py-2 font-body text-body-sm focus:border-light-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary/20">
+            <option>DJKA Aktif</option>
+            <option>DJKA 2026</option>
+            <option>DJKA 2027</option>
+            <option>DJKA 2028</option>
+            <option>DJKA 2029</option>
+            <option>Cek Expired</option>
+            <option>PROSES</option>
+          </select>
+        </label>
+      </div>
+      <footer class="flex justify-end gap-2 border-t border-light-outline-variant px-5 py-4">
+        <button type="button" data-close-add class="rounded border border-light-outline-variant px-4 py-2 font-label text-label-lg text-light-on-surface-variant hover:bg-light-surface-container">Batal</button>
+        <button type="submit" class="rounded bg-kai-orange px-4 py-2 font-label text-label-lg text-on-kai-orange hover:bg-light-secondary hover:text-light-on-secondary">Tambah</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <script src="assets/js/sidebar.js"></script>
+  <script>
+    (function () {
+      "use strict";
+
+      const STORAGE_KEY = "stl27_org_people_v1";
+      const INITIAL_PEOPLE = [
+        { nipp: "50330", name: "Diky Nurhikmat", role: "KUPT", managerId: "", certStatus: "DJKA 2029", photo: "https://lh3.googleusercontent.com/aida/ALJJyrAHzf7rASx2ByOcZyuE4tN108XJ5HBM0e6Eypvx2i2hezRj1-57mqqq3NBJIBNuVKiavFMREVDerO4YGgfr_i_BbVXHH3JLIlzMUWfd_GGz8cNgrimj4EJbsho4qC6mR6SmU9GeaM7vkM5d3in9QlOSqwb5TjhFcdoCzBshHT-dX1P-D6WKmmGQ-RYPT1JIUTu3MM32HbS0E-_-XqLTwXX9hV9WQmfFcf-y2PuLHJf4b-95YqU" },
+        { nipp: "54935", name: "Aripin", role: "Kaur Corrective", managerId: "50330", certStatus: "Cek Expired", photo: "https://lh3.googleusercontent.com/aida/ALJJyrBvEzEpt65edr3tDZ_p0SX3HFdf_ZwYFHAbh9Hbp5T-HH5m-FKV0xEYAxXn-K6xpFxTJ9nl7mJK5KUlV8hcKVuknWCXXKEtnE4AeYDfN4ka2Z1Hi3ab9B6V4US7UVfraoWgRr6qBUjB19m-rhR1_XE8t-2sLM20hPUGs08R4j1FQfF0TB9Csnw9e0aM0aDnm5C5v2audv6vxHUv6AHWPU3DxBTHzAcjleS1bzGQDEL7JD05loOa4A" },
+        { nipp: "48267", name: "Muchamad Yusuf", role: "PNC", managerId: "54935", certStatus: "Cek Expired", photo: "https://lh3.googleusercontent.com/aida/ALJJyrBSxoiZLpRiZLZ2IwDSY_t9pI7-vfh2IQ4mZE20EE3_Gb51GNXrlQLfJkDXK9JK4quoXQmPGXTkftdjdQzlzPhIVJju-8zGvEvv96di_luvP9D8gZcyX4nUWB9r0m9JmorJSke6k1_NerdiAyeyQU5z71yiq-AZPQ3bLb0iFZDArIv5rlESgU1_kd_gmfCRKOzESQf4ratQt_yXhjhZPrKOYRcMgnRMn0hSiZt7Q5qTsb6Z1h_f" },
+        { nipp: "69837", name: "Jery Andrianus", role: "PNC", managerId: "54935", certStatus: "DJKA Aktif", photo: "https://lh3.googleusercontent.com/aida/ALJJyrAJae8OibUQvITlCARCFP0cA2azLdqS13_jF0_roKl73oOYJPWnfsiXObiZcDeqHo7GevaYGU9-verCJq7W_U1VcDCyCf97ClpUAcmmm4Lb7TMXY4oEvYoVKVYCOUJwdphDq5Hgppc5RhP6o61kXGAZgw04UkExutDGwKegwmIIvtPc8qO1DeNw96_FtXuI4WL1BFGsqjm2zAO0GUzcME0kywahsLMIrzzHE3jORc0-tyY1HqU" },
+        { nipp: "69838", name: "Rahmat Rido Aji", role: "PNC", managerId: "54935", certStatus: "DJKA 2026", photo: "https://lh3.googleusercontent.com/aida/ALJJyrBc_DnuXHArakaUaXivWJfUHMCfwitew7IdZIZBTPre7hYwbf_YwwkwhSf0SEU9kRiRhngBUsRIU4i-y2P9XEhHn9SzvF6gZWWwCHAZTSllesvBcPPzpXMLR-6_4vaMlBg6mPkY34FCOOg8_SNV55_CnUdyPmk0LvGFFHyZM9PwfMNXrzXVS6vRyXtXJkMfd0RMVVR0ACCXooLblcy9k-Z60mUMkhCKhsQffbKO7aqk7c9jNjY" },
+        { nipp: "48169", name: "Dedi", role: "Kaur Preventive", managerId: "50330", certStatus: "DJKA 2029", photo: "https://lh3.googleusercontent.com/aida/ALJJyrBKjJVS4S1XSRI5kz_N1bmzoymVFWrRusHI5aFiC-lvecuSLek1TiKQV8t24zw2tPcuSk1HGIPYrZflGmsvLCTmyJaKtaHF5I32M9_hpdprFq8qkZ9HL-HIbNVjDUlRTHZpFOlmGSpuUzzU-TgPQkLBKA7xLc6TGWoC9fSbNxkmVqdjqpuiMNel_PeFZtj-MOS8971zYTSwYHSMaydIsEsXp0CnhLmtyYvvwvXknGpco23EeEg" },
+        { nipp: "70735", name: "Heri Setiawan", role: "PNC", managerId: "48169", certStatus: "DJKA 2027", photo: "https://lh3.googleusercontent.com/aida/ALJJyrDTwrXgL7F0wLMRSTc5q99q4cgGCX4LHSvN1vKo-TvelSH9sHAFZ4PSzeuaKxonjg5wxr5ColdYNeBHo-Lwwk1c8EWB5d7pigOLowEuaVpJrb-frgCviM0_TH45YEcdKX1KRn93PSjykAZ7G3xPzlkoP1gSjku2ZedfJv5MZaUHhWJWBPCTdLYTn-__zZ-OCKQzJMv-c7JqojhVyr3YQm_zjgaiRf4ih4QwsECfFyKHmyvrW2w" },
+        { nipp: "74353", name: "Abimanyu Hilmy M.", role: "PNC", managerId: "48169", certStatus: "DJKA 2028", photo: "https://lh3.googleusercontent.com/aida/ALJJyrBSRKzQjC4J8RwZIkos1iKAiN1V5fCwtFTflNU-YbDQhVHp_Ab5zK4yCbGR4kVSBkJE3EvJqXaTuS3CKYJk2f40WPNHZsUX9toaAChDgPYK_c1_FA2FVotjZhH7zVIV3_fsaUKBF07gkzkLzv69qZlXtooUpnRt4hwxH9DAbfyIrVuyWOdkAu0pkxkty0sPEHkR1I70313KmYgq1EXnNNj1SsSH2dw_Rv7ZPvyj1aN9EWGyjVbvGcdlOQ" },
+        { nipp: "76643", name: "M. Fajra Satya", role: "PNC", managerId: "48169", certStatus: "PROSES", photo: "https://lh3.googleusercontent.com/aida/ALJJyrAfaQHB9hyWG1E_4KVlge5s7GMSHGJB7zgL4C_G1JOFZpfqJnSTWTp_6w2JXnBA7pl13_V3lzxNqySEqLhtq77tdP7HQvosZwlNePZMiS-BZ-lZpLhDFH06i0sXQr-1tcD3_dj_i7eVI1V40Rb92CPts49-2BQjHJz_0cx7GPcKFfu9wmALWV8mJJaL61GKJNpTZDjNNYKSOSrk2helPAxKue_CEwGHFIC0PZvjFLd_FJwMF4JJ" }
+      ];
+
+      const cloneInitial = function () {
+        return INITIAL_PEOPLE.map(function (person) { return Object.assign({}, person); });
+      };
+      let state = { people: cloneInitial() };
+      let mode = "view";
+      let mobileView = "chart";
+      let selectedKaurId = "54935";
+      let selectedPersonId = "54935";
+      let photoPersonId = "54935";
+      let sheetOpen = false;
+      let loadWarning = "";
+      let adminAccess = false;
+
+      const $ = function (selector, root) { return (root || document).querySelector(selector); };
+      const $$ = function (selector, root) { return Array.from((root || document).querySelectorAll(selector)); };
+
+      function isKaur(person) {
+        return Boolean(person && person.role.indexOf("Kaur ") === 0);
+      }
+
+      function getPeople(role) {
+        return state.people.filter(function (person) { return !role || person.role === role; });
+      }
+
+      function getByNipp(nipp) {
+        return state.people.find(function (person) { return person.nipp === String(nipp); }) || null;
+      }
+
+      function getManagerName(person) {
+        const manager = getByNipp(person.managerId);
+        return manager ? manager.name : "Belum ditempatkan";
+      }
+
+      function readAdminAccess() {
+        const user = window.ResorAuth.getUser();
+        return Boolean(user && String(user.nipp || "") === "50330");
+      }
+
+      function requireAdminAccess() {
+        if (!window.ResorAuth.requireLogin()) return false;
+        adminAccess = readAdminAccess();
+        if (!adminAccess) {
+          notify("Masuk dengan akun KUPT NIPP 50330 untuk mengubah struktur.", "warning");
+          return false;
+        }
+        return true;
+      }
+
+      function readState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return { people: cloneInitial() };
+          const parsed = JSON.parse(raw);
+          if (!parsed || !Array.isArray(parsed.people)) throw new Error("Struktur data tidak valid.");
+          const nippSet = new Set();
+          parsed.people.forEach(function (person) {
+            if (!person || typeof person.nipp !== "string" || !person.name || !person.role ||
+                typeof person.certStatus !== "string" || nippSet.has(person.nipp)) {
+              throw new Error("Daftar pekerja tersimpan tidak valid.");
+            }
+            nippSet.add(person.nipp);
+            if (typeof person.managerId !== "string") person.managerId = "";
+            if (typeof person.photo !== "string") person.photo = "";
+          });
+          return parsed;
+        } catch (error) {
+          loadWarning = "Data localStorage tidak dapat dibaca. Tampilan menggunakan data awal; simpan kembali setelah memeriksa daftar.";
+          return { people: cloneInitial() };
+        }
+      }
+
+      function notify(message, type) {
+        const tone = type === "error" || type === "warning" || type === "info" ? type : "success";
+        window.ResorNotifications.show(message, tone);
+      }
+
+      function saveState(message) {
+        if (!requireAdminAccess()) return false;
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          notify(message || "Struktur organisasi berhasil diperbarui.", "success");
+          return true;
+        } catch (error) {
+          notify("Perubahan tampil untuk sesi ini, tetapi localStorage tidak dapat menyimpannya. Kurangi ukuran foto atau ruang data.", "error");
+          return false;
+        }
+      }
+
+      function initials(name) {
+        return String(name || "").trim().split(/\s+/).slice(0, 2).map(function (part) {
+          return part.charAt(0).toUpperCase();
+        }).join("") || "?";
+      }
+
+      function create(tag, className, text) {
+        const element = document.createElement(tag);
+        if (className) element.className = className;
+        if (text !== undefined) element.textContent = text;
+        return element;
+      }
+
+      function createAvatar(person, size) {
+        const large = size === "large";
+        const compact = size === "compact";
+        const avatarColor = person.role === "KUPT"
+          ? "bg-[#163C6B] text-white"
+          : isKaur(person)
+            ? "bg-[#F16622] text-slate-950"
+            : "bg-[#1E3A8A] text-white";
+        const frame = create("div", large
+          ? "w-12 h-16 shrink-0 flex items-center justify-center"
+          : compact
+            ? "w-9 h-12 shrink-0 flex items-center justify-center"
+          : "w-[42px] h-[56px] shrink-0 flex items-center justify-center");
+        const fallback = create("span", large
+          ? "w-11 h-11 rounded-full " + avatarColor + " flex items-center justify-center font-label text-label-sm"
+          : compact
+            ? "w-8 h-8 rounded-full " + avatarColor + " flex items-center justify-center font-label text-[10px]"
+            : "w-10 h-10 rounded-full " + avatarColor + " flex items-center justify-center font-label text-label-sm", initials(person.name));
+        if (!person.photo) {
+          frame.appendChild(fallback);
+          return frame;
+        }
+        const image = create("img", "w-full h-full rounded-md object-cover border border-light-outline-variant");
+        image.src = person.photo;
+        image.alt = "Foto " + person.name;
+        image.addEventListener("error", function () {
+          image.replaceWith(fallback);
+        }, { once: true });
+        frame.appendChild(image);
+        return frame;
+      }
+
+      function certificationClass(status) {
+        const normalized = String(status || "").toLowerCase();
+        if (normalized.indexOf("proses") >= 0) return "bg-info-container/80 text-on-info-container";
+        if (normalized.indexOf("expired") >= 0 || normalized.indexOf("peringatan") >= 0) return "bg-warning-container/80 text-on-warning-container";
+        return "bg-success-container/70 text-on-success-container";
+      }
+
+      function createPersonCard(person, options) {
+        const opts = options || {};
+        const selectedKaur = isKaur(person) && person.nipp === selectedKaurId;
+        const selectedPerson = person.nipp === selectedPersonId;
+        const kupt = person.role === "KUPT";
+        const kaur = isKaur(person);
+        const pnc = person.role === "PNC";
+        const base = "relative w-full min-w-0 rounded-md shadow-sm flex items-center justify-between gap-2.5 " + (opts.compact ? "p-2" : "p-3");
+        const border = selectedKaur && opts.editable
+          ? " border-2 border-kai-orange"
+          : selectedPerson && opts.editable
+            ? " border-2 border-light-primary"
+            : kupt
+            ? ""
+              : kaur
+                ? " border-slate-400 border-l-4 border-l-[#F16622]"
+                : pnc
+                  ? " border border-slate-300"
+                  : " border border-light-outline-variant";
+        const roleStyle = kupt
+          ? " org-card-kupt border-l-4 border-l-red-600" + (selectedPerson && opts.editable ? " org-card-kupt-selected" : "")
+          : kaur
+          ? " org-card-kaur" + (selectedKaur && opts.editable ? " org-card-kaur-selected" : "")
+          : pnc ? " bg-slate-50" : "";
+        const card = create(opts.editable ? "button" : "article",
+          base + border + roleStyle + (pnc ? "" : " bg-light-surface-container-lowest") + " text-left " + (opts.editable ? "cursor-pointer hover:border-kai-orange focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary" : ""));
+        if (opts.editable) {
+          card.type = "button";
+          card.dataset.personNipp = person.nipp;
+          card.setAttribute("aria-pressed", String(selectedPerson));
+          card.addEventListener("click", function () {
+            selectedPersonId = person.nipp;
+            if (isKaur(person)) selectedKaurId = person.nipp;
+            if (opts.mobile) sheetOpen = true;
+            renderAll();
+          });
+        }
+
+        const details = create("div", "flex flex-1 items-center gap-2.5 min-w-0");
+        details.appendChild(createAvatar(person, opts.large ? "large" : opts.compact ? "compact" : "normal"));
+        const text = create("div", "min-w-0");
+        text.appendChild(create("p", "font-headline " + (opts.compact ? "text-label-lg" : "text-title-md") + " text-light-primary truncate", person.name));
+        if (kaur && !opts.compact) {
+          text.appendChild(create("p", "font-label text-label-lg font-semibold text-light-primary truncate", person.role));
+          text.appendChild(create("p", "font-mono text-mono-sm text-light-on-surface-variant tabular-nums truncate", "NIPP " + person.nipp));
+        } else {
+          text.appendChild(create("p", "font-mono text-mono-sm text-light-on-surface-variant tabular-nums truncate", (opts.compact ? "" : person.role + " • ") + "NIPP " + person.nipp));
+        }
+        if (opts.supervisor) {
+          text.appendChild(create("p", "font-body text-[11px] leading-4 text-light-on-surface-variant truncate", "Atasan: " + getManagerName(person)));
+        }
+        details.appendChild(text);
+        card.appendChild(details);
+
+        const badges = create("div", "flex flex-col items-end gap-1 shrink-0");
+        if (kupt) badges.appendChild(create("span", "inline-flex items-center rounded-full bg-[#163C6B] px-2 py-0.5 font-label text-[10px] leading-4 text-white whitespace-nowrap", "KUPT"));
+        badges.appendChild(create("span", "inline-flex items-center rounded-full px-2 py-0.5 font-label text-[10px] leading-4 whitespace-nowrap " + certificationClass(person.certStatus), person.certStatus));
+        if (isKaur(person)) {
+          const count = getPeople("PNC").filter(function (pnc) { return pnc.managerId === person.nipp; }).length;
+          badges.appendChild(create("span", "font-label text-[10px] leading-4 text-light-on-surface-variant tabular-nums whitespace-nowrap", count.toLocaleString("id-ID") + (opts.mobile ? " PNC" : " Bawahan")));
+        }
+        if (opts.editable && !isKaur(person)) {
+          badges.appendChild(create("span", "material-symbols-outlined text-[18px] text-light-primary", "tune"));
+        }
+        card.appendChild(badges);
+        return card;
+      }
+
+      function appendBranch(container, kaur, options) {
+        const opts = options || {};
+        const branch = create("div", opts.mobile
+          ? "ml-5 pl-3.5 min-w-0 flex flex-col items-stretch gap-2"
+          : "w-full min-w-0 flex flex-col items-center gap-0");
+        branch.appendChild(createPersonCard(kaur, {
+          editable: opts.editable,
+          mobile: opts.mobile,
+          large: false
+        }));
+        const subordinates = getPeople("PNC").filter(function (person) { return person.managerId === kaur.nipp; });
+        const list = create("div", subordinates.length
+          ? (opts.mobile
+            ? "pnc-connector-list ml-3 pl-3 min-w-0 flex flex-col gap-2"
+            : "pnc-connector-list ml-4 pl-3 mt-3 min-w-0 w-[calc(100%-1rem)] flex flex-col gap-2")
+          : (opts.mobile ? "ml-3 pl-3 min-w-0 flex flex-col gap-2" : "ml-4 pl-3 mt-3 min-w-0 w-[calc(100%-1rem)] flex flex-col gap-2"));
+        subordinates.forEach(function (person) {
+          const card = createPersonCard(person, {
+            editable: opts.editable,
+            mobile: opts.mobile,
+            compact: true
+          });
+          card.classList.add("pnc-connector-item");
+          list.appendChild(card);
+        });
+        if (subordinates.length === 0) {
+          list.appendChild(create("p", "rounded-md bg-light-surface-container-low px-3 py-2 font-body text-body-sm text-light-on-surface-variant", "Belum ada bawahan ditempatkan."));
+        }
+        branch.appendChild(list);
+        container.appendChild(branch);
+      }
+
+      const connectorObservers = new WeakMap();
+
+      function drawOrganizationConnectors(container, svg, mobile) {
+        const kupt = container.querySelector(".org-card-kupt");
+        const kaurs = Array.from(container.querySelectorAll(".org-card-kaur"));
+        const bounds = container.getBoundingClientRect();
+        if (!kupt || !kaurs.length || !bounds.width || !bounds.height) return;
+
+        const relativeRect = function (element) {
+          const rect = element.getBoundingClientRect();
+          return {
+            left: rect.left - bounds.left,
+            top: rect.top - bounds.top,
+            right: rect.right - bounds.left,
+            bottom: rect.bottom - bounds.top,
+            centerX: rect.left - bounds.left + rect.width / 2,
+            centerY: rect.top - bounds.top + rect.height / 2
+          };
+        };
+        const root = relativeRect(kupt);
+        const branches = kaurs.map(relativeRect);
+        const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        let instructions = "";
+
+        if (mobile) {
+          const spineX = Math.max(1, Math.min.apply(null, branches.map(function (branch) {
+            return branch.left;
+          })) - 12);
+          const elbowY = root.bottom + 12;
+          const lastBranchY = branches[branches.length - 1].centerY;
+          instructions = "M " + root.centerX + " " + root.bottom +
+            " V " + elbowY + " H " + spineX + " V " + lastBranchY;
+          branches.forEach(function (branch) {
+            instructions += " M " + spineX + " " + branch.centerY + " H " + branch.left;
+          });
+        } else {
+          const firstBranch = branches[0];
+          const lastBranch = branches[branches.length - 1];
+          const junctionY = Math.max(root.bottom + 1, firstBranch.top - 20);
+          instructions = "M " + root.centerX + " " + root.bottom +
+            " V " + junctionY + " M " + firstBranch.centerX + " " + junctionY +
+            " H " + lastBranch.centerX;
+          branches.forEach(function (branch) {
+            instructions += " M " + branch.centerX + " " + junctionY + " V " + branch.top;
+          });
+        }
+
+        path.setAttribute("d", instructions);
+        path.setAttribute("fill", "none");
+        path.setAttribute("stroke", "#DC2626");
+        path.setAttribute("stroke-width", "2");
+        path.setAttribute("stroke-linecap", "square");
+        path.setAttribute("stroke-linejoin", "miter");
+        svg.setAttribute("viewBox", "0 0 " + bounds.width + " " + bounds.height);
+        svg.replaceChildren(path);
+      }
+
+      function observeOrganizationConnectors(container, svg, mobile) {
+        const previousObserver = connectorObservers.get(container);
+        if (previousObserver) previousObserver.disconnect();
+
+        const draw = function () {
+          drawOrganizationConnectors(container, svg, mobile);
+        };
+        if (typeof ResizeObserver !== "undefined") {
+          const observer = new ResizeObserver(draw);
+          observer.observe(container);
+          connectorObservers.set(container, observer);
+        }
+        requestAnimationFrame(draw);
+      }
+
+      function renderHierarchy(container, options) {
+        const opts = options || {};
+        container.replaceChildren();
+        container.classList.add("org-tree-container");
+        const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+        svg.classList.add("org-tree-connectors");
+        svg.setAttribute("aria-hidden", "true");
+        container.appendChild(svg);
+        const content = create("div", "org-tree-content w-full");
+        container.appendChild(content);
+
+        const kupt = getPeople("KUPT")[0];
+        if (!kupt) {
+          content.appendChild(create("p", "rounded-md bg-light-surface-container-low p-4 font-body text-body-sm text-light-on-surface-variant", "Belum ada pekerja dengan jabatan KUPT."));
+          return;
+        }
+
+        if (opts.mobile) {
+          const wrap = create("div", "w-full flex flex-col");
+          const root = create("div", "w-full max-w-md mx-auto");
+          root.appendChild(createPersonCard(kupt, { large: true, editable: opts.editable, mobile: true }));
+          wrap.appendChild(root);
+          wrap.appendChild(create("div", "h-8 w-full"));
+          const branchList = create("div", "flex min-w-0 flex-col gap-3");
+          const kaurs = getPeople().filter(isKaur);
+          kaurs.forEach(function (kaur) { appendBranch(branchList, kaur, { editable: opts.editable, mobile: true }); });
+          wrap.appendChild(branchList);
+          content.appendChild(wrap);
+        } else {
+          const wrap = create("div", "w-full max-w-[1080px] mx-auto flex flex-col items-center");
+          const root = create("div", "w-full max-w-[380px]");
+          root.appendChild(createPersonCard(kupt, { large: true, editable: opts.editable }));
+          wrap.appendChild(root);
+          wrap.appendChild(create("div", "h-[46px] w-full"));
+          const branchGrid = create("div", "w-full min-w-0 grid grid-cols-1 lg:grid-cols-2 gap-6 items-start");
+          const kaurs = getPeople().filter(isKaur);
+          kaurs.forEach(function (kaur) { appendBranch(branchGrid, kaur, { editable: opts.editable, mobile: false }); });
+          wrap.appendChild(branchGrid);
+          content.appendChild(wrap);
+        }
+
+        const unassigned = getPeople("PNC").filter(function (person) {
+          return !person.managerId || !getByNipp(person.managerId);
+        });
+        if (unassigned.length) {
+          const section = create("div", "mt-4 border-t border-light-outline-variant pt-4");
+          section.appendChild(create("h3", "mb-2 font-label text-label-sm uppercase tracking-wide text-light-on-surface-variant", "PNC Belum Ditempatkan"));
+          const rows = create("div", "flex flex-col gap-2");
+          unassigned.forEach(function (person) {
+            rows.appendChild(createPersonCard(person, { editable: opts.editable, mobile: opts.mobile, compact: true }));
+          });
+          section.appendChild(rows);
+          content.appendChild(section);
+        }
+        observeOrganizationConnectors(container, svg, opts.mobile);
+      }
+
+      function sortedPeople() {
+        const rank = { KUPT: 0, "Kaur Corrective": 1, "Kaur Preventive": 2, PNC: 3 };
+        return state.people.slice().sort(function (a, b) {
+          return (rank[a.role] === undefined ? 4 : rank[a.role]) - (rank[b.role] === undefined ? 4 : rank[b.role]);
+        });
+      }
+
+      function renderMobileList() {
+        const list = $("#mobile-view-list");
+        list.replaceChildren();
+        sortedPeople().forEach(function (person) {
+          const card = create("div", "bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-3");
+          card.appendChild(createPersonCard(person, { compact: true }));
+          card.appendChild(create("p", "mt-2 border-t border-light-outline-variant pt-2 font-body text-[11px] leading-4 text-light-on-surface-variant", person.role + (person.role === "KUPT" ? " • Atasan utama" : " • Atasan: " + getManagerName(person))));
+          list.appendChild(card);
+        });
+      }
+
+      function renderDesktopList() {
+        const body = $("#desktop-list-body");
+        body.replaceChildren();
+        sortedPeople().forEach(function (person) {
+          const row = create("tr", "bg-white");
+          const photoCell = create("td", "px-4 py-2.5");
+          photoCell.appendChild(createAvatar(person, "normal"));
+          row.appendChild(photoCell);
+          row.appendChild(create("td", "px-4 py-3 font-label text-label-lg text-light-on-surface", person.name));
+          row.appendChild(create("td", "px-4 py-3 font-mono text-mono-sm tabular-nums text-light-on-surface-variant", person.nipp));
+          row.appendChild(create("td", "px-4 py-3 font-body text-body-sm text-light-on-surface", person.role));
+          row.appendChild(create("td", "px-4 py-3 font-body text-body-sm text-light-on-surface-variant", person.role === "KUPT" ? "—" : getManagerName(person)));
+          const statusCell = create("td", "px-4 py-3");
+          statusCell.appendChild(create("span", "inline-flex rounded-full px-2.5 py-1 font-label text-label-sm whitespace-nowrap " + certificationClass(person.certStatus), person.certStatus));
+          row.appendChild(statusCell);
+          body.appendChild(row);
+        });
+      }
+
+      function renderMobileEditList() {
+        const list = $("#mobile-edit-list");
+        renderHierarchy(list, { editable: true, mobile: true });
+      }
+
+      function renderSummary() {
+        $("#count-kupt").textContent = getPeople("KUPT").length.toLocaleString("id-ID");
+        $("#count-kaur").textContent = getPeople().filter(isKaur).length.toLocaleString("id-ID");
+        $("#count-pnc").textContent = getPeople("PNC").length.toLocaleString("id-ID");
+      }
+
+      function buildEditor(container, isMobile) {
+        container.replaceChildren();
+        container.dataset.editorContainer = "true";
+        const person = getByNipp(selectedPersonId) || getByNipp(selectedKaurId) || getPeople()[0];
+        if (!person) return;
+        photoPersonId = person.nipp;
+        const header = create("header", "px-4 py-4 border-b border-light-outline-variant bg-light-surface-container-low");
+        header.appendChild(create("h2", "font-headline text-headline-md text-light-primary", "Atur Penempatan & Foto"));
+        header.appendChild(create("p", "font-body text-body-sm text-light-on-surface-variant mt-1", person.name + " • " + person.role + " • NIPP " + person.nipp));
+        container.appendChild(header);
+
+        const body = create("div", "p-4 flex flex-col gap-4");
+        const profile = create("div", "rounded-md border border-light-outline-variant bg-light-surface-container-low p-3 flex items-center gap-3");
+        profile.appendChild(createAvatar(person, "large"));
+        const profileText = create("div", "min-w-0 flex-1");
+        profileText.appendChild(create("p", "font-label text-label-lg text-light-primary truncate", person.name));
+        profileText.appendChild(create("p", "font-mono text-mono-sm text-light-on-surface-variant tabular-nums", "NIPP " + person.nipp));
+        const photoButtons = create("div", "mt-2 flex flex-wrap gap-2");
+        const uploadLabel = create("label", "inline-flex cursor-pointer items-center gap-1 rounded border border-light-primary px-2.5 py-1.5 font-label text-label-sm text-light-primary hover:bg-info-container");
+        uploadLabel.htmlFor = "photo-input";
+        uploadLabel.appendChild(create("span", "material-symbols-outlined text-[15px]", "upload"));
+        uploadLabel.appendChild(create("span", "", person.photo ? "Ganti Foto" : "Upload Foto"));
+        photoButtons.appendChild(uploadLabel);
+        if (person.photo) {
+          const removePhoto = create("button", "rounded px-2 py-1.5 font-label text-label-sm text-light-error hover:bg-light-error-container", "Hapus");
+          removePhoto.type = "button";
+          removePhoto.dataset.removePhoto = person.nipp;
+          photoButtons.appendChild(removePhoto);
+        }
+        profileText.appendChild(photoButtons);
+        profile.appendChild(profileText);
+        body.appendChild(profile);
+        body.appendChild(create("p", "font-body text-[11px] leading-4 text-light-on-surface-variant -mt-2", "Foto JPG/PNG, maksimal 2 MB. Foto tersimpan di browser ini."));
+
+        if (isKaur(person)) {
+          const fieldset = create("fieldset", "flex flex-col gap-2");
+          fieldset.appendChild(create("legend", "font-label text-label-sm text-light-on-surface-variant pb-1", "Pilih Bawahan (PNC)"));
+          const checkList = create("div", "max-h-64 overflow-y-auto rounded-md border border-light-outline-variant bg-light-surface-container-low p-2.5 flex flex-col gap-1");
+          getPeople("PNC").forEach(function (pnc) {
+            const label = create("label", "flex items-start gap-2.5 rounded px-2 py-2 cursor-pointer hover:bg-white");
+            const checkbox = document.createElement("input");
+            checkbox.type = "checkbox";
+            checkbox.checked = pnc.managerId === person.nipp;
+            checkbox.dataset.pncPlacement = pnc.nipp;
+            checkbox.className = "mt-0.5 rounded border-light-surface-container-highest text-light-primary focus:ring-light-primary";
+            label.appendChild(checkbox);
+            const text = create("span", "min-w-0 flex-1");
+            text.appendChild(create("span", "block font-body text-body-sm text-light-on-surface", pnc.name));
+            const currentManager = getByNipp(pnc.managerId);
+            text.appendChild(create("span", "block font-mono text-[10px] leading-4 text-light-on-surface-variant tabular-nums", "NIPP " + pnc.nipp + (currentManager && currentManager.nipp !== person.nipp ? " • Saat ini: " + currentManager.name : "")));
+            label.appendChild(text);
+            checkList.appendChild(label);
+          });
+          fieldset.appendChild(checkList);
+          body.appendChild(fieldset);
+          const savePlacement = create("button", "w-full inline-flex items-center justify-center gap-2 rounded bg-kai-orange px-4 py-2.5 font-label text-label-lg text-on-kai-orange hover:bg-light-secondary hover:text-light-on-secondary", isMobile ? "Simpan Penempatan" : "Simpan Hierarki");
+          savePlacement.type = "button";
+          savePlacement.dataset.savePlacement = "kaur";
+          body.appendChild(savePlacement);
+        } else if (person.role === "PNC") {
+          const parentLabel = create("label", "flex flex-col gap-1.5 font-label text-label-sm text-light-on-surface-variant", "Atasan / Kaur");
+          const parentSelect = create("select", "rounded border border-light-outline-variant bg-white px-3 py-2 font-body text-body-sm text-light-on-surface focus:border-light-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary/20");
+          parentSelect.dataset.managerSelect = person.nipp;
+          parentSelect.appendChild(new Option("Belum ditempatkan", ""));
+          getPeople().filter(isKaur).forEach(function (kaur) {
+            parentSelect.appendChild(new Option(kaur.name + " (" + kaur.role + ")", kaur.nipp));
+          });
+          parentSelect.value = person.managerId;
+          parentLabel.appendChild(parentSelect);
+          body.appendChild(parentLabel);
+          const savePlacement = create("button", "w-full inline-flex items-center justify-center gap-2 rounded bg-kai-orange px-4 py-2.5 font-label text-label-lg text-on-kai-orange hover:bg-light-secondary hover:text-light-on-secondary", "Simpan Penempatan");
+          savePlacement.type = "button";
+          savePlacement.dataset.savePlacement = "pnc";
+          body.appendChild(savePlacement);
+        } else {
+          body.appendChild(create("p", "rounded-md bg-light-surface-container-low p-3 font-body text-body-sm text-light-on-surface-variant", "KUPT merupakan atasan utama dalam struktur ini."));
+        }
+
+        container.appendChild(body);
+      }
+
+      function renderEditorPanels() {
+        buildEditor($("#desktop-edit-panel"), false);
+        buildEditor($("#mobile-editor-content"), true);
+        $("#mobile-sheet-title").textContent = "Atur: " + ((getByNipp(selectedPersonId) || {}).name || "Pekerja");
+      }
+
+      function renderAll() {
+        renderSummary();
+        $("#view-mode").classList.toggle("hidden", mode !== "view");
+        $("#edit-mode").classList.toggle("hidden", mode !== "edit");
+        $("#edit-mode").classList.toggle("flex", mode === "edit");
+        $("#mobile-sheet").classList.toggle("hidden", !sheetOpen || mode !== "edit");
+        $("#sheet-backdrop").classList.toggle("hidden", !sheetOpen || mode !== "edit");
+        if (loadWarning) {
+          $("#access-note").textContent = loadWarning;
+          $("#access-note").classList.remove("hidden");
+        } else {
+          $("#access-note").classList.add("hidden");
+        }
+
+        $$("[data-mode-toggle]").forEach(function (button) {
+          button.disabled = window.ResorAuth.isAuthenticated() && !adminAccess;
+          button.setAttribute("aria-pressed", String(mode === "edit"));
+          button.setAttribute("aria-label", mode === "edit" ? "Kembali ke Mode Lihat" : "Aktifkan Mode Edit");
+          const label = $(".mode-label", button);
+          if (label) label.textContent = mode === "edit" ? "Mode Lihat" : "Mode Edit";
+          const icon = $(".material-symbols-outlined", button);
+          if (icon) icon.textContent = mode === "edit" ? "visibility" : "edit";
+        });
+        const accessLabel = $("#access-label");
+        if (adminAccess) {
+          accessLabel.textContent = "Akses Admin KUPT";
+          accessLabel.classList.remove("hidden");
+        } else {
+          accessLabel.classList.add("hidden");
+        }
+        $$("[data-save-all], [data-add-person]").forEach(function (button) {
+          button.classList.toggle("hidden", mode !== "edit" || !adminAccess);
+          button.classList.toggle("inline-flex", mode === "edit" && adminAccess);
+        });
+
+        renderHierarchy($("#desktop-view-tree"), { editable: false });
+        renderHierarchy($("#mobile-view-chart"), { editable: false, mobile: true });
+        renderMobileList();
+        renderDesktopList();
+        renderHierarchy($("#desktop-edit-tree"), { editable: true });
+        renderMobileEditList();
+        renderEditorPanels();
+        $("#mobile-view-chart").classList.toggle("hidden", mobileView !== "chart");
+        $("#mobile-view-list").classList.toggle("hidden", mobileView !== "list");
+        $("#desktop-view-chart").classList.toggle("hidden", mobileView !== "chart");
+        $("#desktop-view-list").classList.toggle("hidden", mobileView !== "list");
+        $$(".view-tab").forEach(function (button) {
+          const active = button.dataset.viewTab === mobileView;
+          button.setAttribute("aria-selected", String(active));
+          button.className = active
+            ? "view-tab rounded-sm bg-light-primary px-3 py-2 font-label text-label-sm text-light-on-primary"
+            : "view-tab rounded-sm px-3 py-2 font-label text-label-sm text-light-on-surface-variant";
+        });
+      }
+
+      function updateAddManagerOptions() {
+        const role = $("#new-role").value;
+        const select = $("#new-manager");
+        select.replaceChildren();
+        const candidates = role === "PNC" ? getPeople().filter(isKaur) : getPeople("KUPT");
+        candidates.forEach(function (person) {
+          select.appendChild(new Option(person.name + " (" + person.nipp + ")", person.nipp));
+        });
+        if (candidates.length === 0) {
+          select.appendChild(new Option("Tidak ada atasan yang tersedia", ""));
+          select.disabled = true;
+        } else {
+          select.disabled = false;
+          select.value = candidates[0].nipp;
+        }
+      }
+
+      function savePlacement(container) {
+        if (!requireAdminAccess()) return;
+        if (!container) {
+          notify("Panel penempatan tidak ditemukan. Muat ulang halaman sebelum mencoba lagi.", "error");
+          return;
+        }
+        const person = getByNipp(selectedPersonId);
+        if (!person) return;
+        if (isKaur(person)) {
+          const selectedPnc = new Set($$("[data-pnc-placement]:checked", container).map(function (checkbox) {
+            return checkbox.dataset.pncPlacement;
+          }));
+          getPeople("PNC").forEach(function (pnc) {
+            if (selectedPnc.has(pnc.nipp)) pnc.managerId = person.nipp;
+            else if (pnc.managerId === person.nipp) pnc.managerId = "";
+          });
+          saveState("Hierarki " + person.name + " berhasil diperbarui.");
+        } else if (person.role === "PNC") {
+          const managerSelect = $("[data-manager-select]", container);
+          person.managerId = managerSelect ? managerSelect.value : "";
+          saveState("Penempatan " + person.name + " berhasil diperbarui.");
+        }
+        renderAll();
+      }
+
+      function addPerson(event) {
+        event.preventDefault();
+        if (!requireAdminAccess()) return;
+        const form = event.currentTarget;
+        const values = new FormData(form);
+        const name = String(values.get("name") || "").trim();
+        const nipp = String(values.get("nipp") || "").trim();
+        const role = String(values.get("role") || "");
+        const managerId = String(values.get("manager") || "");
+        const certStatus = String(values.get("certStatus") || "");
+        if (!name || !/^\d+$/.test(nipp) || state.people.some(function (person) { return person.nipp === nipp; })) {
+          notify("Nama dan NIPP unik yang valid wajib diisi.", "error");
+          return;
+        }
+        if (!getByNipp(managerId)) {
+          notify("Pilih atasan yang valid untuk pekerja baru.", "error");
+          return;
+        }
+        const person = { nipp: nipp, name: name, role: role, managerId: managerId, certStatus: certStatus, photo: "" };
+        state.people.push(person);
+        selectedPersonId = person.nipp;
+        if (isKaur(person)) selectedKaurId = person.nipp;
+        $("#add-dialog").close();
+        form.reset();
+        updateAddManagerOptions();
+        renderAll();
+        saveState("Pekerja baru berhasil ditambahkan.");
+      }
+
+      state = readState();
+      adminAccess = readAdminAccess();
+      $("#new-role").addEventListener("change", updateAddManagerOptions);
+      updateAddManagerOptions();
+
+      document.addEventListener("pointerdown", function (event) {
+        if (adminAccess || !window.ResorAuth.isAuthenticated()) return;
+        const pointTarget = document.elementFromPoint(event.clientX, event.clientY);
+        const target = event.target instanceof Element ? event.target : pointTarget;
+        const modeToggle = (target instanceof Element && target.closest("[data-mode-toggle]")) ||
+          (pointTarget instanceof Element && pointTarget.closest("[data-mode-toggle]"));
+        if (modeToggle && modeToggle.disabled) {
+          notify("Mode edit dan perubahan data hanya tersedia untuk sesi KUPT NIPP 50330.", "warning");
+        }
+      }, true);
+
+      $$("[data-mode-toggle]").forEach(function (button) {
+        button.addEventListener("click", function () {
+          if (!requireAdminAccess()) return;
+          mode = mode === "view" ? "edit" : "view";
+          sheetOpen = false;
+          renderAll();
+        });
+      });
+      $$("[data-save-all]").forEach(function (button) {
+        button.addEventListener("click", function () {
+          if (requireAdminAccess()) saveState("Struktur organisasi berhasil diperbarui.");
+        });
+      });
+      $$("[data-add-person]").forEach(function (button) {
+        button.addEventListener("click", function () {
+          if (!requireAdminAccess()) return;
+          updateAddManagerOptions();
+          $("#add-dialog").showModal();
+        });
+      });
+      $$("[data-view-tab]").forEach(function (button) {
+        button.addEventListener("click", function () {
+          mobileView = button.dataset.viewTab;
+          renderAll();
+        });
+      });
+      $$("[data-close-sheet]").forEach(function (button) {
+        button.addEventListener("click", function () {
+          sheetOpen = false;
+          renderAll();
+        });
+      });
+      $("#sheet-backdrop").addEventListener("click", function () {
+        sheetOpen = false;
+        renderAll();
+      });
+      $$("[data-close-add]").forEach(function (button) {
+        button.addEventListener("click", function () { $("#add-dialog").close(); });
+      });
+      $("#add-person-form").addEventListener("submit", addPerson);
+      $("#photo-input").addEventListener("change", function (event) {
+        if (!requireAdminAccess()) return;
+        const file = event.target.files && event.target.files[0];
+        event.target.value = "";
+        if (!file) return;
+        if (!["image/jpeg", "image/png"].includes(file.type)) {
+          notify("Format foto harus JPG atau PNG.", "error");
+          return;
+        }
+        if (file.size > 2 * 1024 * 1024) {
+          notify("Ukuran foto melebihi batas maksimal 2 MB.", "error");
+          return;
+        }
+        const person = getByNipp(photoPersonId);
+        if (!person) {
+          notify("Pilih pekerja sebelum mengganti foto.", "error");
+          return;
+        }
+        const reader = new FileReader();
+        reader.onerror = function () { notify("Foto tidak dapat dibaca. Coba pilih file lain.", "error"); };
+        reader.onload = function () {
+          const result = String(reader.result || "");
+          if (!result.startsWith("data:image/")) {
+            notify("File tidak menghasilkan pratinjau gambar yang valid.", "error");
+            return;
+          }
+          person.photo = result;
+          renderAll();
+          saveState("Foto " + person.name + " berhasil diperbarui.");
+        };
+        reader.readAsDataURL(file);
+      });
+      document.addEventListener("click", function (event) {
+        const removePhotoButton = event.target.closest("[data-remove-photo]");
+        if (removePhotoButton) {
+          if (!requireAdminAccess()) return;
+          const person = getByNipp(removePhotoButton.dataset.removePhoto);
+          if (!person) return;
+          person.photo = "";
+          renderAll();
+          saveState("Foto " + person.name + " dihapus. Avatar inisial ditampilkan.");
+          return;
+        }
+        const saveButton = event.target.closest("[data-save-placement]");
+        if (saveButton) {
+          if (!requireAdminAccess()) return;
+          savePlacement(saveButton.closest("[data-editor-container]"));
+        }
+      });
+
+      $("#add-dialog").addEventListener("click", function (event) {
+        if (event.target === $("#add-dialog")) $("#add-dialog").close();
+      });
+
+      renderAll();
+      if (loadWarning) notify(loadWarning, "error");
+    }());
+  </script>
+  <script>
+    (function () {
+      var toggle = document.getElementById("workers-more-toggle");
+      var menu = document.getElementById("workers-more-menu");
+      if (!toggle || !menu) return;
+      function setOpen(open) {
+        if (open) window.dispatchEvent(new CustomEvent("resor-more-open"));
+        menu.classList.toggle("hidden", !open);
+        toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      }
+      toggle.addEventListener("click", function () {
+        setOpen(toggle.getAttribute("aria-expanded") !== "true");
+      });
+      document.addEventListener("click", function (event) {
+        if (!menu.contains(event.target) && !toggle.contains(event.target)) setOpen(false);
+      });
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") setOpen(false);
+      });
+      window.addEventListener("resor-sidebar-open", function () { setOpen(false); });
+    }());
+  </script>
+  <script src="assets/js/apps-script-api.js"></script>
+  <script src="assets/js/work-status.js"></script>
+  <script src="assets/sync-queue.js"></script>
+  <script src="assets/js/sync-queue-ui.js"></script>
+</body>
+</html>

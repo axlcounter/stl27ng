@@ -1,0 +1,1835 @@
+<!DOCTYPE html>
+<html lang="id" data-auth-required>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="assets/js/notifications.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/settings.js"></script>
+  <title>Ringkasan Operasional — Resor STL 2.7 Nagreg</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'kai-orange': '#F16622',
+            'on-kai-orange': '#111827',
+            'success': '#059669',
+            'on-success': '#1C1C1C',
+            'success-dot': '#10B981',
+            'success-container': '#D1FAE5',
+            'on-success-container': '#065F46',
+            'warning': '#B45309',
+            'on-warning': '#FFFFFF',
+            'warning-dot': '#F59E0B',
+            'warning-container': '#FEF3C7',
+            'on-warning-container': '#78350F',
+            'info': '#163C6B',
+            'on-info': '#FFFFFF',
+            'info-container': '#DBEAFE',
+            'on-info-container': '#1E3A8A',
+            'light-primary': '#163C6B',
+            'light-on-primary': '#FFFFFF',
+            'light-primary-container': '#2D2A70',
+            'light-on-primary-container': '#E0E7FF',
+            'light-secondary': '#C2410C',
+            'light-on-secondary': '#FFFFFF',
+            'light-secondary-container': '#FFEDD5',
+            'light-on-secondary-container': '#9A3412',
+            'light-error': '#DC2626',
+            'light-on-error': '#FFFFFF',
+            'light-error-container': '#FEE2E2',
+            'light-on-error-container': '#991B1B',
+            'light-surface': '#F4F6F9',
+            'light-surface-container-lowest': '#FFFFFF',
+            'light-surface-container-low': '#F8FAFC',
+            'light-surface-container': '#F1F5F9',
+            'light-surface-container-high': '#E2E8F0',
+            'light-surface-container-highest': '#CBD5E1',
+            'light-on-surface': '#0F172A',
+            'light-on-surface-variant': '#475569',
+            'light-outline-variant': '#E2E8F0',
+            'light-inverse-surface': '#0F294A',
+          },
+          borderRadius: {
+            'sm': '4px',
+            'DEFAULT': '8px',
+            'md': '12px',
+            'lg': '16px',
+            'full': '9999px',
+          },
+          fontFamily: {
+            'display': ['"Red Hat Text"', 'sans-serif'],
+            'headline': ['"Red Hat Text"', 'sans-serif'],
+            'title': ['"Instrument Sans"', 'sans-serif'],
+            'body': ['"Instrument Sans"', 'sans-serif'],
+            'label': ['"Instrument Sans"', 'sans-serif'],
+            'mono': ['"Spline Sans Mono"', 'monospace'],
+          },
+          fontSize: {
+            'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '600' }],
+            'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+            'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+            'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+            'title-md': ['15px', { lineHeight: '22px', fontWeight: '600' }],
+            'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+            'body-sm': ['12px', { lineHeight: '18px', fontWeight: '400' }],
+            'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+            'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+            'mono-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <!-- ==================== DESKTOP LAYOUT (tampil di >= lg) ==================== -->
+  <div class="hidden lg:flex min-h-screen bg-light-surface">
+
+    <!-- Left Sidebar Navigation -->
+    <aside data-app-sidebar data-desktop-sidebar class="hidden lg:flex w-60 shrink-0 bg-light-primary text-light-on-primary flex-col justify-between sticky top-0 h-screen">
+      <div class="flex flex-col gap-5 p-5">
+        <div class="flex flex-col gap-3">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded bg-light-on-primary/15 flex items-center justify-center text-light-on-primary shrink-0">
+              <span class="material-symbols-outlined text-[20px]">train</span>
+            </div>
+            <div class="min-w-0">
+              <p class="font-headline text-title-md text-light-on-primary truncate">Resor STL 2.7</p>
+              <p class="font-mono text-mono-sm text-light-on-primary-container truncate">Nagreg • DAOP 2</p>
+            </div>
+          </div>
+          <div class="h-0.5 w-full bg-kai-orange rounded-full"></div>
+        </div>
+
+        <nav data-app-navigation aria-label="Navigasi utama" class="flex flex-col gap-1">
+          <a href="dashboard.html" class="flex items-center gap-3 px-3 py-2.5 rounded bg-light-surface-container-lowest text-light-primary font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px] text-kai-orange" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+            <span>Ringkasan</span>
+          </a>
+          <a href="work-order.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-primary/85 hover:bg-light-on-primary/10 font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-[20px]">assignment</span>
+            <span>Work Order</span>
+          </a>
+          <a href="aset-overhaul.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-primary/85 hover:bg-light-on-primary/10 font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-[20px]">precision_manufacturing</span>
+            <span>Aset &amp; Overhaul</span>
+          </a>
+          <a href="data-gangguan.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-primary/85 hover:bg-light-on-primary/10 font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-[20px]">warning</span>
+            <span>Data Gangguan</span>
+          </a>
+          <a href="ibpr.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-primary/85 hover:bg-light-on-primary/10 font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-[20px]">health_and_safety</span>
+            <span>Temuan IBPR</span>
+          </a>
+          <a href="peta-wilayah.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-primary/85 hover:bg-light-on-primary/10 font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-[20px]">alt_route</span>
+            <span>Peta Wilayah</span>
+          </a>
+          <a href="daftar-pekerja.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-primary/85 hover:bg-light-on-primary/10 font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-[20px]">group</span>
+            <span>Daftar Pekerja</span>
+          </a>
+        </nav>
+      </div>
+
+      <div data-sidebar-profile class="p-4 flex flex-col gap-2"></div>
+    </aside>
+
+    <!-- Main Content Desktop -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- Header -->
+      <header class="bg-light-surface-container-lowest border-b border-light-outline-variant px-6 py-4 flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h1 class="font-headline text-headline-lg text-light-primary">Ringkasan Operasional</h1>
+          <p class="font-body text-body-sm text-light-on-surface-variant">Perawatan Sinyal &amp; Telekomunikasi • Tahun <span data-dashboard-year-label>2027</span></p>
+        </div>
+        <div class="flex flex-wrap items-center justify-end gap-3">
+          <label for="dashboard-year-desktop" class="inline-flex items-center gap-2 font-label text-label-sm text-light-on-surface-variant">Tahun
+            <select id="dashboard-year-desktop" data-dashboard-year-select class="min-w-[92px] rounded border border-light-outline-variant bg-white pl-3 pr-8 py-1 font-mono text-mono-sm text-light-on-surface">
+              <option value="2027" selected>2027</option>
+              <option value="2026">2026</option>
+            </select>
+          </label>
+          <span data-dashboard-source-chip class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">
+            <span data-dashboard-source-dot class="w-1.5 h-1.5 rounded-full bg-light-on-surface-variant"></span>
+            <span data-dashboard-source-label>Memuat</span>
+          </span>
+        </div>
+      </header>
+
+      <!-- Dashboard Body Desktop -->
+      <main class="flex-1 p-6 flex flex-col gap-5 max-w-[1440px] w-full mx-auto">
+
+        <!-- Row 1: 4 KPI Summary Cards -->
+        <section class="grid grid-cols-4 gap-4 items-stretch">
+          <div id="dashboard-wo-kpi-desktop" class="col-span-2 min-w-0 grid grid-cols-2 gap-4 items-stretch">
+            <a data-dashboard-kpi-link="work-order" href="work-order.html?year=2026" class="block h-full min-w-0 rounded-md transition-shadow hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+              <article class="min-w-0 h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col">
+                <div class="h-1 w-full bg-light-primary"></div>
+                <div class="p-4 flex-1 flex flex-col justify-between gap-2.5">
+                  <header class="flex items-center justify-between gap-2">
+                    <span class="min-w-0 font-label text-label-lg text-light-on-surface-variant">Total WO Berjalan <span data-dashboard-year-label>2026</span></span>
+                    <span class="material-symbols-outlined text-[20px] text-light-primary">assignment</span>
+                  </header>
+                  <span data-total-wo class="font-display text-display-lg text-light-on-surface tabular-nums">—</span>
+                  <p class="min-w-0 break-words font-body text-body-sm text-light-on-surface-variant tabular-nums">Aset master <span data-annual-assets>0</span> · A94 <span data-annual-a94>0</span> · A95 <span data-annual-a95>0</span> · Gabungan <span data-annual-combined>0</span></p>
+                </div>
+              </article>
+            </a>
+
+            <a data-dashboard-kpi-link="work-order-summary" href="work-order.html?year=2026#ringkasan" class="block h-full min-w-0 rounded-md transition-shadow hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+              <article class="min-w-0 h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col">
+                <div class="h-1 w-full bg-kai-orange"></div>
+                <div class="p-4 flex-1 flex flex-col justify-between gap-2.5">
+                  <header class="flex items-center justify-between gap-2">
+                    <span class="min-w-0 font-label text-label-lg text-light-on-surface-variant">Realisasi WO <span data-dashboard-year-label>2026</span></span>
+                    <span class="material-symbols-outlined text-[20px] text-success">task_alt</span>
+                  </header>
+                  <div class="flex flex-wrap items-baseline justify-between gap-1.5">
+                    <span data-realization-percent class="font-display text-display-lg text-light-on-surface tabular-nums">0.0%</span>
+                    <span data-realization-status class="shrink-0 px-2 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">Memuat</span>
+                  </div>
+                  <p class="min-w-0 break-words font-body text-body-sm text-light-on-surface-variant tabular-nums">Kumulatif tahun <span data-realization-period>2026</span> · <span data-realization-count>0</span> dari <span data-realization-target>3.791</span> target</p>
+                </div>
+              </article>
+            </a>
+          </div>
+
+          <a data-dashboard-kpi-link="incidents" href="data-gangguan.html?year=2026" class="block h-full min-w-0 rounded-md transition-shadow hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+            <article class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col">
+              <div class="h-1 w-full bg-kai-orange"></div>
+              <div class="p-4 flex-1 flex flex-col justify-between gap-2.5">
+                <header class="flex items-center justify-between">
+                  <span class="font-label text-label-lg text-light-on-surface-variant">Gangguan <span data-dashboard-year-label>2026</span></span>
+                  <span class="material-symbols-outlined text-[20px] text-light-error">error_outline</span>
+                </header>
+                <div class="flex items-baseline justify-between">
+                  <span data-incident-total class="font-display text-display-lg text-light-on-surface tabular-nums">0</span>
+                  <span data-incident-reported="long" class="px-2 py-0.5 rounded-full bg-light-error-container text-light-on-error-container font-label text-label-sm tabular-nums">0 Terlapor OP</span>
+                </div>
+                <p data-incident-duration class="font-body text-body-sm text-light-on-surface-variant tabular-nums">Rata-rata 0 mnt</p>
+              </div>
+            </article>
+          </a>
+
+          <a data-dashboard-kpi-link="workers" href="daftar-pekerja.html" class="block h-full min-w-0 rounded-md transition-shadow hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+            <article class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col">
+              <div class="h-1 w-full bg-light-primary"></div>
+              <div class="p-4 flex-1 flex flex-col justify-between gap-2.5">
+                <header class="flex items-center justify-between">
+                  <span class="font-label text-label-lg text-light-on-surface-variant">Total Pekerja</span>
+                  <span class="material-symbols-outlined text-[20px] text-light-primary">badge</span>
+                </header>
+                <div class="flex items-center justify-between">
+                  <span class="font-display text-display-lg text-light-on-surface tabular-nums">8 <span class="font-title text-title-md text-light-on-surface-variant font-medium">Orang</span></span>
+                  <span class="px-2 py-0.5 rounded-full bg-info-container text-on-info-container font-label text-label-sm">Sertifikasi DJKA</span>
+                </div>
+                <p class="font-body text-body-sm text-light-on-surface-variant tabular-nums">Data master SDM • 1 KUPT • 2 Kaur • 6 PNC</p>
+              </div>
+            </article>
+          </a>
+        </section>
+
+        <!-- Row 2: Horizontal Station Corridor -->
+        <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5 flex flex-col gap-4">
+          <header class="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <h2 class="font-headline text-headline-md text-light-primary">Pelacak Koridor Stasiun</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Lintas Cicalengka — Karangsari • Kondisi sinyal dan telekomunikasi</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-3 text-body-sm text-light-on-surface-variant">
+              <label class="inline-flex items-center gap-2 font-label text-label-sm">Tanggal aktif
+                <input data-corridor-date type="date" aria-label="Tanggal aktif status koridor" class="rounded border border-light-outline-variant bg-white px-2 py-1 font-mono text-mono-sm">
+              </label>
+              <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-success-dot"></span>Normal</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-warning-dot"></span>Pemeliharaan</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-light-error"></span>Perbaikan</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-warning-dot"></span>Pengawasan Mitra Kerja / Perbaikan (A94)</span>
+            </div>
+          </header>
+          <p data-corridor-summary role="status" aria-live="polite" class="font-body text-[11px] text-light-on-surface-variant"></p>
+          <div class="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-6 gap-2">
+            <p class="rounded bg-light-error-container px-2.5 py-1.5 font-label text-[11px] text-light-on-error-container">Gangguan OPEN <strong data-corridor-open-repair>0</strong></p>
+            <p class="rounded bg-warning-container px-2.5 py-1.5 font-label text-[11px] text-on-warning-container">Dalam Pantauan <strong data-corridor-monitoring>0</strong></p>
+            <p class="rounded bg-warning-container px-2.5 py-1.5 font-label text-[11px] text-on-warning-container">Pemeliharaan OPEN <strong data-corridor-open-maintenance>0</strong></p>
+            <p class="rounded bg-success-container px-2.5 py-1.5 font-label text-[11px] text-on-success-container">CLOSE <strong data-corridor-closed>0</strong></p>
+            <p class="rounded bg-warning-container px-2.5 py-1.5 font-label text-[11px] text-on-warning-container">Pengawasan Mitra Kerja / Perbaikan (A94) <strong data-corridor-a94>0</strong></p>
+            <p class="rounded bg-light-surface-container px-2.5 py-1.5 font-label text-[11px] text-light-on-surface-variant">Pemeriksa Hasil Perawatan (A95) <strong data-corridor-a95>0</strong></p>
+          </div>
+
+          <div class="relative pt-2 pb-1">
+            <div class="relative grid grid-cols-5 gap-3">
+              <div class="absolute top-3.5 left-[10%] right-[10%] h-0.5 bg-light-primary z-0"></div>
+              <a href="work-order.html?year=2026&station=CCL" data-corridor-station="ccl" aria-label="Cicalengka, Normal. Buka Work Order." class="relative z-10 min-w-0 flex flex-col items-center text-center gap-2 rounded px-1 py-1 text-light-on-surface no-underline transition-colors hover:bg-light-surface-container/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+                <div data-corridor-indicator="large" class="w-7 h-7 rounded-full bg-success-container border-2 border-success-dot flex items-center justify-center"><span data-corridor-dot class="w-2.5 h-2.5 rounded-full bg-success-dot"></span></div>
+                <div class="flex flex-col items-center gap-1">
+                  <span class="font-title text-title-md">Cicalengka</span>
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">CCL • KM 182+271</span>
+                  <span data-corridor-status class="px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Normal</span>
+                  <span data-open-incidents class="hidden text-[10px] text-light-error"></span>
+                </div>
+              </a>
+              <a href="work-order.html?year=2026&station=NG" data-corridor-station="ng" aria-label="Nagreg, Normal. Buka Work Order." class="relative z-10 min-w-0 flex flex-col items-center text-center gap-2 rounded px-1 py-1 text-light-on-surface no-underline transition-colors hover:bg-light-surface-container/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+                <div data-corridor-indicator="large" class="w-7 h-7 rounded-full bg-success-container border-2 border-success-dot flex items-center justify-center"><span data-corridor-dot class="w-2.5 h-2.5 rounded-full bg-success-dot"></span></div>
+                <div class="flex flex-col items-center gap-1">
+                  <span class="font-title text-title-md">Nagreg</span>
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">NG • KM 190+756</span>
+                  <span data-corridor-status class="px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Normal</span>
+                  <span data-open-incidents class="hidden text-[10px] text-light-error"></span>
+                </div>
+              </a>
+              <a href="work-order.html?year=2026&station=LBJ" data-corridor-station="lbj" aria-label="Lebakjero, Normal. Buka Work Order." class="relative z-10 min-w-0 flex flex-col items-center text-center gap-2 rounded px-1 py-1 text-light-on-surface no-underline transition-colors hover:bg-light-surface-container/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+                <div data-corridor-indicator="large" class="w-7 h-7 rounded-full bg-success-container border-2 border-success-dot flex items-center justify-center"><span data-corridor-dot class="w-2.5 h-2.5 rounded-full bg-success-dot"></span></div>
+                <div class="flex flex-col items-center gap-1">
+                  <span class="font-title text-title-md">Lebakjero</span>
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">LBJ • KM 196+560</span>
+                  <span data-corridor-status class="px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Normal</span>
+                  <span data-open-incidents class="hidden text-[10px] text-light-error"></span>
+                </div>
+              </a>
+              <a href="work-order.html?year=2026&station=LL" data-corridor-station="ll" aria-label="Leles, Normal. Buka Work Order." class="relative z-10 min-w-0 flex flex-col items-center text-center gap-2 rounded px-1 py-1 text-light-on-surface no-underline transition-colors hover:bg-light-surface-container/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+                <div data-corridor-indicator="large" class="w-7 h-7 rounded-full bg-success-container border-2 border-success-dot flex items-center justify-center"><span data-corridor-dot class="w-2.5 h-2.5 rounded-full bg-success-dot"></span></div>
+                <div class="flex flex-col items-center gap-1">
+                  <span class="font-title text-title-md">Leles</span>
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">LL • KM 202+960</span>
+                  <span data-corridor-status class="px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Normal</span>
+                  <span data-open-incidents class="hidden text-[10px] text-light-error"></span>
+                </div>
+              </a>
+              <a href="work-order.html?year=2026&station=KRAI" data-corridor-station="krai" aria-label="Karangsari, Normal. Buka Work Order." class="relative z-10 min-w-0 flex flex-col items-center text-center gap-2 rounded px-1 py-1 text-light-on-surface no-underline transition-colors hover:bg-light-surface-container/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+                <div data-corridor-indicator="large" class="w-7 h-7 rounded-full bg-success-container border-2 border-success-dot flex items-center justify-center"><span data-corridor-dot class="w-2.5 h-2.5 rounded-full bg-success-dot"></span></div>
+                <div class="flex flex-col items-center gap-1">
+                  <span class="font-title text-title-md">Karangsari</span>
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">KRAI • KM 207+472</span>
+                  <span data-corridor-status class="px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Normal</span>
+                  <span data-open-incidents class="hidden text-[10px] text-light-error"></span>
+                </div>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <!-- Row 3: 2 Side-by-Side Chart Cards -->
+        <section class="grid grid-cols-2 gap-5 items-stretch">
+          <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5 flex flex-col justify-between gap-4">
+            <header class="flex items-start justify-between gap-3">
+              <div>
+                <h2 class="font-headline text-headline-md text-light-primary">Rekap WO per Bulan <span data-dashboard-year-label>2026</span></h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Jumlah harian dihitung ulang per bulan <span data-dashboard-year-label>2026</span></p>
+                <p data-wo-sync-status role="status" class="mt-1 font-body text-[11px] text-light-on-surface-variant">Memuat rekap WO…</p>
+              </div>
+              <div class="flex items-center gap-4 text-label-sm text-light-on-surface-variant">
+                <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-light-primary"></span>WO</span>
+              </div>
+            </header>
+            <div class="flex gap-2.5 items-end pt-1">
+              <div data-wo-axis="desktop" class="flex flex-col justify-between h-44 pb-6 font-mono text-mono-sm text-light-on-surface-variant tabular-nums text-right pr-1">
+                <span>—</span><span>—</span><span>—</span><span>—</span><span>0</span>
+              </div>
+              <div class="flex-1 relative h-44 flex flex-col justify-end">
+                <div class="absolute inset-x-0 top-0 bottom-6 flex flex-col justify-between pointer-events-none">
+                  <div class="border-b border-light-outline-variant"></div><div class="border-b border-light-outline-variant"></div><div class="border-b border-light-outline-variant"></div><div class="border-b border-light-outline-variant"></div><div class="border-b border-light-outline-variant"></div>
+                </div>
+                <div id="wo-chart-desktop" class="relative z-10 grid grid-cols-12 gap-1.5 h-full items-end"></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5 flex flex-col justify-between gap-4">
+            <header class="flex items-start justify-between gap-3">
+              <div>
+                <h2 class="font-headline text-headline-md text-light-primary">Data Gangguan 2026</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Klasifikasi kejadian Jan – Des 2026</p>
+              </div>
+              <div class="flex items-center gap-4 text-label-sm text-light-on-surface-variant">
+                <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-warning-dot"></span>Controllable</span>
+                <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-light-error"></span>Uncontrollable</span>
+              </div>
+            </header>
+            <div class="flex gap-2.5 items-end pt-1">
+              <div class="flex flex-col justify-between h-44 pb-6 font-mono text-mono-sm text-light-on-surface-variant tabular-nums text-right pr-1">
+                <span>8</span><span>6</span><span>4</span><span>2</span><span>0</span>
+              </div>
+              <div class="flex-1 relative h-44 flex flex-col justify-end">
+                <div class="absolute inset-x-0 top-0 bottom-6 flex flex-col justify-between pointer-events-none">
+                  <div class="border-b border-light-outline-variant"></div><div class="border-b border-light-outline-variant"></div><div class="border-b border-light-outline-variant"></div><div class="border-b border-light-outline-variant"></div><div class="border-b border-light-outline-variant"></div>
+                </div>
+                <div class="relative z-10 grid grid-cols-12 gap-1.5 h-full items-end">
+                  <div class="flex flex-col items-center gap-1.5 h-full justify-end"><div class="flex items-end gap-0.5 h-36"><div class="w-2 rounded-t-sm bg-warning-dot" style="height:37.5%"></div><div class="w-2 rounded-t-sm bg-light-error" style="height:25%"></div></div><span class="font-label text-label-sm text-light-on-surface-variant">Jan</span></div>
+                  <div class="flex flex-col items-center gap-1.5 h-full justify-end"><div class="flex items-end gap-0.5 h-36"><div class="w-2 rounded-t-sm bg-warning-dot" style="height:25%"></div><div class="w-2 rounded-t-sm bg-light-error" style="height:12.5%"></div></div><span class="font-label text-label-sm text-light-on-surface-variant">Feb</span></div>
+                  <div class="flex flex-col items-center gap-1.5 h-full justify-end"><div class="flex items-end gap-0.5 h-36"><div class="w-2 rounded-t-sm bg-warning-dot" style="height:50%"></div><div class="w-2 rounded-t-sm bg-light-error" style="height:25%"></div></div><span class="font-label text-label-sm text-light-on-surface-variant">Mar</span></div>
+                  <div class="flex flex-col items-center gap-1.5 h-full justify-end"><div class="flex items-end gap-0.5 h-36"><div class="w-2 rounded-t-sm bg-warning-dot" style="height:25%"></div><div class="w-2 rounded-t-sm bg-light-error" style="height:12.5%"></div></div><span class="font-label text-label-sm text-light-on-surface-variant">Apr</span></div>
+                  <div class="flex flex-col items-center gap-1.5 h-full justify-end"><div class="flex items-end gap-0.5 h-36"><div class="w-2 rounded-t-sm bg-warning-dot" style="height:12.5%"></div><div class="w-2 rounded-t-sm bg-light-error" style="height:0%"></div></div><span class="font-label text-label-sm text-light-on-surface-variant">Mei</span></div>
+                  <div class="flex flex-col items-center gap-1.5 h-full justify-end"><div class="flex items-end gap-0.5 h-36"><div class="w-2 rounded-t-sm bg-warning-dot" style="height:37.5%"></div><div class="w-2 rounded-t-sm bg-light-error" style="height:12.5%"></div></div><span class="font-label text-label-sm text-light-on-surface-variant">Jun</span></div>
+                  <div class="flex flex-col items-center gap-1.5 h-full justify-end"><div class="flex items-end gap-0.5 h-36"><div class="w-2 rounded-t-sm bg-warning-dot" style="height:25%"></div><div class="w-2 rounded-t-sm bg-light-error" style="height:12.5%"></div></div><span class="font-label text-label-sm text-light-on-surface-variant">Jul</span></div>
+                  <div class="flex flex-col items-center gap-1.5 h-full justify-end"><div class="flex items-end gap-0.5 h-36"><div class="w-2 rounded-t-sm bg-warning-dot" style="height:12.5%"></div><div class="w-2 rounded-t-sm bg-light-error" style="height:12.5%"></div></div><span class="font-label text-label-sm text-light-on-surface-variant">Agu</span></div>
+                  <div class="flex flex-col items-center gap-1.5 h-full justify-end"><div class="flex items-end gap-0.5 h-36"><div class="w-2 rounded-t-sm bg-warning-dot" style="height:25%"></div><div class="w-2 rounded-t-sm bg-light-error" style="height:0%"></div></div><span class="font-label text-label-sm text-light-on-surface-variant">Sep</span></div>
+                  <div class="flex flex-col items-center gap-1.5 h-full justify-end"><div class="flex items-end gap-0.5 h-36"><div class="w-2 rounded-t-sm bg-warning-dot" style="height:37.5%"></div><div class="w-2 rounded-t-sm bg-light-error" style="height:12.5%"></div></div><span class="font-label text-label-sm text-light-on-surface-variant">Okt</span></div>
+                  <div class="flex flex-col items-center gap-1.5 h-full justify-end"><div class="flex items-end gap-0.5 h-36"><div class="w-2 rounded-t-sm bg-warning-dot" style="height:25%"></div><div class="w-2 rounded-t-sm bg-light-error" style="height:12.5%"></div></div><span class="font-label text-label-sm text-light-on-surface-variant">Nov</span></div>
+                  <div class="flex flex-col items-center gap-1.5 h-full justify-end"><div class="flex items-end gap-0.5 h-36"><div class="w-2 rounded-t-sm bg-warning-dot" style="height:12.5%"></div><div class="w-2 rounded-t-sm bg-light-error" style="height:12.5%"></div></div><span class="font-label text-label-sm text-light-primary font-semibold">Des</span></div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- Row 4: Program & Realisasi Perawatan 2026 (14 items) -->
+        <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5 flex flex-col gap-4">
+          <header class="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <h2 class="font-headline text-headline-md text-light-primary">Program &amp; Realisasi Perawatan <span data-dashboard-year-label>2026</span></h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant">14 kategori fasilitas operasi sinyal dan telekomunikasi</p>
+            </div>
+            <div class="flex items-center gap-4 text-label-sm text-light-on-surface-variant">
+              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-light-primary"></span>Tercapai 100%</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-kai-orange"></span>Dalam Progres</span>
+            </div>
+          </header>
+
+          <div class="grid grid-cols-7 gap-3">
+            <div data-maintenance-category="wesel" class="p-3 rounded bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-2"><span class="font-label text-label-sm">Wesel 2 Mgg</span><div class="w-full h-1.5 rounded-full bg-light-surface-container-high"><div data-maintenance-progress role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" class="h-full bg-kai-orange rounded-full" style="width:0%"></div></div><div class="flex flex-wrap items-center justify-between gap-1"><span data-maintenance-value class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">—/696</span><span data-maintenance-status class="font-label text-label-sm text-light-on-surface-variant">Menunggu data</span></div></div>
+            <div data-maintenance-category="p_dalam" class="p-3 rounded bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-2"><span class="font-label text-label-sm">PDSM 1 Bln</span><div class="w-full h-1.5 rounded-full bg-light-surface-container-high"><div data-maintenance-progress role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" class="h-full bg-kai-orange rounded-full" style="width:0%"></div></div><div class="flex flex-wrap items-center justify-between gap-1"><span data-maintenance-value class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">—/204</span><span data-maintenance-status class="font-label text-label-sm text-light-on-surface-variant">Menunggu data</span></div></div>
+            <div data-maintenance-category="sinyal" class="p-3 rounded bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-2"><span class="font-label text-label-sm">Peraga Sinyal</span><div class="w-full h-1.5 rounded-full bg-light-surface-container-high"><div data-maintenance-progress role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" class="h-full bg-kai-orange rounded-full" style="width:0%"></div></div><div class="flex flex-wrap items-center justify-between gap-1"><span data-maintenance-value class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">—/588</span><span data-maintenance-status class="font-label text-label-sm text-light-on-surface-variant">Menunggu data</span></div></div>
+            <div data-maintenance-category="pintu" class="p-3 rounded bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-2"><span class="font-label text-label-sm">Pintu Perlintasan</span><div class="w-full h-1.5 rounded-full bg-light-surface-container-high"><div data-maintenance-progress role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" class="h-full bg-kai-orange rounded-full" style="width:0%"></div></div><div class="flex flex-wrap items-center justify-between gap-1"><span data-maintenance-value class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">—/96</span><span data-maintenance-status class="font-label text-label-sm text-light-on-surface-variant">Menunggu data</span></div></div>
+            <div data-maintenance-category="ws_3m" class="p-3 rounded bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-2"><span class="font-label text-label-sm">Waystation 3 Bln</span><div class="w-full h-1.5 rounded-full bg-light-surface-container-high"><div data-maintenance-progress role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" class="h-full bg-kai-orange rounded-full" style="width:0%"></div></div><div class="flex flex-wrap items-center justify-between gap-1"><span data-maintenance-value class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">—/20</span><span data-maintenance-status class="font-label text-label-sm text-light-on-surface-variant">Menunggu data</span></div></div>
+            <div data-maintenance-category="ptds" class="p-3 rounded bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-2"><span class="font-label text-label-sm">Telkom Sta</span><div class="w-full h-1.5 rounded-full bg-light-surface-container-high"><div data-maintenance-progress role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" class="h-full bg-kai-orange rounded-full" style="width:0%"></div></div><div class="flex flex-wrap items-center justify-between gap-1"><span data-maintenance-value class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">—/456</span><span data-maintenance-status class="font-label text-label-sm text-light-on-surface-variant">Menunggu data</span></div></div>
+            <div data-maintenance-category="optik" class="p-3 rounded bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-2"><span class="font-label text-label-sm">Fiber Optik</span><div class="w-full h-1.5 rounded-full bg-light-surface-container-high"><div data-maintenance-progress role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" class="h-full bg-kai-orange rounded-full" style="width:0%"></div></div><div class="flex flex-wrap items-center justify-between gap-1"><span data-maintenance-value class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">—/156</span><span data-maintenance-status class="font-label text-label-sm text-light-on-surface-variant">Menunggu data</span></div></div>
+            <div data-maintenance-category="deteksi_ka" class="p-3 rounded bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-2"><span class="font-label text-label-sm">Pendeteksi KA</span><div class="w-full h-1.5 rounded-full bg-light-surface-container-high"><div data-maintenance-progress role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" class="h-full bg-kai-orange rounded-full" style="width:0%"></div></div><div class="flex flex-wrap items-center justify-between gap-1"><span data-maintenance-value class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">—/492</span><span data-maintenance-status class="font-label text-label-sm text-light-on-surface-variant">Menunggu data</span></div></div>
+            <div data-maintenance-category="cd" class="p-3 rounded bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-2"><span class="font-label text-label-sm">Catu Daya</span><div class="w-full h-1.5 rounded-full bg-light-surface-container-high"><div data-maintenance-progress role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" class="h-full bg-kai-orange rounded-full" style="width:0%"></div></div><div class="flex flex-wrap items-center justify-between gap-1"><span data-maintenance-value class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">—/144</span><span data-maintenance-status class="font-label text-label-sm text-light-on-surface-variant">Menunggu data</span></div></div>
+            <div data-maintenance-category="sal_kawat" class="p-3 rounded bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-2"><span class="font-label text-label-sm">Saluran Kawat</span><div class="w-full h-1.5 rounded-full bg-light-surface-container-high"><div data-maintenance-progress role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" class="h-full bg-kai-orange rounded-full" style="width:0%"></div></div><div class="flex flex-wrap items-center justify-between gap-1"><span data-maintenance-value class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">—/540</span><span data-maintenance-status class="font-label text-label-sm text-light-on-surface-variant">Menunggu data</span></div></div>
+            <div data-maintenance-category="base_6m" class="p-3 rounded bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-2"><span class="font-label text-label-sm">Base Station</span><div class="w-full h-1.5 rounded-full bg-light-surface-container-high"><div data-maintenance-progress role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" class="h-full bg-kai-orange rounded-full" style="width:0%"></div></div><div class="flex flex-wrap items-center justify-between gap-1"><span data-maintenance-value class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">—/2</span><span data-maintenance-status class="font-label text-label-sm text-light-on-surface-variant">Menunggu data</span></div></div>
+            <div data-maintenance-category="t_jpl" class="p-3 rounded bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-2"><span class="font-label text-label-sm">Telkom JPL</span><div class="w-full h-1.5 rounded-full bg-light-surface-container-high"><div data-maintenance-progress role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" class="h-full bg-kai-orange rounded-full" style="width:0%"></div></div><div class="flex flex-wrap items-center justify-between gap-1"><span data-maintenance-value class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">—/156</span><span data-maintenance-status class="font-label text-label-sm text-light-on-surface-variant">Menunggu data</span></div></div>
+            <div data-maintenance-category="ws_1y" class="p-3 rounded bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-2"><span class="font-label text-label-sm">Waystation 1 Thn</span><div class="w-full h-1.5 rounded-full bg-light-surface-container-high"><div data-maintenance-progress role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" class="h-full bg-kai-orange rounded-full" style="width:0%"></div></div><div class="flex flex-wrap items-center justify-between gap-1"><span data-maintenance-value class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">—/5</span><span data-maintenance-status class="font-label text-label-sm text-light-on-surface-variant">Menunggu data</span></div></div>
+            <div data-maintenance-category="neg_cek" class="p-3 rounded bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-2"><span class="font-label text-label-sm">Negative Check</span><div class="w-full h-1.5 rounded-full bg-light-surface-container-high"><div data-maintenance-progress role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" class="h-full bg-kai-orange rounded-full" style="width:0%"></div></div><div class="flex flex-wrap items-center justify-between gap-1"><span data-maintenance-value class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">—/48</span><span data-maintenance-status class="font-label text-label-sm text-light-on-surface-variant">Menunggu data</span></div></div>
+          </div>
+        </section>
+
+      </main>
+
+      <!-- Global Signature Footer Desktop -->
+      <footer class="w-full py-3.5 px-6 text-center bg-light-surface border-t border-light-outline-variant/60 mt-auto">
+        <p class="font-mono text-[12px] text-light-on-surface-variant tracking-wide">
+          Dashboard KUPT SINTELIS DAOP 2 BANDUNG &bull; Developed by <span class="font-semibold text-light-primary">JA69837</span>
+        </p>
+      </footer>
+
+    </div>
+  </div>
+
+  <!-- ==================== MOBILE LAYOUT (tampil di < lg) ==================== -->
+  <div class="lg:hidden min-h-screen flex flex-col bg-light-surface max-w-[430px] mx-auto relative">
+
+    <!-- Top App Bar Mobile -->
+    <header data-sidebar-mobile-header class="sticky top-0 z-30 flex items-center gap-2 border-b border-light-on-primary/15 bg-light-primary px-3 py-2.5 text-light-on-primary">
+      <div class="flex min-w-0 flex-1 items-center gap-2">
+        <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded bg-light-on-primary/15 text-light-on-primary">
+          <span class="material-symbols-outlined text-[19px]" aria-hidden="true">train</span>
+        </div>
+        <div class="min-w-0">
+          <h1 class="truncate font-headline text-title-sm text-light-on-primary">Resor STL 2.7</h1>
+          <p class="truncate font-body text-body-sm text-light-on-primary-container">Ringkasan</p>
+        </div>
+      </div>
+      <span data-dashboard-year-label class="shrink-0 rounded bg-light-on-primary/10 px-2 py-1 font-mono text-mono-sm text-light-on-primary">2026</span>
+    </header>
+
+    <!-- Scrollable Main Content Mobile -->
+    <main class="flex-1 px-4 pt-4 pb-24 flex flex-col gap-4">
+
+      <!-- 2x2 KPI Grid -->
+      <section class="grid grid-cols-2 gap-3 items-stretch">
+        <div id="dashboard-wo-kpi-mobile" class="col-span-2 min-w-0 grid grid-cols-2 gap-3 items-stretch">
+          <a data-dashboard-kpi-link="work-order" href="work-order.html?year=2026" class="block h-full min-w-0 rounded-md transition-shadow hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+            <article class="min-w-0 h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-3.5 flex flex-col justify-between gap-2">
+              <span class="min-w-0 font-label text-label-sm text-light-on-surface-variant">WO Berjalan <span data-dashboard-year-label>2026</span></span>
+              <span data-total-wo class="font-display text-display-lg-mobile tabular-nums">—</span>
+              <span class="min-w-0 break-words font-body text-body-sm text-light-on-surface-variant tabular-nums">Aset master <span data-annual-assets>0</span> · A94 <span data-annual-a94>0</span> · A95 <span data-annual-a95>0</span> · Gabungan <span data-annual-combined>0</span></span>
+            </article>
+          </a>
+          <a data-dashboard-kpi-link="work-order-summary" href="work-order.html?year=2026#ringkasan" class="block h-full min-w-0 rounded-md transition-shadow hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+            <article class="min-w-0 h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-3.5 flex flex-col justify-between gap-2">
+              <span class="min-w-0 font-label text-label-sm text-light-on-surface-variant">Realisasi WO <span data-dashboard-year-label>2026</span></span>
+              <div class="flex flex-wrap items-center justify-between gap-1.5">
+                <span data-realization-percent class="font-display text-display-lg-mobile tabular-nums">0.0%</span>
+                <span data-realization-status class="shrink-0 px-2 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">Memuat</span>
+              </div>
+              <span class="min-w-0 break-words font-body text-body-sm text-light-on-surface-variant tabular-nums">Kumulatif tahun <span data-realization-period>2026</span> · <span data-realization-count>0</span> dari <span data-realization-target>3.791</span> target</span>
+            </article>
+          </a>
+        </div>
+        <a data-dashboard-kpi-link="incidents" href="data-gangguan.html?year=2026" class="block h-full min-w-0 rounded-md transition-shadow hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+          <article class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-3.5 flex flex-col justify-between gap-2">
+            <span class="font-label text-label-sm text-light-on-surface-variant">Gangguan <span data-dashboard-year-label>2026</span></span>
+            <div class="flex items-center justify-between gap-1.5">
+              <span data-incident-total class="font-display text-display-lg-mobile tabular-nums">0</span>
+              <span data-incident-reported="short" class="px-2 py-0.5 rounded-full bg-light-error-container text-light-on-error-container font-label text-label-sm tabular-nums">0 OP</span>
+            </div>
+            <span data-incident-duration class="font-body text-body-sm text-light-on-surface-variant tabular-nums">Rata-rata 0 mnt</span>
+          </article>
+        </a>
+        <a data-dashboard-kpi-link="workers" href="daftar-pekerja.html" class="block h-full min-w-0 rounded-md transition-shadow hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+          <article class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-3.5 flex flex-col justify-between gap-2">
+            <span class="font-label text-label-sm text-light-on-surface-variant">Pekerja</span>
+            <span class="font-display text-display-lg-mobile tabular-nums">8 <span class="font-title text-title-md text-light-on-surface-variant">Orang</span></span>
+            <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums">Data master SDM • 1 KUPT • 2 Kaur • 6 PNC</span>
+          </article>
+        </a>
+      </section>
+
+      <!-- Koridor Stasiun Scrollable -->
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-4 flex flex-col gap-3">
+        <header class="flex items-center justify-between">
+          <h2 class="font-headline text-title-md text-light-primary">Koridor Stasiun</h2>
+          <span class="font-mono text-mono-sm text-light-on-surface-variant">5 Stasiun</span>
+        </header>
+        <label class="flex items-center justify-between gap-2 font-label text-label-sm text-light-on-surface-variant">Tanggal aktif
+          <input data-corridor-date type="date" aria-label="Tanggal aktif status koridor" class="min-w-0 rounded border border-light-outline-variant bg-white px-2 py-1 font-mono text-mono-sm">
+        </label>
+        <p data-corridor-summary role="status" aria-live="polite" class="text-[10px] leading-4 text-light-on-surface-variant"></p>
+        <div class="grid grid-cols-2 gap-1.5">
+          <p class="rounded bg-light-error-container px-2 py-1 font-label text-[9px] leading-3 text-light-on-error-container">Gangguan OPEN <strong data-corridor-open-repair>0</strong></p>
+          <p class="rounded bg-warning-container px-2 py-1 font-label text-[9px] leading-3 text-on-warning-container">Dalam Pantauan <strong data-corridor-monitoring>0</strong></p>
+          <p class="rounded bg-warning-container px-2 py-1 font-label text-[9px] leading-3 text-on-warning-container">Pemeliharaan OPEN <strong data-corridor-open-maintenance>0</strong></p>
+          <p class="rounded bg-success-container px-2 py-1 font-label text-[9px] leading-3 text-on-success-container">CLOSE <strong data-corridor-closed>0</strong></p>
+          <p class="rounded bg-warning-container px-2 py-1 font-label text-[9px] leading-3 text-on-warning-container">Pengawasan Mitra Kerja / Perbaikan (A94) <strong data-corridor-a94>0</strong></p>
+          <p class="rounded bg-light-surface-container px-2 py-1 font-label text-[9px] leading-3 text-light-on-surface-variant">Pemeriksa Hasil Perawatan (A95) <strong data-corridor-a95>0</strong></p>
+        </div>
+        <div class="overflow-x-auto pb-1">
+          <div class="relative inline-flex items-center gap-3 min-w-max py-1">
+            <div class="absolute left-6 right-6 top-1/2 -translate-y-1/2 h-0.5 bg-light-primary z-0"></div>
+            <a href="work-order.html?year=2026&station=CCL" data-corridor-station="ccl" aria-label="Cicalengka (CCL), Normal. Buka Work Order." class="relative z-10 bg-white border border-light-outline-variant rounded-full px-3 py-1.5 flex items-center gap-2 text-light-on-surface no-underline transition-colors hover:bg-light-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"><span data-corridor-indicator="small" class="w-2.5 h-2.5 rounded-full bg-success-dot"></span><span class="font-mono text-mono-sm">CCL 182+271</span><span data-corridor-status data-corridor-status-size="small" class="rounded px-1.5 py-0.5 text-[10px] font-label text-label-sm bg-success-container text-on-success-container">Normal</span><span data-open-incidents class="hidden text-[10px] text-light-error"></span></a>
+            <a href="work-order.html?year=2026&station=NG" data-corridor-station="ng" aria-label="Nagreg (NG), Normal. Buka Work Order." class="relative z-10 bg-white border border-light-outline-variant rounded-full px-3 py-1.5 flex items-center gap-2 text-light-on-surface no-underline transition-colors hover:bg-light-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"><span data-corridor-indicator="small" class="w-2.5 h-2.5 rounded-full bg-success-dot"></span><span class="font-mono text-mono-sm">NG 190+756</span><span data-corridor-status data-corridor-status-size="small" class="rounded px-1.5 py-0.5 text-[10px] font-label text-label-sm bg-success-container text-on-success-container">Normal</span><span data-open-incidents class="hidden text-[10px] text-light-error"></span></a>
+            <a href="work-order.html?year=2026&station=LBJ" data-corridor-station="lbj" aria-label="Lebakjero (LBJ), Normal. Buka Work Order." class="relative z-10 bg-white border border-light-outline-variant rounded-full px-3 py-1.5 flex items-center gap-2 text-light-on-surface no-underline transition-colors hover:bg-light-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"><span data-corridor-indicator="small" class="w-2.5 h-2.5 rounded-full bg-success-dot"></span><span class="font-mono text-mono-sm">LBJ 196+560</span><span data-corridor-status data-corridor-status-size="small" class="rounded px-1.5 py-0.5 text-[10px] font-label text-label-sm bg-success-container text-on-success-container">Normal</span><span data-open-incidents class="hidden text-[10px] text-light-error"></span></a>
+            <a href="work-order.html?year=2026&station=LL" data-corridor-station="ll" aria-label="Leles (LL), Normal. Buka Work Order." class="relative z-10 bg-white border border-light-outline-variant rounded-full px-3 py-1.5 flex items-center gap-2 text-light-on-surface no-underline transition-colors hover:bg-light-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"><span data-corridor-indicator="small" class="w-2.5 h-2.5 rounded-full bg-success-dot"></span><span class="font-mono text-mono-sm">LL 202+960</span><span data-corridor-status data-corridor-status-size="small" class="rounded px-1.5 py-0.5 text-[10px] font-label text-label-sm bg-success-container text-on-success-container">Normal</span><span data-open-incidents class="hidden text-[10px] text-light-error"></span></a>
+            <a href="work-order.html?year=2026&station=KRAI" data-corridor-station="krai" aria-label="Karangsari (KRAI), Normal. Buka Work Order." class="relative z-10 bg-white border border-light-outline-variant rounded-full px-3 py-1.5 flex items-center gap-2 text-light-on-surface no-underline transition-colors hover:bg-light-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"><span data-corridor-indicator="small" class="w-2.5 h-2.5 rounded-full bg-success-dot"></span><span class="font-mono text-mono-sm">KRAI 207+472</span><span data-corridor-status data-corridor-status-size="small" class="rounded px-1.5 py-0.5 text-[10px] font-label text-label-sm bg-success-container text-on-success-container">Normal</span><span data-open-incidents class="hidden text-[10px] text-light-error"></span></a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Chart Card Mobile with Segmented Tabs -->
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-4 flex flex-col gap-3.5">
+        <header class="flex flex-col gap-2.5">
+          <h2 class="font-headline text-title-md text-light-primary">Rekap WO per Bulan <span data-dashboard-year-label>2026</span></h2>
+          <label for="dashboard-year-mobile" class="flex items-center justify-between gap-2 font-label text-label-sm text-light-on-surface-variant">Tahun ringkasan
+            <select id="dashboard-year-mobile" data-dashboard-year-select class="rounded border border-light-outline-variant bg-white px-2 py-1 font-mono text-mono-sm text-light-on-surface">
+              <option value="2027" selected>2027</option>
+              <option value="2026">2026</option>
+            </select>
+          </label>
+          <p data-wo-sync-status role="status" class="font-body text-[10px] text-light-on-surface-variant">Memuat rekap WO…</p>
+          <div role="tablist" class="grid grid-cols-2 p-0.5 rounded bg-light-surface-container border border-light-outline-variant">
+            <button id="tab-wo" type="button" role="tab" aria-selected="true" class="px-3 py-1.5 rounded-sm bg-light-primary text-light-on-primary font-label text-label-sm">Rekap WO <span data-dashboard-year-label>2026</span></button>
+            <button id="tab-gangguan" type="button" role="tab" aria-selected="false" class="px-3 py-1.5 rounded-sm text-light-on-surface-variant font-label text-label-sm">Gangguan</button>
+          </div>
+        </header>
+
+        <div id="panel-wo" class="flex flex-col gap-3">
+          <div class="flex gap-2 items-end">
+            <div data-wo-axis="mobile" class="flex flex-col justify-between h-36 pb-5 font-mono text-mono-sm text-light-on-surface-variant text-right"><span>—</span><span>—</span><span>0</span></div>
+            <div class="flex-1 relative h-36 flex flex-col justify-end">
+              <div id="wo-chart-mobile" class="relative z-10 grid grid-cols-6 gap-2 h-full items-end"></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="panel-gangguan" class="hidden flex-col gap-3">
+          <div class="flex gap-2 items-end">
+            <div class="flex flex-col justify-between h-36 pb-5 font-mono text-mono-sm text-light-on-surface-variant text-right"><span>6</span><span>3</span><span>0</span></div>
+            <div class="flex-1 relative h-36 flex flex-col justify-end">
+              <div class="relative z-10 grid grid-cols-6 gap-2 h-full items-end">
+                <div class="flex flex-col items-center gap-1 h-full justify-end"><div class="flex items-end gap-1 h-28"><div class="w-2.5 rounded-t-sm bg-warning-dot" style="height:33%"></div><div class="w-2.5 rounded-t-sm bg-light-error" style="height:17%"></div></div><span class="text-label-sm text-light-on-surface-variant">Jul</span></div>
+                <div class="flex flex-col items-center gap-1 h-full justify-end"><div class="flex items-end gap-1 h-28"><div class="w-2.5 rounded-t-sm bg-warning-dot" style="height:17%"></div><div class="w-2.5 rounded-t-sm bg-light-error" style="height:17%"></div></div><span class="text-label-sm text-light-on-surface-variant">Agu</span></div>
+                <div class="flex flex-col items-center gap-1 h-full justify-end"><div class="flex items-end gap-1 h-28"><div class="w-2.5 rounded-t-sm bg-warning-dot" style="height:33%"></div><div class="w-2.5 rounded-t-sm bg-light-error" style="height:0%"></div></div><span class="text-label-sm text-light-on-surface-variant">Sep</span></div>
+                <div class="flex flex-col items-center gap-1 h-full justify-end"><div class="flex items-end gap-1 h-28"><div class="w-2.5 rounded-t-sm bg-warning-dot" style="height:50%"></div><div class="w-2.5 rounded-t-sm bg-light-error" style="height:17%"></div></div><span class="text-label-sm text-light-on-surface-variant">Okt</span></div>
+                <div class="flex flex-col items-center gap-1 h-full justify-end"><div class="flex items-end gap-1 h-28"><div class="w-2.5 rounded-t-sm bg-warning-dot" style="height:33%"></div><div class="w-2.5 rounded-t-sm bg-light-error" style="height:17%"></div></div><span class="text-label-sm text-light-on-surface-variant">Nov</span></div>
+                <div class="flex flex-col items-center gap-1 h-full justify-end"><div class="flex items-end gap-1 h-28"><div class="w-2.5 rounded-t-sm bg-warning-dot" style="height:17%"></div><div class="w-2.5 rounded-t-sm bg-light-error" style="height:17%"></div></div><span class="text-label-sm text-light-primary font-semibold">Des</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Global Signature Footer Mobile -->
+      <footer class="w-full py-3 px-2 text-center border-t border-light-outline-variant/60">
+        <p class="font-mono text-[11px] text-light-on-surface-variant tracking-wide">
+          Dashboard KUPT SINTELIS DAOP 2 BANDUNG &bull; Developed by <span class="font-semibold text-light-primary">JA69837</span>
+        </p>
+      </footer>
+
+    </main>
+
+    <!-- Fixed Bottom Navigation Mobile -->
+    <nav aria-label="Navigasi bawah" class="fixed bottom-0 inset-x-0 z-30 max-w-[430px] mx-auto bg-light-surface-container-lowest border-t border-light-outline-variant px-1 py-2 grid grid-cols-5 items-center">
+      <a href="dashboard.html" class="flex flex-col items-center gap-0.5 text-light-secondary">
+        <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+        <span class="font-label text-label-sm">Ringkasan</span>
+      </a>
+      <a href="work-order.html" class="flex flex-col items-center gap-0.5 text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-[22px]">assignment</span>
+        <span class="font-label text-label-sm">WO</span>
+      </a>
+      <a href="aset-overhaul.html" class="flex flex-col items-center gap-0.5 text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-[22px]">precision_manufacturing</span>
+        <span class="font-label text-label-sm">Aset</span>
+      </a>
+      <a href="data-gangguan.html" class="relative flex flex-col items-center gap-0.5 text-light-on-surface-variant">
+        <span class="relative inline-flex">
+          <span class="material-symbols-outlined text-[22px]">warning</span>
+          <span class="absolute -top-1 -right-2.5 min-w-[16px] h-4 px-1 rounded-full bg-light-error text-white font-label text-[10px] flex items-center justify-center">2</span>
+        </span>
+        <span class="font-label text-label-sm">Gangguan</span>
+      </a>
+      <div class="relative flex min-w-0 justify-center">
+        <button id="mobile-more-toggle" type="button" aria-expanded="false" aria-controls="mobile-more-menu" class="flex flex-col items-center gap-0.5 text-light-on-surface-variant">
+          <span class="material-symbols-outlined text-[22px]">more_horiz</span>
+          <span class="font-label text-label-sm">Lainnya</span>
+        </button>
+        <div id="mobile-more-menu" role="menu" class="hidden absolute bottom-full right-0 z-50 mb-2 w-52 max-w-[calc(100vw-1.5rem)] rounded-md border border-light-outline-variant bg-white p-2 shadow-lg">
+          <a role="menuitem" href="peta-wilayah.html" class="flex items-center gap-3 rounded px-3 py-2.5 text-body-sm hover:bg-light-surface-container"><span class="material-symbols-outlined">alt_route</span>Peta Wilayah</a>
+          <a role="menuitem" href="daftar-pekerja.html" class="flex items-center gap-3 rounded px-3 py-2.5 text-body-sm hover:bg-light-surface-container"><span class="material-symbols-outlined">group</span>Daftar Pekerja</a>
+          <a role="menuitem" href="ibpr.html" class="flex items-center gap-3 rounded px-3 py-2.5 text-body-sm hover:bg-light-surface-container"><span class="material-symbols-outlined">health_and_safety</span>Temuan IBPR</a>
+          <a role="menuitem" href="DaftarPegawai.html" class="flex items-center gap-3 rounded px-3 py-2.5 text-body-sm hover:bg-light-surface-container"><span class="material-symbols-outlined">badge</span>Sertifikasi DJKA</a>
+          <a role="menuitem" href="pengaturan.html" class="flex items-center gap-3 rounded px-3 py-2.5 text-body-sm hover:bg-light-surface-container"><span class="material-symbols-outlined">settings</span>Pengaturan</a>
+        </div>
+      </div>
+    </nav>
+
+  </div>
+
+  <script src="assets/js/sidebar.js"></script>
+  <script>
+    // Tampilkan profil user yang sudah diverifikasi oleh guard halaman.
+    (function () {
+      var user = window.ResorAuth.getUser();
+      var parts = user.nama.split(' ');
+      var initials = (parts[0][0] + (parts[1] ? parts[1][0] : '')).toUpperCase();
+      var position = user.jabatan || user.role || 'Jabatan belum diatur';
+
+      document.querySelectorAll('.js-user-name').forEach(function (el) { el.textContent = user.nama; });
+      document.querySelectorAll('.js-user-role').forEach(function (el) { el.textContent = 'NIPP ' + user.nipp + ' • ' + position; });
+      document.querySelectorAll('.js-user-initials').forEach(function (el) { el.textContent = initials; });
+    })();
+
+    function logoutUser() {
+      window.ResorAuth.clearSession();
+      window.location.href = 'index.html';
+    }
+
+    // Tab Switcher Grafik Mobile
+    (function () {
+      var tabWo = document.getElementById('tab-wo');
+      var tabGangguan = document.getElementById('tab-gangguan');
+      var panelWo = document.getElementById('panel-wo');
+      var panelGangguan = document.getElementById('panel-gangguan');
+      if (!tabWo || !tabGangguan) return;
+
+      tabWo.addEventListener('click', function () {
+        tabWo.className = 'px-3 py-1.5 rounded-sm bg-light-primary text-light-on-primary font-label text-label-sm';
+        tabGangguan.className = 'px-3 py-1.5 rounded-sm text-light-on-surface-variant font-label text-label-sm';
+        panelWo.classList.remove('hidden'); panelWo.classList.add('flex');
+        panelGangguan.classList.add('hidden'); panelGangguan.classList.remove('flex');
+      });
+
+      tabGangguan.addEventListener('click', function () {
+        tabGangguan.className = 'px-3 py-1.5 rounded-sm bg-light-primary text-light-on-primary font-label text-label-sm';
+        tabWo.className = 'px-3 py-1.5 rounded-sm text-light-on-surface-variant font-label text-label-sm';
+        panelGangguan.classList.remove('hidden'); panelGangguan.classList.add('flex');
+        panelWo.classList.add('hidden'); panelWo.classList.remove('flex');
+      });
+    })();
+
+    (function () {
+      var toggle = document.getElementById('mobile-more-toggle');
+      var menu = document.getElementById('mobile-more-menu');
+      if (!toggle || !menu) return;
+      function setOpen(open) {
+        if (open) window.dispatchEvent(new CustomEvent('resor-more-open'));
+        menu.classList.toggle('hidden', !open);
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      }
+      toggle.addEventListener('click', function () {
+        setOpen(toggle.getAttribute('aria-expanded') !== 'true');
+      });
+      document.addEventListener('click', function (event) {
+        if (!menu.contains(event.target) && !toggle.contains(event.target)) setOpen(false);
+      });
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape') setOpen(false);
+      });
+      window.addEventListener('resor-sidebar-open', function () { setOpen(false); });
+      if (window.location.hash === '#lainnya') setOpen(true);
+    })();
+  </script>
+
+<script src="assets/js/work-status.js"></script>
+<script src="assets/corridor-status.js"></script>
+<script>
+  const URL_CSV = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRmHxYlTcFMTHeqRQBEXm8O1N7a_Jt8jxGYAThdh3eNC3MEUkRKB8noNs9Yla8yoPQfkAExui_Q5OyY/pub?gid=638426617&single=true&output=csv";
+  const BULAN_WO = [
+    { nama: "JANUARI", label: "Jan" }, { nama: "FEBRUARI", label: "Feb" },
+    { nama: "MARET", label: "Mar" }, { nama: "APRIL", label: "Apr" },
+    { nama: "MEI", label: "Mei" }, { nama: "JUNI", label: "Jun" },
+    { nama: "JULI", label: "Jul" }, { nama: "AGUSTUS", label: "Agu" },
+    { nama: "SEPTEMBER", label: "Sep" }, { nama: "OKTOBER", label: "Okt" },
+    { nama: "NOVEMBER", label: "Nov" }, { nama: "DESEMBER", label: "Des" }
+  ];
+  const LOCAL_WO_KEY = "resor-stl-wo-harian-2026-v1";
+  const LOCAL_WO_PREFIX = "resor-stl-wo-local-v2:";
+  const YEAR_TABS_CACHE_KEY = "resor-stl-wo-year-tabs-v1";
+  const FALLBACK_WO_YEAR = 2026;
+  const ACTIVE_WO_YEAR = 2027;
+  const DASHBOARD_ANNUAL_WO_TARGET = 3791;
+  const DASHBOARD_INCIDENT_STORAGE_KEY = "resor-stl-incidents-local-v1";
+  const DASHBOARD_INCIDENT_SEEDS = [
+    { id: "seed-1", date: "2025-01-11", duration: 83, reported: false },
+    { id: "seed-2", date: "2025-02-12", duration: 62, reported: false },
+    { id: "seed-3", date: "2025-04-15", duration: 48, reported: false },
+    { id: "seed-4", date: "2025-05-05", duration: 45, reported: false },
+    { id: "seed-5", date: "2025-06-09", duration: 23, reported: false },
+    { id: "seed-6", date: "2025-06-15", duration: 35, reported: false },
+    { id: "seed-7", date: "2025-07-07", duration: 60, reported: false },
+    { id: "seed-8", date: "2025-10-10", duration: 14, reported: false },
+    { id: "seed-9", date: "2025-10-11", duration: 25, reported: true },
+    { id: "seed-10", date: "2025-10-13", duration: 43, reported: true },
+    { id: "seed-11", date: "2025-12-04", duration: 28, reported: true },
+    { id: "seed-12", date: "2025-12-10", duration: 29, reported: false },
+    { id: "seed-13", date: "2025-12-10", duration: 10, reported: false }
+  ];
+  const WO_ASSET_HEADERS = {
+    wesel: ["WESEL", "PENGGERAK WESEL"],
+    p_dalam: ["P DALAM", "PDSM", "PERALATAN DALAM SINYAL"],
+    sinyal: ["SINYAL", "PERAGA SINYAL"],
+    deteksi_ka: ["DETEKSI KA", "PENDETEKSI KA"],
+    pintu: ["PINTU", "PINTU PERLINTASAN"],
+    neg_cek: ["NEG CEK", "NEGATIVE CEK", "NEGATIVE CHECK"],
+    coo_1m: ["COO", "COO 1 BLN", "COO 1 BULAN", "SALURAN BLOK COO 1 BULAN"],
+    cd: ["CD", "CATU DAYA"],
+    sal_kawat: ["SAL KAWAT", "SALURAN KAWAT"],
+    optik: ["OPTIK", "TRANSMISI FIBER OPTIK"],
+    ptds: ["PTDS", "PERALATAN TELEKOMUNIKASI DALAM STASIUN"],
+    ws_3m: ["WS 3 BLN", "WAYS STATION 3 BULAN"],
+    base_6m: ["BASE 6 BLN", "BASE STATION", "BASE STATION 6 BULAN"],
+    coo_6m: ["SAL BLOK 6 BLN", "SAL BLOK 6 BULAN", "COO 6 BLN", "COO 6 BULAN", "SALURAN BLOK COO 6 BULAN"],
+    ws_1y: ["WS 1 TH", "WS 1 THN", "WS 1 Y", "WS 1Y", "WAYS STATION TAHUNAN"],
+    a94: ["A94"],
+    a95: ["A95"],
+    t_jpl: ["T JPL", "JPL", "PERALATAN TELEKOMUNIKASI DI JPL"],
+    ptls: ["PTLS", "PERALATAN TELEKOMUNIKASI LUAR STASIUN"]
+  };
+  const WO_ASSET_KEYS = Object.keys(WO_ASSET_HEADERS);
+  const WO_MASTER_ASSET_KEYS = WO_ASSET_KEYS.filter(function (key) {
+    return key !== "a94" && key !== "a95";
+  });
+  const PROGRAM_MAINTENANCE_2026 = [
+    { key: "wesel", target: 696 },
+    { key: "p_dalam", target: 204 },
+    { key: "sinyal", target: 588 },
+    { key: "pintu", target: 96 },
+    { key: "ws_3m", target: 20 },
+    { key: "ptds", target: 456 },
+    { key: "optik", target: 156 },
+    { key: "deteksi_ka", target: 492 },
+    { key: "cd", target: 144 },
+    { key: "sal_kawat", target: 540 },
+    { key: "base_6m", target: 2 },
+    { key: "t_jpl", target: 156 },
+    { key: "ws_1y", target: 5 },
+    { key: "neg_cek", target: 48 }
+  ];
+
+  function parseCSV(text) {
+    const rows = [];
+    let row = [];
+    let cell = "";
+    let inQuotes = false;
+
+    for (let i = 0; i < text.length; i++) {
+      const character = text[i];
+      if (character === '"') {
+        if (inQuotes && text[i + 1] === '"') {
+          cell += '"';
+          i++;
+        } else {
+          inQuotes = !inQuotes;
+        }
+      } else if (character === "," && !inQuotes) {
+        row.push(cell.trim());
+        cell = "";
+      } else if ((character === "\n" || character === "\r") && !inQuotes) {
+        if (character === "\r" && text[i + 1] === "\n") i++;
+        row.push(cell.trim());
+        if (row.some(function (value) { return value !== ""; })) rows.push(row);
+        row = [];
+        cell = "";
+      } else {
+        cell += character;
+      }
+    }
+
+    if (inQuotes) throw new Error("CSV memiliki tanda kutip yang tidak berpasangan.");
+    if (cell !== "" || row.length) {
+      row.push(cell.trim());
+      if (row.some(function (value) { return value !== ""; })) rows.push(row);
+    }
+    return rows;
+  }
+
+  function parseWOCount(value) {
+    const text = String(value || "").trim();
+    if (!text) return 0;
+    const number = Number(text.replace(/[^\d-]/g, ""));
+    return Number.isFinite(number) && number >= 0 ? number : 0;
+  }
+
+  function normalizeWOHeader(value) {
+    return String(value || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+      .toUpperCase().replace(/[^A-Z0-9]+/g, " ").trim();
+  }
+
+  function findWOColumnIndex(headers, aliases) {
+    return headers.findIndex(function (header) {
+      const normalizedHeader = normalizeWOHeader(header);
+      return aliases.some(function (alias) {
+        const normalizedAlias = normalizeWOHeader(alias);
+        if (normalizedHeader === normalizedAlias) return true;
+        const suffix = normalizedHeader.indexOf(normalizedAlias + " ") === 0
+          ? normalizedHeader.slice(normalizedAlias.length).trim()
+          : "";
+        return /^\d+$/.test(suffix);
+      });
+    });
+  }
+
+  function buildWOColumnMap(headers) {
+    const dateIndex = findWOColumnIndex(headers, ["TANGGAL", "DATE"]);
+    if (dateIndex < 0) return null;
+
+    const dailyTotalHeaderIndex = findWOColumnIndex(headers, [
+      "JUMLAH WO HARI", "JUMLAH WO HARIAN", "TOTAL WO HARIAN", "DAILY WO TOTAL", "JUMLAH WO", "WO HARIAN"
+    ]);
+    const assetTypeIndex = findWOColumnIndex(headers, [
+      "JENIS ASET", "TIPE ASET", "NAMA ASET", "ASSET TYPE", "ASSET"
+    ]);
+    const assetColumns = {};
+    let matchedAssets = 0;
+    WO_MASTER_ASSET_KEYS.forEach(function (key) {
+      const index = findWOColumnIndex(headers, WO_ASSET_HEADERS[key]);
+      if (index >= 0) {
+        assetColumns[key] = index;
+        matchedAssets++;
+      }
+    });
+    const noteHeaderIndex = findWOColumnIndex(headers, ["KETERANGAN", "KET", "CATATAN", "NOTE"]);
+    const noIndex = findWOColumnIndex(headers, ["NO"]);
+    const noteIndex = noteHeaderIndex >= 0
+      ? noteHeaderIndex
+      : noIndex > 0 && !normalizeWOHeader(headers[noIndex - 1]) ? noIndex - 1 : -1;
+    const dailyTotalIndex = resolveWODailyTotalColumn(
+      headers, dailyTotalHeaderIndex, noteIndex
+    );
+    const a94Index = findWOColumnIndex(headers, ["A94"]);
+    const a95Index = findWOColumnIndex(headers, ["A95"]);
+
+    if (matchedAssets > 0 &&
+      (matchedAssets !== WO_MASTER_ASSET_KEYS.length || a94Index < 0 || a95Index < 0 ||
+        dailyTotalIndex < 0 || noteIndex < 0)) return null;
+    if (matchedAssets > 0) {
+      const mappedColumns = [
+        dateIndex, dailyTotalIndex, a94Index, a95Index, noteIndex
+      ].concat(Object.keys(assetColumns).map(function (key) { return assetColumns[key]; }));
+      if (new Set(mappedColumns).size !== mappedColumns.length) return null;
+    }
+    if (matchedAssets === 0 && !(assetTypeIndex >= 0 && dailyTotalIndex >= 0)) return null;
+
+    return {
+      dateIndex: dateIndex,
+      format: matchedAssets ? "wide" : "long",
+      assetTypeIndex: assetTypeIndex,
+      assetColumns: assetColumns,
+      dailyTotalIndex: dailyTotalIndex,
+      a94Index: a94Index,
+      a95Index: a95Index,
+      noteIndex: noteIndex,
+      runningTotalIndex: findWOColumnIndex(headers, [
+        "KUMULATIF WO BERJALAN", "KUMULATIF WO TAHUNAN", "KUMULATIF WO", "KUMULATIF",
+        "RUNNING WO TOTAL"
+      ])
+    };
+  }
+
+  function resolveWODailyTotalColumn(headers, headerIndex, noteIndex) {
+    if (headerIndex < 0) return -1;
+    const valueIndex = headerIndex + 1;
+    // The published sheet places daily-total values in the blank cell after its header.
+    if (valueIndex < noteIndex && !normalizeWOHeader(headers[valueIndex])) return valueIndex;
+    return headerIndex;
+  }
+
+  function assetKeyFromLabel(value) {
+    const label = normalizeWOHeader(value);
+    const matches = [];
+    WO_ASSET_KEYS.forEach(function (key) {
+      (WO_ASSET_HEADERS[key] || []).forEach(function (alias) {
+        matches.push({ key: key, alias: normalizeWOHeader(alias) });
+      });
+    });
+    matches.sort(function (a, b) { return b.alias.length - a.alias.length; });
+    const match = matches.find(function (item) {
+      return label === item.alias || label.indexOf(item.alias + " ") === 0;
+    });
+    return match ? match.key : null;
+  }
+
+  function parseWODateValue(value, currentMonth, year) {
+    const text = String(value || "").trim();
+    let match = /^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})$/.exec(text);
+    if (match) return normalizeWODate(match[1] + "-" + match[2] + "-" + match[3], year);
+
+    match = /^(\d{1,2})[-/.](\d{1,2})[-/.](\d{4})$/.exec(text);
+    if (match) return normalizeWODate(match[3] + "-" + match[2] + "-" + match[1], year);
+
+    if (currentMonth >= 0 && /^\d{1,2}$/.test(text)) {
+      return normalizeWODate(year + "-" + (currentMonth + 1) + "-" + text, year);
+    }
+    return null;
+  }
+
+  function readWOCountCell(row, index) {
+    if (!row || index < 0) return null;
+    const value = String(row[index] || "").trim();
+    const normalized = value.replace(/[^\d-]/g, "");
+    if (!normalized || normalized === "-") return null;
+    const count = Number(normalized);
+    return Number.isFinite(count) && count >= 0 ? count : null;
+  }
+
+  function lastWOCountInRow(row) {
+    for (let index = row.length - 1; index > 0; index--) {
+      const value = readWOCountCell(row, index);
+      if (value !== null) return value;
+    }
+    return null;
+  }
+
+  function parseDashboardRows(rows, year) {
+    const dailyByMonth = BULAN_WO.map(function () { return Object.create(null); });
+    const runningTotals = Array(12).fill(null);
+    let currentMonth = -1;
+    let currentColumns = null;
+
+    rows.forEach(function (row) {
+      const firstCell = String(row[0] || "").trim();
+      const monthIndex = BULAN_WO.findIndex(function (month) {
+        return month.nama === firstCell.toUpperCase();
+      });
+      if (monthIndex !== -1) {
+        currentMonth = monthIndex;
+        return;
+      }
+
+      const detectedColumns = buildWOColumnMap(row);
+      if (detectedColumns) {
+        currentColumns = detectedColumns;
+        return;
+      }
+
+      const normalizedFirstCell = normalizeWOHeader(firstCell);
+      if (/^KUMULATIF WO BERJALAN$/.test(normalizedFirstCell) && currentMonth >= 0) {
+        const totalIndex = currentColumns
+          ? (currentColumns.runningTotalIndex >= 0
+            ? currentColumns.runningTotalIndex
+            : currentColumns.dailyTotalIndex)
+          : -1;
+        const reportedTotal = readWOCountCell(row, totalIndex);
+        runningTotals[currentMonth] = reportedTotal === null
+          ? lastWOCountInRow(row)
+          : reportedTotal;
+        return;
+      }
+
+      if (!currentColumns) return;
+      const dateValue = row[currentColumns.dateIndex];
+      const date = parseWODateValue(dateValue, currentMonth, year);
+      if (!date) return;
+
+      if (currentColumns.format === "long") {
+        const key = assetKeyFromLabel(row[currentColumns.assetTypeIndex]);
+        if (!key) return;
+        const amount = parseWOCount(row[currentColumns.dailyTotalIndex]);
+        const note = currentColumns.noteIndex >= 0
+          ? String(row[currentColumns.noteIndex] || "").trim()
+          : "";
+        const runningTotal = readWOCountCell(row, currentColumns.runningTotalIndex);
+        if (runningTotal !== null) runningTotals[date.month - 1] = runningTotal;
+        const dayKey = String(date.day);
+        let dailyEntry = dailyByMonth[date.month - 1][dayKey];
+        if (!dailyEntry) {
+          dailyEntry = {
+            date: date,
+            counts: Object.fromEntries(WO_ASSET_KEYS.map(function (assetKey) { return [assetKey, 0]; })),
+            total: 0,
+            note: note
+          };
+          dailyByMonth[date.month - 1][dayKey] = dailyEntry;
+        }
+        if (note) dailyEntry.note = note;
+        dailyEntry.counts[key] += amount;
+        dailyEntry.total += amount;
+        return;
+      }
+
+      const counts = {};
+      WO_MASTER_ASSET_KEYS.forEach(function (key) {
+        counts[key] = parseWOCount(row[currentColumns.assetColumns[key]]);
+      });
+      counts.a94 = currentColumns.a94Index < 0 ? 0 : parseWOCount(row[currentColumns.a94Index]);
+      counts.a95 = currentColumns.a95Index < 0 ? 0 : parseWOCount(row[currentColumns.a95Index]);
+      const calculatedTotal = WO_ASSET_KEYS.reduce(function (sum, key) {
+        return sum + counts[key];
+      }, 0);
+      const dailyTotal = readWOCountCell(row, currentColumns.dailyTotalIndex);
+      const runningTotal = readWOCountCell(row, currentColumns.runningTotalIndex);
+      const note = currentColumns.noteIndex >= 0
+        ? String(row[currentColumns.noteIndex] || "").trim()
+        : "";
+
+      if (runningTotal !== null) runningTotals[date.month - 1] = runningTotal;
+      dailyByMonth[date.month - 1][String(date.day)] = {
+        date: date,
+        counts: counts,
+        total: dailyTotal === null ? calculatedTotal : dailyTotal,
+        note: note
+      };
+    });
+
+    return { dailyByMonth: dailyByMonth, runningTotals: runningTotals };
+  }
+
+  function normalizeWODate(value, expectedYear) {
+    const match = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(String(value || "").trim());
+    if (!match) return null;
+    const year = Number(match[1]);
+    const month = Number(match[2]);
+    const day = Number(match[3]);
+    if (year !== expectedYear || month < 1 || month > 12 || day < 1 ||
+      day > new Date(year, month, 0).getDate()) return null;
+    return {
+      iso: year + "-" + String(month).padStart(2, "0") + "-" + String(day).padStart(2, "0"),
+      month: month,
+      day: day
+    };
+  }
+
+  function readLocalWOEntries(year) {
+    try {
+      if (!Number.isInteger(year) || year < 2000 || year > 2100) {
+        throw new Error("Tahun data WO lokal tidak valid.");
+      }
+      const yearEntry = dashboardYearEntries.find(function (entry) {
+        return entry.year === year;
+      });
+      const sheetTabs = yearEntry
+        ? [yearEntry.sheetTab]
+        : year === FALLBACK_WO_YEAR ? ["NEW 2026", "2026"] : [String(year)];
+      const legacyText = year === FALLBACK_WO_YEAR
+        ? localStorage.getItem(LOCAL_WO_KEY)
+        : null;
+      const legacyEntries = legacyText === null ? [] : JSON.parse(legacyText);
+      if (!Array.isArray(legacyEntries)) throw new Error("Format data WO lama harus berupa daftar.");
+      const effectiveByDate = Object.create(null);
+
+      for (let month = 1; month <= 12; month++) {
+        const yearMonth = year + "-" + String(month).padStart(2, "0");
+        let scopedText = null;
+        for (let index = 0; index < sheetTabs.length; index++) {
+          const scopedKey = LOCAL_WO_PREFIX + encodeURIComponent(sheetTabs[index]) + ":" + yearMonth;
+          scopedText = localStorage.getItem(scopedKey);
+          if (scopedText !== null) break;
+        }
+        const monthEntries = scopedText === null
+          ? legacyEntries.filter(function (entry) {
+            return entry && typeof entry.date === "string" && entry.date.slice(0, 7) === yearMonth;
+          })
+          : JSON.parse(scopedText);
+        if (!Array.isArray(monthEntries)) {
+          throw new Error("Format input WO lokal " + yearMonth + " harus berupa daftar.");
+        }
+
+        monthEntries.forEach(function (entry) {
+          const date = normalizeWODate(entry && entry.date, year);
+          if (!date || entry.date.slice(0, 7) !== yearMonth) {
+            throw new Error("Tanggal input WO lokal tidak sesuai dengan " + yearMonth + ".");
+          }
+          const counts = {};
+          WO_MASTER_ASSET_KEYS.forEach(function (key) {
+            const value = Number(entry.assets && entry.assets[key] || 0);
+            if (!Number.isInteger(value) || value < 0) {
+              throw new Error("Jumlah data WO lokal tidak valid.");
+            }
+            counts[key] = value;
+          });
+          ["a94", "a95"].forEach(function (key) {
+            const value = Number(entry[key] || 0);
+            if (!Number.isInteger(value) || value < 0) {
+              throw new Error("Jumlah data WO lokal tidak valid.");
+            }
+            counts[key] = value;
+          });
+          effectiveByDate[date.iso] = {
+            date: date,
+            counts: counts,
+            note: String(entry.note || ""),
+            locations: Array.isArray(entry.locations) ? entry.locations.slice() : []
+          };
+        });
+      }
+      return {
+        entries: Object.keys(effectiveByDate).sort().map(function (date) {
+          return effectiveByDate[date];
+        }),
+        error: null
+      };
+    } catch (error) {
+      console.error("Gagal membaca sinkronisasi WO lokal:", error);
+      return { entries: [], error: error.message || "Data input lokal tidak dapat dibaca." };
+    }
+  }
+
+  function parseDashboardIncidentDate(value) {
+    const text = String(value || "").trim();
+    let match = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(text);
+    let year;
+    let month;
+    let day;
+    if (match) {
+      year = Number(match[1]);
+      month = Number(match[2]);
+      day = Number(match[3]);
+    } else {
+      match = /^(\d{1,2})[./](\d{1,2})[./](\d{4})$/.exec(text);
+      if (!match) return null;
+      day = Number(match[1]);
+      month = Number(match[2]);
+      year = Number(match[3]);
+    }
+    const date = new Date(Date.UTC(year, month - 1, day));
+    if (date.getUTCFullYear() !== year || date.getUTCMonth() !== month - 1 ||
+      date.getUTCDate() !== day) return null;
+    return year + "-" + String(month).padStart(2, "0") + "-" +
+      String(day).padStart(2, "0");
+  }
+
+  function readDashboardIncidentStats(year) {
+    const records = Object.create(null);
+    DASHBOARD_INCIDENT_SEEDS.forEach(function (incident) {
+      records[incident.id] = Object.assign({}, incident);
+    });
+    try {
+      const savedText = localStorage.getItem(DASHBOARD_INCIDENT_STORAGE_KEY);
+      if (savedText) {
+        const saved = JSON.parse(savedText);
+        if (!saved || typeof saved !== "object" || Array.isArray(saved)) {
+          throw new Error("Format penyimpanan gangguan lokal tidak valid.");
+        }
+        const overrides = saved.overrides || {};
+        if (!overrides || typeof overrides !== "object" || Array.isArray(overrides)) {
+          throw new Error("Daftar override gangguan lokal tidak valid.");
+        }
+        Object.keys(overrides).forEach(function (id) {
+          if (records[id] && overrides[id] && typeof overrides[id] === "object") {
+            records[id] = Object.assign({}, records[id], overrides[id]);
+          }
+        });
+        if (saved.created !== undefined && !Array.isArray(saved.created)) {
+          throw new Error("Daftar gangguan lokal baru tidak valid.");
+        }
+        (saved.created || []).forEach(function (incident, index) {
+          if (!incident || typeof incident !== "object") return;
+          const id = String(incident.id || "local-" + index);
+          records[id] = Object.assign({}, records[id] || {}, incident);
+        });
+      }
+    } catch (error) {
+      console.error("Gagal membaca data gangguan lokal:", error);
+      return { total: 0, reported: 0, averageDuration: 0, error: error.message };
+    }
+
+    const matching = Object.keys(records).map(function (id) {
+      return records[id];
+    }).filter(function (incident) {
+      const date = parseDashboardIncidentDate(incident.date);
+      return date && Number(date.slice(0, 4)) === year;
+    });
+    const durations = matching.map(function (incident) {
+      const value = Number(incident.duration !== undefined
+        ? incident.duration
+        : incident.durationMinutes);
+      return Number.isFinite(value) && value >= 0 ? value : null;
+    }).filter(function (duration) { return duration !== null; });
+    const totalDuration = durations.reduce(function (sum, duration) {
+      return sum + duration;
+    }, 0);
+    return {
+      total: matching.length,
+      reported: matching.filter(function (incident) {
+        return incident.reported === true || String(incident.reported).toLowerCase() === "true";
+      }).length,
+      averageDuration: durations.length ? Math.round(totalDuration / durations.length) : 0,
+      error: null
+    };
+  }
+
+  function renderIncidentKPI(year) {
+    const stats = readDashboardIncidentStats(year);
+    document.querySelectorAll("[data-incident-total]").forEach(function (element) {
+      element.textContent = stats.total.toLocaleString("id-ID");
+    });
+    document.querySelectorAll("[data-incident-reported]").forEach(function (element) {
+      element.textContent = stats.reported.toLocaleString("id-ID") +
+        (element.dataset.incidentReported === "short" ? " OP" : " Terlapor OP");
+    });
+    document.querySelectorAll("[data-incident-duration]").forEach(function (element) {
+      element.textContent = stats.error
+        ? "Data gangguan lokal gagal dibaca"
+        : "Rata-rata " + stats.averageDuration.toLocaleString("id-ID") + " mnt";
+    });
+  }
+
+  function calculateDashboardWOBreakdown(counts) {
+    const assetOnlyTotal = WO_MASTER_ASSET_KEYS.reduce(function (sum, key) {
+      return sum + Number(counts && counts[key] || 0);
+    }, 0);
+    const a94 = Number(counts && counts.a94 || 0);
+    const a95 = Number(counts && counts.a95 || 0);
+    const extraTotal = a94 + a95;
+    return {
+      assetOnlyTotal: assetOnlyTotal,
+      a94: a94,
+      a95: a95,
+      extraTotal: extraTotal,
+      combinedTotal: assetOnlyTotal + extraTotal
+    };
+  }
+
+  function renderDashboardWOBreakdown(scope, breakdown) {
+    ["assetOnlyTotal", "a94", "a95", "combinedTotal"].forEach(function (key) {
+      const value = breakdown && breakdown[key];
+      const field = key === "assetOnlyTotal"
+        ? "assets"
+        : key === "combinedTotal" ? "combined" : key;
+      document.querySelectorAll("[data-" + scope + "-" +
+        field + "]").forEach(function (element) {
+        element.textContent = value === null || value === undefined
+          ? "—"
+          : Number(value).toLocaleString("id-ID");
+      });
+    });
+  }
+
+  function renderRealizationKPI(actual, hasData, breakdown) {
+    const target = DASHBOARD_ANNUAL_WO_TARGET;
+    const hasValidTarget = Number.isFinite(target) && target > 0;
+    const hasActual = Number.isFinite(actual);
+    const percentage = hasData && hasValidTarget && hasActual ? actual / target * 100 : null;
+    document.querySelectorAll("[data-realization-percent]").forEach(function (element) {
+      element.textContent = percentage === null
+        ? "—"
+        : percentage.toLocaleString("id-ID", {
+          minimumFractionDigits: 1,
+          maximumFractionDigits: 1
+        }) + "%";
+    });
+    document.querySelectorAll("[data-realization-count]").forEach(function (element) {
+      element.textContent = hasData && hasActual ? actual.toLocaleString("id-ID") : "—";
+    });
+    document.querySelectorAll("[data-realization-target]").forEach(function (element) {
+      element.textContent = Number.isFinite(target) ? target.toLocaleString("id-ID") : "—";
+    });
+    document.querySelectorAll("[data-realization-period]").forEach(function (element) {
+      element.textContent = String(selectedDashboardYear);
+    });
+    document.querySelectorAll("[data-realization-status]").forEach(function (element) {
+      const reached = hasData && hasActual && hasValidTarget && actual >= target;
+      element.textContent = !hasValidTarget
+        ? "Target tidak valid"
+        : !hasData ? "Belum ada data"
+          : !hasActual ? "Data tidak tersedia"
+            : reached ? "Tercapai" : "Di bawah target";
+      element.classList.toggle("bg-success-container", reached);
+      element.classList.toggle("text-on-success-container", reached);
+      element.classList.toggle("bg-light-error-container", hasData && hasActual && hasValidTarget && !reached);
+      element.classList.toggle("text-light-on-error-container", hasData && hasActual && hasValidTarget && !reached);
+      element.classList.toggle("bg-light-surface-container", !hasData || !hasActual || !hasValidTarget);
+      element.classList.toggle("text-light-on-surface-variant", !hasData || !hasActual || !hasValidTarget);
+    });
+    renderDashboardWOBreakdown("annual", breakdown);
+  }
+
+  function renderCorridorForDate(date) {
+    if (!window.ResorCorridorStatus) return;
+    const localData = window.ResorCorridorStatus.readLocalWOEntries(Number(date.slice(0, 4)));
+    const result = window.ResorCorridorStatus.render(date, localData.entries, localData.error);
+    updateCorridorStationLinks(result);
+  }
+
+  function updateCorridorStationLinks(result) {
+    const stationDetails = {
+      ccl: { code: "CCL", name: "Cicalengka" },
+      ng: { code: "NG", name: "Nagreg" },
+      lbj: { code: "LBJ", name: "Lebakjero" },
+      ll: { code: "LL", name: "Leles" },
+      krai: { code: "KRAI", name: "Karangsari" }
+    };
+    const year = encodeURIComponent(String(selectedDashboardYear));
+    const date = encodeURIComponent(result.date);
+    result.stations.forEach(function (station) {
+      const details = stationDetails[station.id];
+      if (!details) return;
+      const activeMaintenance = station.hasWorkOrder &&
+        (station.status === "Pemeliharaan" ||
+          station.status === "Pengawasan Mitra Kerja / Perbaikan");
+      let href;
+      let action;
+      if (station.activeIncident) {
+        href = "data-gangguan.html?year=" + year +
+          "&station=" + details.code + "&status=open";
+        action = "Buka data gangguan OPEN";
+      } else if (activeMaintenance) {
+        href = "work-order.html?year=" + year +
+          "&station=" + details.code + "&date=" + date;
+        action = "Buka Work Order tanggal " + result.date;
+      } else {
+        href = "work-order.html?year=" + year + "&station=" + details.code;
+        action = "Buka Work Order";
+      }
+      const label = details.name + " (" + details.code + "), status " +
+        station.status + ". " + action + " tahun " + selectedDashboardYear + ".";
+      document.querySelectorAll('[data-corridor-station="' + station.id + '"]').forEach(function (root) {
+        root.setAttribute("href", href);
+        root.setAttribute("aria-label", label);
+      });
+    });
+  }
+
+  function renderGrafikWO(elementId, axisType, months, maxMonths) {
+    const container = document.getElementById(elementId);
+    const axis = document.querySelector('[data-wo-axis="' + axisType + '"]');
+    if (!container || !axis) return;
+
+    const visibleMonths = months.slice(-maxMonths);
+    const highestValue = visibleMonths.reduce(function (highest, month) {
+      return Math.max(highest, month.value === null ? 0 : month.value);
+    }, 0);
+    const rawStep = highestValue / 4 || 1;
+    const magnitude = Math.pow(10, Math.floor(Math.log10(rawStep)));
+    const normalizedStep = rawStep / magnitude;
+    const step = (normalizedStep <= 1 ? 1 : normalizedStep <= 2 ? 2 : normalizedStep <= 5 ? 5 : 10) * magnitude;
+    const axisMaximum = step * 4;
+
+    axis.innerHTML = "";
+    for (let tick = 4; tick >= 0; tick--) {
+      const label = document.createElement("span");
+      label.textContent = (step * tick).toLocaleString("id-ID");
+      axis.appendChild(label);
+    }
+
+    container.innerHTML = "";
+    visibleMonths.forEach(function (month) {
+      const group = document.createElement("div");
+      group.className = "flex flex-col items-center gap-1.5 h-full justify-end min-w-0";
+      const value = document.createElement("span");
+      value.className = "font-mono text-[9px] text-light-on-surface-variant tabular-nums";
+      value.textContent = month.value === null ? "—" : month.value.toLocaleString("id-ID");
+
+      const barArea = document.createElement("div");
+      barArea.className = "flex items-end justify-center w-full " + (axisType === "mobile" ? "h-28" : "h-36");
+      const bar = document.createElement("div");
+      bar.className = "w-2 rounded-t-sm bg-light-primary";
+      bar.style.height = ((month.value === null ? 0 : month.value) / axisMaximum * 100) + "%";
+      bar.title = month.value === null
+        ? month.label + ": data tidak tersedia"
+        : month.label + ": " + month.value.toLocaleString("id-ID") + " WO";
+      barArea.appendChild(bar);
+
+      const label = document.createElement("span");
+      label.className = "font-label text-label-sm text-light-on-surface-variant";
+      label.textContent = month.label;
+      group.appendChild(value);
+      group.appendChild(barArea);
+      group.appendChild(label);
+      container.appendChild(group);
+    });
+  }
+
+  function renderProgramMaintenance(dailyByMonth) {
+    const totals = Object.create(null);
+    PROGRAM_MAINTENANCE_2026.forEach(function (category) {
+      totals[category.key] = 0;
+    });
+
+    dailyByMonth.forEach(function (days) {
+      Object.keys(days).forEach(function (day) {
+        const counts = days[day].counts || {};
+        PROGRAM_MAINTENANCE_2026.forEach(function (category) {
+          totals[category.key] += Number(counts[category.key] || 0);
+        });
+      });
+    });
+
+    PROGRAM_MAINTENANCE_2026.forEach(function (category) {
+      const card = document.querySelector(
+        '[data-maintenance-category="' + category.key + '"]'
+      );
+      if (!card) return;
+
+      const realisasi = totals[category.key];
+      const progress = Math.min(100, Math.round((realisasi / category.target) * 100));
+      const achieved = realisasi >= category.target;
+      const bar = card.querySelector("[data-maintenance-progress]");
+      const value = card.querySelector("[data-maintenance-value]");
+      const status = card.querySelector("[data-maintenance-status]");
+
+      bar.style.width = progress + "%";
+      bar.classList.toggle("bg-light-primary", achieved);
+      bar.classList.toggle("bg-kai-orange", !achieved);
+      bar.setAttribute("aria-valuenow", String(progress));
+      value.textContent = realisasi + "/" + category.target;
+      value.classList.remove("text-light-on-surface-variant");
+      value.classList.toggle("text-light-primary", achieved);
+      value.classList.toggle("text-kai-orange", !achieved);
+      status.textContent = achieved ? "Tercapai 100%" : "Dalam Progres";
+      status.classList.remove("text-light-on-surface-variant");
+      status.classList.toggle("text-light-primary", achieved);
+      status.classList.toggle("text-kai-orange", !achieved);
+    });
+  }
+
+  let dashboardBaseByMonth = null;
+  let dashboardSourceRunningTotals = null;
+  let selectedDashboardYear = FALLBACK_WO_YEAR;
+  let dashboardYearEntries = [{ year: FALLBACK_WO_YEAR, sheetTab: "NEW 2026" }];
+  let dashboardYearListWarning = "";
+  let dashboardDataSourceLabel = "";
+  let dashboardLoadSequence = 0;
+
+  function getDashboardApiEndpoint() {
+    return window.ResorSyncQueue ? String(window.ResorSyncQueue.endpoint || "").trim() : "";
+  }
+
+  async function requestDashboardApi(action, year) {
+    if (!window.ResorAppsScriptApi) throw new Error("Modul pembaca respons Apps Script tidak tersedia.");
+    const endpoint = getDashboardApiEndpoint();
+    if (!endpoint) throw new Error("Endpoint Apps Script belum dikonfigurasi.");
+    const url = new URL(endpoint);
+    url.searchParams.set("action", action);
+    if (year) url.searchParams.set("year", String(year));
+    return window.ResorAppsScriptApi.request(
+      url.toString(),
+      { cache: "no-store" },
+      action === "wo-years" ? "daftar tahun Work Order" : "data Work Order " + year
+    );
+  }
+
+  function isValidDashboardYearEntry(entry) {
+    if (!entry || !Number.isInteger(Number(entry.year)) ||
+      typeof entry.sheetTab !== "string" || !entry.sheetTab.trim()) return false;
+    const year = Number(entry.year);
+    const sheetTab = entry.sheetTab.trim();
+    if (year < 2023 || year > 2035) return false;
+    return year === FALLBACK_WO_YEAR
+      ? ["NEW 2026", "2026"].indexOf(sheetTab) !== -1
+      : sheetTab === String(year);
+  }
+
+  function fallbackDashboardYears() {
+    const years = [FALLBACK_WO_YEAR, ACTIVE_WO_YEAR];
+    const activeYear = new Date().getFullYear();
+    if (activeYear >= 2023 && activeYear <= 2035 && years.indexOf(activeYear) === -1) {
+      years.push(activeYear);
+    }
+    return years.sort(function (a, b) { return b - a; }).map(function (year) {
+      return { year: year, sheetTab: year === FALLBACK_WO_YEAR ? "NEW 2026" : String(year) };
+    });
+  }
+
+  async function loadDashboardYearEntries() {
+    try {
+      const result = await requestDashboardApi("wo-years");
+      if (!Array.isArray(result.years)) throw new Error("Respons daftar tahun Work Order tidak valid.");
+      const years = result.years.filter(isValidDashboardYearEntry).map(function (entry) {
+        return { year: Number(entry.year), sheetTab: entry.sheetTab.trim() };
+      }).sort(function (a, b) { return b.year - a.year; });
+      if (!years.length) throw new Error("Apps Script tidak memberikan tab tahun Work Order yang valid.");
+      return { years: years, warning: "" };
+    } catch (error) {
+      console.error("Gagal memuat daftar tahun Work Order:", error);
+      return { years: fallbackDashboardYears(), warning: error.message };
+    }
+  }
+
+  function updateDashboardYearControls() {
+    document.querySelectorAll("[data-dashboard-year-select]").forEach(function (select) {
+      select.replaceChildren();
+      dashboardYearEntries.forEach(function (entry) {
+        const option = document.createElement("option");
+        option.value = String(entry.year);
+        option.textContent = String(entry.year);
+        option.dataset.sheet = entry.sheetTab;
+        select.appendChild(option);
+      });
+      select.value = String(selectedDashboardYear);
+    });
+    document.querySelectorAll("[data-dashboard-year-label]").forEach(function (label) {
+      label.textContent = String(selectedDashboardYear);
+    });
+    const year = encodeURIComponent(String(selectedDashboardYear));
+    const destinations = {
+      "work-order": "work-order.html?year=" + year,
+      "work-order-summary": "work-order.html?year=" + year + "#ringkasan",
+      incidents: "data-gangguan.html?year=" + year
+    };
+    Object.keys(destinations).forEach(function (key) {
+      document.querySelectorAll('[data-dashboard-kpi-link="' + key + '"]').forEach(function (link) {
+        link.setAttribute("href", destinations[key]);
+      });
+    });
+  }
+
+  function setDashboardSourceBadge(label, state) {
+    document.querySelectorAll("[data-dashboard-source-label]").forEach(function (element) {
+      element.textContent = label;
+    });
+    document.querySelectorAll("[data-dashboard-source-chip]").forEach(function (chip) {
+      chip.classList.toggle("bg-success-container", state === "success");
+      chip.classList.toggle("text-on-success-container", state === "success");
+      chip.classList.toggle("bg-light-error-container", state === "error");
+      chip.classList.toggle("text-light-on-error-container", state === "error");
+      chip.classList.toggle("bg-light-surface-container", state === "loading");
+      chip.classList.toggle("text-light-on-surface-variant", state === "loading");
+    });
+    document.querySelectorAll("[data-dashboard-source-dot]").forEach(function (dot) {
+      dot.classList.toggle("bg-success-dot", state === "success");
+      dot.classList.toggle("bg-light-error", state === "error");
+      dot.classList.toggle("bg-light-on-surface-variant", state === "loading");
+    });
+  }
+
+  function setDashboardWOStatus(message) {
+    document.querySelectorAll("[data-wo-sync-status]").forEach(function (element) {
+      element.textContent = message;
+    });
+  }
+
+  function clearDashboardWOData(message) {
+    dashboardBaseByMonth = null;
+    dashboardSourceRunningTotals = null;
+    dashboardDataSourceLabel = "";
+    document.querySelectorAll("[data-total-wo]").forEach(function (element) {
+      element.textContent = "—";
+    });
+    renderRealizationKPI(null, false, {
+      assetOnlyTotal: null,
+      a94: null,
+      a95: null,
+      combinedTotal: null
+    });
+    PROGRAM_MAINTENANCE_2026.forEach(function (category) {
+      const card = document.querySelector('[data-maintenance-category="' + category.key + '"]');
+      if (!card) return;
+      const progress = card.querySelector("[data-maintenance-progress]");
+      const value = card.querySelector("[data-maintenance-value]");
+      const status = card.querySelector("[data-maintenance-status]");
+      progress.style.width = "0%";
+      progress.setAttribute("aria-valuenow", "0");
+      value.textContent = "—/" + category.target;
+      status.textContent = "Data tidak tersedia";
+    });
+    const emptyMonths = BULAN_WO.map(function (month) {
+      return { label: month.label, value: null };
+    });
+    renderGrafikWO("wo-chart-desktop", "desktop", emptyMonths, 12);
+    renderGrafikWO("wo-chart-mobile", "mobile", emptyMonths, 6);
+    setDashboardWOStatus(message);
+  }
+
+  async function muatDataDashboard(year) {
+    selectedDashboardYear = Number(year);
+    const url = new URL(window.location.href);
+    url.searchParams.set("year", String(selectedDashboardYear));
+    window.history.replaceState(window.history.state, "", url.toString());
+    updateDashboardYearControls();
+    if (window.ResorCorridorStatus) {
+      renderCorridorForDate(window.ResorCorridorStatus.getActiveDate());
+    }
+    renderIncidentKPI(selectedDashboardYear);
+    const requestId = ++dashboardLoadSequence;
+    const yearLabel = String(selectedDashboardYear);
+    setDashboardSourceBadge("Memuat " + yearLabel, "loading");
+    clearDashboardWOData("Memuat data Work Order tahun " + yearLabel + "…");
+
+    try {
+      let parsed;
+      let sourceLabel;
+      let sourceRunningTotals;
+      if (selectedDashboardYear === FALLBACK_WO_YEAR) {
+        const response = await fetch(URL_CSV);
+        if (!response.ok) throw new Error("CSV publik merespons HTTP " + response.status + ".");
+        const rows = parseCSV(await response.text());
+        parsed = parseDashboardRows(rows, selectedDashboardYear);
+        if (!parsed.dailyByMonth.some(function (month) { return Object.keys(month).length > 0; })) {
+          throw new Error("CSV publik tidak memiliki baris WO yang cocok untuk 2026.");
+        }
+        sourceLabel = "CSV publik · 2026";
+        sourceRunningTotals = parsed.runningTotals;
+        if (window.ResorCorridorStatus) window.ResorCorridorStatus.setCsvData(parsed.dailyByMonth);
+      } else {
+        const result = await requestDashboardApi("wo-data", selectedDashboardYear);
+        if (Number(result.year) !== selectedDashboardYear || !Array.isArray(result.rows)) {
+          throw new Error("Respons wo-data tidak sesuai dengan tahun " + yearLabel + ".");
+        }
+        if (result.rowCount !== undefined && result.rowCount !== result.rows.length) {
+          throw new Error("rowCount Apps Script tidak sama dengan jumlah baris respons.");
+        }
+        parsed = parseDashboardRows(result.rows, selectedDashboardYear);
+        sourceLabel = "Apps Script · " + yearLabel;
+        sourceRunningTotals = Array.isArray(result.cumulativeByMonth) &&
+          result.cumulativeByMonth.length === 12
+          ? result.cumulativeByMonth.map(function (month, index) {
+            const value = month && month.yearRunningTotal !== undefined && month.yearRunningTotal !== null
+              ? Number(month.yearRunningTotal)
+              : NaN;
+            return Number.isFinite(value) ? value : parsed.runningTotals[index];
+          })
+          : parsed.runningTotals;
+      }
+
+      if (requestId !== dashboardLoadSequence) return;
+      dashboardBaseByMonth = parsed.dailyByMonth;
+      dashboardSourceRunningTotals = sourceRunningTotals;
+      dashboardDataSourceLabel = sourceLabel;
+      setDashboardSourceBadge(sourceLabel, "success");
+      renderDashboard();
+    } catch (error) {
+      if (requestId !== dashboardLoadSequence) return;
+      const sourceLabel = selectedDashboardYear === FALLBACK_WO_YEAR ? "CSV 2026 gagal" : "Apps Script " + yearLabel + " gagal";
+      const noFallback = selectedDashboardYear === FALLBACK_WO_YEAR
+        ? ""
+        : " CSV 2026 tidak digunakan sebagai fallback.";
+      setDashboardSourceBadge(sourceLabel, "error");
+      clearDashboardWOData(sourceLabel + ": " + error.message + "." + noFallback);
+      console.error("Gagal memuat atau memproses Work Order tahun " + yearLabel + ":", error);
+    }
+  }
+
+  function renderDashboard() {
+    renderIncidentKPI(selectedDashboardYear);
+    const localData = readLocalWOEntries(selectedDashboardYear);
+    if (window.ResorCorridorStatus) renderCorridorForDate(window.ResorCorridorStatus.getActiveDate());
+    if (!dashboardBaseByMonth) return;
+    const hasBaselineRows = dashboardBaseByMonth.some(function (month) {
+      return Object.keys(month).length > 0;
+    });
+    const dailyByMonth = dashboardBaseByMonth.map(function (month) {
+      return Object.assign(Object.create(null), month);
+    });
+    localData.entries.forEach(function (entry) {
+      const counts = entry.counts;
+      const total = WO_ASSET_KEYS.reduce(function (sum, key) { return sum + counts[key]; }, 0);
+      dailyByMonth[entry.date.month - 1][String(entry.date.day)] = {
+        date: entry.date,
+        counts: counts,
+        total: total,
+        local: true
+      };
+    });
+    renderProgramMaintenance(dailyByMonth);
+
+    let calculatedRunningTotal = 0;
+    let previousSourceTotal = 0;
+    const monthlyData = BULAN_WO.map(function (month, index) {
+      const dayKeys = Object.keys(dailyByMonth[index]);
+      const hasBreakdown = dayKeys.length > 0;
+      const dailyTotals = dayKeys.reduce(function (totals, day) {
+        const breakdown = calculateDashboardWOBreakdown(dailyByMonth[index][day].counts);
+        totals.assetOnlyTotal += breakdown.assetOnlyTotal;
+        totals.a94 += breakdown.a94;
+        totals.a95 += breakdown.a95;
+        totals.extraTotal += breakdown.extraTotal;
+        totals.combinedTotal += breakdown.combinedTotal;
+        return totals;
+      }, { assetOnlyTotal: 0, a94: 0, a95: 0, extraTotal: 0, combinedTotal: 0 });
+      const dailyTotal = dayKeys.reduce(function (sum, day) {
+        return sum + dailyByMonth[index][day].total;
+      }, 0);
+      const sourceTotal = dashboardSourceRunningTotals &&
+        Number.isFinite(dashboardSourceRunningTotals[index])
+        ? dashboardSourceRunningTotals[index]
+        : null;
+      const derivedSourceMonth = sourceTotal === null
+        ? null
+        : Math.max(0, sourceTotal - previousSourceTotal);
+      if (sourceTotal !== null) previousSourceTotal = sourceTotal;
+      const hasMonthData = hasBreakdown || (derivedSourceMonth !== null && derivedSourceMonth > 0);
+      const monthTotal = hasBreakdown ? dailyTotal : derivedSourceMonth || 0;
+      calculatedRunningTotal += monthTotal;
+      return {
+        label: month.label,
+        value: monthTotal,
+        hasData: hasMonthData,
+        hasBreakdown: hasBreakdown,
+        assetOnlyTotal: hasBreakdown ? dailyTotals.assetOnlyTotal : null,
+        a94: hasBreakdown ? dailyTotals.a94 : null,
+        a95: hasBreakdown ? dailyTotals.a95 : null,
+        extraTotal: hasBreakdown ? dailyTotals.extraTotal : null,
+        combinedTotal: hasBreakdown ? dailyTotals.combinedTotal : hasMonthData ? monthTotal : null,
+        unattributedCombinedTotal: !hasBreakdown && derivedSourceMonth > 0 ? derivedSourceMonth : 0
+      };
+    });
+    let latestSourceRunningTotal = null;
+    if (dashboardSourceRunningTotals) {
+      for (let month = dashboardSourceRunningTotals.length - 1; month >= 0; month--) {
+        if (dashboardSourceRunningTotals[month] !== null) {
+          latestSourceRunningTotal = dashboardSourceRunningTotals[month];
+          break;
+        }
+      }
+    }
+    const localAdjustment = localData.entries.reduce(function (adjustment, entry) {
+      const baseEntry = dashboardBaseByMonth[entry.date.month - 1][String(entry.date.day)];
+      const localTotal = WO_ASSET_KEYS.reduce(function (sum, key) {
+        return sum + entry.counts[key];
+      }, 0);
+      return adjustment + localTotal - (baseEntry ? baseEntry.total : 0);
+    }, 0);
+    const combinedTotal = latestSourceRunningTotal === null
+      ? calculatedRunningTotal
+      : Math.max(0, latestSourceRunningTotal + localAdjustment);
+    const totalWOBerjalan = combinedTotal;
+    const hasYearData = hasBaselineRows || localData.entries.length > 0 ||
+      (latestSourceRunningTotal !== null && latestSourceRunningTotal > 0);
+    const hasCompleteBreakdown = monthlyData.some(function (month) { return month.hasBreakdown; }) &&
+      !monthlyData.some(function (month) { return month.unattributedCombinedTotal > 0; });
+    const yearBreakdown = !hasYearData
+      ? { assetOnlyTotal: 0, a94: 0, a95: 0, extraTotal: 0, combinedTotal: 0 }
+      : hasCompleteBreakdown
+        ? monthlyData.reduce(function (totals, month) {
+          if (!month.hasBreakdown) return totals;
+          totals.assetOnlyTotal += month.assetOnlyTotal;
+          totals.a94 += month.a94;
+          totals.a95 += month.a95;
+          totals.extraTotal += month.extraTotal;
+          totals.combinedTotal += month.combinedTotal;
+          return totals;
+        }, { assetOnlyTotal: 0, a94: 0, a95: 0, extraTotal: 0, combinedTotal: 0 })
+        : null;
+    const annualBreakdown = Object.assign(
+      yearBreakdown || { assetOnlyTotal: null, a94: null, a95: null, combinedTotal: null },
+      { combinedTotal: totalWOBerjalan }
+    );
+    renderRealizationKPI(totalWOBerjalan, hasYearData, annualBreakdown);
+
+    document.querySelectorAll("[data-total-wo]").forEach(function (element) {
+      element.textContent = Number.isFinite(totalWOBerjalan)
+        ? totalWOBerjalan.toLocaleString("id-ID")
+        : "—";
+    });
+    const latestLocalEntry = localData.entries.slice().sort(function (a, b) {
+      return a.date.iso.localeCompare(b.date.iso);
+    }).pop();
+    const syncMessage = localData.error
+      ? "Input lokal gagal dibaca: " + localData.error
+      : latestLocalEntry
+        ? dashboardDataSourceLabel + " + " + localData.entries.length +
+          " override lokal scoped. Input lokal terakhir: " +
+          BULAN_WO[latestLocalEntry.date.month - 1].label +
+          " " + selectedDashboardYear + " (Total Berjalan: " + totalWOBerjalan.toLocaleString("id-ID") + ")"
+        : !hasBaselineRows
+          ? dashboardDataSourceLabel + ": tidak ada baris WO untuk " + selectedDashboardYear + ". CSV 2026 tidak digunakan."
+          : dashboardDataSourceLabel + " • Total Berjalan: " + totalWOBerjalan.toLocaleString("id-ID");
+    setDashboardWOStatus(syncMessage + (dashboardYearListWarning
+      ? " Daftar tahun Apps Script tidak tersedia; opsi fallback digunakan."
+      : ""));
+    renderGrafikWO("wo-chart-desktop", "desktop", monthlyData, 12);
+    renderGrafikWO("wo-chart-mobile", "mobile", monthlyData, 6);
+  }
+
+  async function initializeDashboard() {
+    const yearResult = await loadDashboardYearEntries();
+    dashboardYearEntries = yearResult.years;
+    dashboardYearListWarning = yearResult.warning;
+    const requestedYearText = new URLSearchParams(window.location.search).get("year") || "";
+    const requestedYear = /^\d{4}$/.test(requestedYearText) ? Number(requestedYearText) : NaN;
+    const currentYear = new Date().getFullYear();
+    const initialYear = dashboardYearEntries.find(function (entry) { return entry.year === requestedYear; }) ||
+      dashboardYearEntries.find(function (entry) { return entry.year === ACTIVE_WO_YEAR; }) ||
+      dashboardYearEntries.find(function (entry) { return entry.year === currentYear; }) ||
+      dashboardYearEntries.find(function (entry) { return entry.year === FALLBACK_WO_YEAR; }) ||
+      dashboardYearEntries[0];
+    await muatDataDashboard(initialYear.year);
+  }
+
+  document.querySelectorAll("[data-dashboard-year-select]").forEach(function (select) {
+    select.addEventListener("change", function () {
+      const year = Number(select.value);
+      if (!dashboardYearEntries.some(function (entry) { return entry.year === year; })) return;
+      muatDataDashboard(year);
+    });
+  });
+  document.addEventListener("DOMContentLoaded", initializeDashboard);
+  if (window.ResorCorridorStatus) {
+    window.ResorCorridorStatus.bindDateInputs(function (date) {
+      renderCorridorForDate(date);
+    });
+    renderCorridorForDate(window.ResorCorridorStatus.getActiveDate());
+  }
+  function isScopedWOKeyForActiveYear(key) {
+    if (typeof key !== "string" || key.indexOf(LOCAL_WO_PREFIX) !== 0) return false;
+    const scopedPart = key.slice(LOCAL_WO_PREFIX.length);
+    const separator = scopedPart.lastIndexOf(":");
+    if (separator < 0) return false;
+    const yearMonth = scopedPart.slice(separator + 1);
+    return /^\d{4}-\d{2}$/.test(yearMonth) &&
+      Number(yearMonth.slice(0, 4)) === selectedDashboardYear;
+  }
+
+  window.addEventListener("storage", function (event) {
+    if (event.key === null || event.key === DASHBOARD_INCIDENT_STORAGE_KEY) {
+      renderIncidentKPI(selectedDashboardYear);
+    }
+    if (event.key === DASHBOARD_INCIDENT_STORAGE_KEY || !dashboardBaseByMonth) return;
+    if (event.key === null || event.key === YEAR_TABS_CACHE_KEY ||
+      (selectedDashboardYear === FALLBACK_WO_YEAR && event.key === LOCAL_WO_KEY) ||
+      isScopedWOKeyForActiveYear(event.key)) {
+      renderDashboard();
+    }
+  });
+</script>
+<script src="assets/js/apps-script-api.js"></script>
+<script src="assets/sync-queue.js"></script>
+<script src="assets/js/sync-queue-ui.js"></script>
+</body>
+</html>
